@@ -33,12 +33,13 @@ Eight rules, each with the boundary it does not cross.
   the business's quality is low for a sustained period of time."
   **Who this does not bind:** the lawful basis itself, which is the neighbor's question under the
   person's country; this is a condition of the platform.
-- **WhatsApp: limits, categories, pauses, time-to-live and pricing are platform rules.** Each number
-  in `references/` carries its page and date. Effective July 1, 2025, "Meta charges on a per-message
-  basis" and "you are only charged when a template message is delivered"; templates "must be
-  categorized as authentication, marketing, or utility"; a template at the lowest quality is paused for
-  3 hours, then 6 hours, then disabled; marketing template messages to one person are limited by the
-  platform across all businesses.
+- **WhatsApp: limits, categories, pauses, time-to-live and pricing are platform rules.** Each
+  platform figure in `references/` carries its page and date: the rule files end in a Sources block,
+  and `messaging-vocabulary.md` points to the block below. Effective July 1, 2025, "Meta charges on a
+  per-message basis" and "you are only charged when a template message is delivered"; templates
+  "must be categorized as authentication, marketing, or utility"; a template at the lowest quality is
+  paused for 3 hours, then 6 hours, then disabled; marketing template messages to one person are
+  limited by the platform across all businesses.
   **Who this does not bind:** other messaging apps, RCS and SMS. A release after the date on the page
   means opening the page again.
 - **United States, carriers: A2P 10DLC registration.** Twilio's compliance documentation states that

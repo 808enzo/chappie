@@ -10,6 +10,10 @@ checked: 2026-09-15
 The terms all three mechanics assume. The last section lists the words this skill shares with its
 neighbors, several of them under other meanings.
 
+Platform figures in this file, such as messaging limits, pauses, windows, expiry, segment and
+encoding sizes and the capability check, rest on the pages listed under Sources in
+[legal regimes](legal-regimes.md#sources), opened 2026-09-15.
+
 ## What sets this work apart
 
 Three properties make the channel unlike any other in this library.
