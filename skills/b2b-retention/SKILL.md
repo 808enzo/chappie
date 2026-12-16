@@ -54,14 +54,14 @@ task does not need.
 Three more, specific to this skill:
 
 - **Never quote a renewal rate, a gross or net revenue retention figure, or an expansion rate as what to expect.**
-  Those rates count a contract renewed by default and a holdover as retained, and this skill reads the decision
+  Those rates count a contract renewed by default and a holdover as retained; this skill reads the decision
   behind each renewal. Give the person the decided share on their own renewal cases, with its classes.
 - **Never let a contract past its decision point read as renewed without a class.** Renewed by default is a class of the
   remainder, and a holdover exists only in writing with a ceiling; a register that cannot tell them apart counts undecided
   contracts as retained.
 - **Never state a notice requirement, a switching period or an interest rate without its source and date.** Renewal
-  notice statutes, switching rules and late payment rates change with amendments and national transposition; every one in
-  this skill carries its page and the day it was opened.
+  notice statutes, switching rules and late payment rates change with amendments and national transposition; every one
+  carries its page and the day it was opened.
 
 ## When to use this
 
@@ -80,25 +80,26 @@ Three more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
 |---|---|
-| The general form of churn, revenue churn and net revenue retention | `metric-definitions` |
+| What a metric means: its numerator, denominator and window | `metric-definitions` |
 | Scoring the signals of a departure, account health included, and the one attempt to bring back an account that left | `lapse-and-winback` |
 | The term, charges and cancellation of a subscription on a card, a direct debit or an app store, whoever pays | `subscription-retention` |
 | Upgrades, extra seats or more volume on a subscription with no contract and no account manager | outside this library |
@@ -107,7 +108,7 @@ and never hand its question back.
 | A message shown inside the product, at a limit or anywhere else | `in-product-messaging` |
 | The price of a renewal and the depth of any concession | `offer-design` |
 | Whether a notice, an invoice or a reminder is a service row, and its deadline | `transactional-messaging` |
-| The basis for writing to a contact, and the account-level "do not contact" as a scope | `consent-and-preferences` |
+| On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | The questions of the relational ask, and closing the loop on an answer | `voice-of-customer` |
 | Routing an issue from a customer, and the contractual response time in chat | `chat-and-bots` |
@@ -118,7 +119,6 @@ and never hand its question back.
 | Something you launched that stopped working: a flow gone quiet, an incident, the duty roster | `program-audit-and-ops` |
 | Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 | A bounced or dead address | `deliverability` |
-| The wording of a renewal email in English | `email-copy` |
 | The negotiation itself, legal drafting, credit decisions | outside this library |
 
 Seven seams get crossed by accident. Each is spelled out under "Seams with neighbors" in
@@ -151,7 +151,7 @@ by contract class.**
 
 - **The population comes from billing, not from the register:** every contract with a term end date, invoiced or charged
   to a card or a direct debit under a contract held by an account manager. A contract missing from the register is a case
-  with no decision point, and a contract with no decision point recorded counts on its end date in the remainder, as
+  with no decision point; one with no decision point recorded counts on its end date in the remainder, as
   renewed by default or undecided at the end by its renewal class. An unkept register reads as failure, not as absence.
 - **Decided by the decision point** means one of three forms recorded by the end of that day: a signed renewal; a written
   confirmation of continuation from the economic buyer or the signatory, on an automatically renewing contract; a written
@@ -174,11 +174,11 @@ by contract class.**
 **Why not the renewal rate, gross revenue retention or net revenue retention.** The renewal rate rises with contracts
 renewed by default and with holdovers counted as retained; it cannot tell "decided to renew" from "missed the chance to
 refuse". Net revenue retention rises with price increases and with expansion into accounts that will not renew next term,
-and it hides contraction inside expansion. Gross revenue retention leaves expansion out and still counts renewed by default
+and hides contraction inside expansion. Gross revenue retention leaves expansion out and still counts renewed by default
 and holdover as retained. All three stay as lines beside the metric, built on revenue churn and net revenue churn as
 `metric-definitions` defines them, with renewed by default and holdover on separate lines.
 
-**Up as well when the work gets worse**, in five ways, each with a counterweight beside it. A confirmation of
+**Up when the work gets worse**, in five ways, each with a counterweight beside it. A confirmation of
 continuation extracted as a formality: record the confirming role, and the share of confirmations from an
 economic buyer who attended no QBR in the term stands beside it. A discount for signing before the decision
 point: the depth of renewal concessions stands beside it (`offer-design`). Customers moved to multi-year
@@ -194,8 +194,8 @@ beside it and what the share cannot see.
 
 **An empty period leaves the metric undefined**, not zero.
 
-I do not have a citable benchmark for this metric, and a published figure would fit it poorly: published renewal rates and
-revenue retention figures count renewals by default and holdovers as retained, and they know no class "decided". Build a
+I do not have a citable benchmark for this metric; a published figure would fit it poorly: published renewal rates and
+revenue retention figures count renewals by default and holdovers as retained, and know no class "decided". Build a
 self baseline instead: quarterly, by contract class. The first period after the register starts reads the backlog, since
 every contract with no decision point counts as undecided at once; start the baseline from the first period that opened
 with a decision point on every contract. As a starting point, take eight to twelve quarters, which means two to three years
@@ -209,7 +209,7 @@ invoices.** The basis for writing to a contact belongs to `consent-and-preferenc
 organizations (the recipient type, the corporate subscriber under PECR, Article 13(5) of the ePrivacy Directive, CAN-SPAM's
 lack of an exception for business-to-business email, CASL) stands in the legal section of `b2b-lifecycle` and is not
 repeated here. The class of a service row is `transactional-messaging`'s. This skill owns what the law says about the
-contract itself after the deal: renewal under a provision, the end of a cloud service contract, personal data at the end,
+contract after the deal: renewal under a provision, the end of a cloud service contract, personal data at the end,
 and late payment between businesses.
 
 Before you state a notice period, a switching or data retrieval period, an interest rate or a compensation sum,

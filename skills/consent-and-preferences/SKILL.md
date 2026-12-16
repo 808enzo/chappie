@@ -59,9 +59,9 @@ Three more, specific to this skill:
 - **Never grant a permission to send.** Every rule in `references/legal-regimes.md` is written for a
   named regime with the people it does not bind. Where the reader's regime is unknown, give the ten
   questions of `references/lawful-basis-and-collection.md`, step 2, and not an answer.
-- **Never state a legal time limit, an age or a lifetime without its source.** Each one in this skill
-  carries the document, the section and the date it was opened; a change after that date means opening
-  the source again before the number is repeated.
+- **Never state a legal time limit, an age or a lifetime without its source.** Each one
+  carries the document, the section and the date it was opened; a change after that date means
+  reopening the source before the number is repeated.
 - **Never read a flag as a basis.** When asked whether a base "has consent", answer with the record's
   fields and the trace, and say what the base holds when a field is missing.
 
@@ -83,37 +83,40 @@ Three more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
 |---|---|
 | The capture form: fields, display rule, the confirmation step as a step, the handover state it writes | `onsite-capture` |
-| Which attributes the base needs, the plan for asking, merging two records into one | `list-building` |
+| Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | Hard and program suppression applied to a send, the scope table of suppressions | `email-program` |
-| The envelope: headers, sender identity, the visible unsubscribe link, one-click headers, the route out | `deliverability`, `email-design` |
+| Headers, sender identity and the one-click unsubscribe header | `deliverability` |
+| Where the visible unsubscribe link and the notice of the right to object sit in the message | `email-design` |
 | Whether a service message is service, and where its class is checked | `transactional-messaging` |
 | Display permission for push, the pre-permission screen, the ask budget | `push-notifications` |
 | Texts and messaging apps: templates, carrier and platform rules, prices | `messaging-channels` |
-| Building segments and models once the basis exists | `segmentation`, `personalization` |
+| Building a segment once the basis for its field exists | `segmentation` |
+| What varies inside the message once the basis exists | `personalization` |
 | Test design and the assignment log as a construction | `experiments-and-holdouts` |
 | What an ask for feedback says, and when it counts as marketing | `voice-of-customer` |
 | The account-level "do not contact" as a stage of a sales sequence | `b2b-lifecycle` |
-| Watching running rows, incidents, the escalation route for a disclosure | `program-audit-and-ops` |
+| The escalation route for a disclosure, and the capture point on the monitoring roster | `program-audit-and-ops` |
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
 | What a metric means: its numerator, denominator and window | `metric-definitions` |
 | The welcome series after a confirmed subscription | `welcome-and-activation` |
@@ -136,12 +139,12 @@ Six seams get crossed by accident. Each is spelled out under "Seams with neighbo
 
 | File | Type | What is in it |
 |---|---|---|
-| `references/lawful-basis-and-collection.md` | mechanic | The inventory of every way a contact enters, the ten questions that turn a legal step into a basis type for each point, the wording of the request and its versions, the fields of the basis record, whether to require confirmed opt in, the lifetime of a basis and its timer, refreshing or re-asking, changes of purpose or sender, and testing the path from point to record |
+| `references/lawful-basis-and-collection.md` | mechanic | The inventory of every way a contact enters, the ten questions that turn a legal step into a basis type per point, the wording of the request and its versions, the fields of the basis record, whether to require confirmed opt in, the lifetime of a basis and its timer, refreshing or re-asking, changes of purpose or sender, and testing the path from point to record |
 | `references/preference-center-and-unsubscribe.md` | mechanic | The axes a person can choose on, the routes an instruction is taken through, the scope of a withdrawal from the wording it was taken under, the unsubscribe page, propagation to every sending system inside the shortest applicable window, the service exemption and its loss, the frequency choice and the pause, re-subscribing, and reading instructions |
 | `references/processing-beyond-sending.md` | mechanic | The purpose register, the basis by purpose and regime, special categories and their proxies, the age gate, retention lines for records including consent records and test logs, erasure that keeps the suppression entry, sale and sharing, and the objection that stops selection |
 | `references/legal-regimes.md` | definition | Each rule the basis rests on, quoted from its primary source with the people it does not bind, and the Sources with their dates |
 | `references/consent-vocabulary.md` | definition | Every term the three mechanics and the metric rest on, what sets this work apart, the seams with neighbors in full, and the words shared with neighbors |
-| `references/control-metric.md` | definition | What stays out of both halves, when a record covers a send and how the regime is read, when a period's reading closes and reopens, how the two lines are reported, where the metric moves, the lines read beside it, and what it cannot see |
+| `references/control-metric.md` | definition | What stays out of both halves, when a record covers a send and how the regime is read, when the reading closes and reopens, how the two lines are reported, where the metric moves, the lines read beside it, and what it cannot see |
 
 ## Control metric
 
@@ -152,37 +155,37 @@ the join line, computed on every send, and the trace line, read by a person on a
 - **A marketing send** is one message to one person in one channel whose class in
   `contact-orchestration`'s terms is campaign, automated flow, or perishable and personal. Service rows
   and mandatory notices stay out of both halves; a row of either class that carried promotion is a
-  marketing send for this metric from the version that carried it, because its exemption ended the moment
+  marketing send for this metric from the version that carried it, because its exemption ended when
   the promotional block was added (`transactional-messaging`, class check).
-- **The join line.** A send is unsupported when any one of three holds at the moment of the send. (a) No
+- **The join line.** A send is unsupported when any of the three holds at send time. (a) No
   covering record exists: a record covers when its person, channel and purpose match the send and its
   fields resolve. `references/control-metric.md` lists what has to resolve under each basis. (b) A record
-  exists and its lifetime had ended: the expiry event passed, or the review date of your own policy passed
+  exists and its lifetime had ended: the expiry event passed, or your own policy's review date passed
   with no refresh recorded (`references/lawful-basis-and-collection.md`, steps 5 and 6). (c) An
   instruction was in effect whose scope covered the send, and the propagation deadline of that channel
   (`references/preference-center-and-unsubscribe.md`, step 5) had passed: a withdrawal, a type turned off,
   a pause, a frequency the send exceeded, an objection to marketing. A send after the instruction and
-  inside the deadline is the cost of the lag: it is read beside, by system, and it is not in this line.
+  inside the deadline is the cost of the lag: it is read beside, by system, and not in this line.
 - **The trace line.** A random draw of the period's marketing sends, stratified by channel and by the
   capture point the basis came from, opened by a person against the archive of wording versions. A sampled
   send fails when its record cannot be produced with its fields (who, when, through which point, which
   wording version, on what the permission rests, `references/lawful-basis-and-collection.md`, step 4) or
-  when a field that resolved is not true: the version in the archive does not say what the record claims.
+  when a resolved field is not true: the archived version does not say what the record claims.
   The line is failures over sampled sends, by capture point, with the sample size beside it.
 - **The denominator** of the join line is every marketing send of the period, delivered or not, in every
   system that sends: the email platform, the text provider, push, messaging apps, and the sales sequences
   that go out under the company's name.
-- **By regime** means by the regime of the person, read from the person's row.
+- **By regime** means by the person's regime, read from their row.
   `references/control-metric.md` says where that value comes from, where a send with no record lands, and
   what "covers" means under each regime.
 
 **Why sends and not people.** A base can be clean on paper and still send to the wrong people: the
 instruction that reached the email platform did not reach the text provider. The metric counts what left,
-because that is what the law regulates and what the person received.
+because that is what the law regulates and the person received.
 
 **Why not opt-in rate at the point.** It rises when the box is ticked by default and when the request is
 bundled into the terms, which is the opposite of the work. It is an input to the wording
-(`references/lawful-basis-and-collection.md`, step 3), read by wording version, and it stays an input here.
+(`references/lawful-basis-and-collection.md`, step 3), read by wording version, and stays an input here.
 
 **Why not consent coverage of the base as a flag share.** A platform that refuses to send without the
 flag makes the share high by construction, and a flag with no record behind it counts as covered. The
@@ -210,9 +213,8 @@ spread once you hold two full cycles.
 
 This skill **decides the basis for sending and for processing, and it is the one neighbors point to.** It
 still grants no permission: for every regime, the rule says what it requires and who it does not bind, and
-the reader supplies the country, the recipient type and the channel. Where the regime of the reader is
-unknown, the ten questions of `references/lawful-basis-and-collection.md`, step 2, are asked instead of a
-rule being applied.
+the reader supplies country, recipient type and channel. Where the regime of the reader is
+unknown, the ten questions of `references/lawful-basis-and-collection.md`, step 2, are asked instead of a rule.
 
 Before you state a deadline, an age, a lifetime or an exemption, read `references/legal-regimes.md`: it
 quotes each rule from its primary source, names who it does not bind, and dates every source. The list

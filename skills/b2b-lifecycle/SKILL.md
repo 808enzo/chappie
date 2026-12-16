@@ -85,20 +85,21 @@ Three more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
@@ -108,8 +109,7 @@ and never hand its question back.
 | The first weeks to a first purchase or a first use, the activation event and the series toward it | `welcome-and-activation` |
 | A trial nudged toward its activation event inside the product | `in-product-messaging` |
 | Renewal, account health, expansion inside a customer and the quarterly review, under a contract held by an account manager | `b2b-retention` |
-| A failed charge, the cancel screen, dunning | `subscription-retention` |
-| The lawful basis of a contact, the preference center, an account-level "do not contact" as a scope | `consent-and-preferences` |
+| On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | A flow fired by a customer event: which event, the delay, the exit and the cascade | `triggered-messages` |
 | The regular newsletter an account falls into after its sequence ends; engagement tiers | `email-program` |
@@ -123,7 +123,6 @@ and never hand its question back.
 | Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 | A bounced or dead address | `deliverability` |
 | The questions of an ask to a person at an account, and the obligation a low score creates | `voice-of-customer` |
-| The wording of a nurture email in English | `email-copy` |
 | Cold outreach, purchased lists, paid acquisition, ABM advertising | outside this library |
 | What the salesperson says on the demo, negotiation, the proposal itself | outside this library |
 

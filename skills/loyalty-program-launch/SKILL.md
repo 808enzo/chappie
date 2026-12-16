@@ -73,20 +73,21 @@ question that is answerable.
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 The program touches the whole business, so hold this boundary:
@@ -107,9 +108,6 @@ The program touches the whole business, so hold this boundary:
 | On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | The regular report to the business: cohorts, and attribution credit for revenue | `crm-reporting` |
-| Which mechanics to build and in what order | `crm-program-design`, `scenario-map` |
-| Bringing back members who stopped buying | `lapse-and-winback` |
-| Paid subscription as a retention model | `subscription-retention` |
 
 This skill decides how a program reaches a working state and how people get into it. The
 neighboring skills decide what it is made of and what happens to it afterward.

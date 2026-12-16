@@ -60,20 +60,21 @@ task does not need.
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | Question | Skill |
@@ -87,7 +88,8 @@ and never hand its question back.
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
 | Inbox placement, bounces, list hygiene as a discipline | `deliverability` |
 | The regular report to the business: cohorts, and attribution credit for revenue | `crm-reporting` |
-| Which mechanics the program should have, and in what order to launch them | `crm-program-design`, `scenario-map` |
+| The roster: which rows the program holds, and retiring a row | `scenario-map` |
+| What the program is for, and how its goal is re-cut | `crm-program-design` |
 | On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | What a service or order status message must contain and how fast it must go | `transactional-messaging` |
 | How a segment is defined and how often it should recalculate | `segmentation` |

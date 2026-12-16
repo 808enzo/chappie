@@ -83,25 +83,26 @@ Three more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
 |---|---|
-| The formula, scale bands and denominator of NPS, CSAT or any score | `metric-definitions` |
+| What a metric means: its numerator, denominator and window | `metric-definitions` |
 | Whether a change caused anything: test design, control groups, holdouts, and reading the result | `experiments-and-holdouts` |
 | Whether and how a survey widget shows on the site, in what order with other overlays | `onsite-capture` |
 | The survey's carrier inside the app: screens, window, one display, who counts as a participant | `in-product-messaging` |
@@ -111,12 +112,13 @@ and never hand its question back.
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | Building an attribute from a declared value, its fill rate and recompute | `segmentation` |
-| Reasons for not returning as an input to the return attempt; the lapse threshold | `lapse-and-winback`, `repeat-purchase` |
+| The lapse threshold and the reason table behind a win-back attempt | `lapse-and-winback` |
+| The reason table for a second purchase that never came | `repeat-purchase` |
 | A referral's entry condition built on the recommendation signal | `loyalty-program-design` takes the signal from here: `references/reading-and-change.md`, step 11 |
 | Something you launched that stopped working: a flow gone quiet, an incident, the duty roster | `program-audit-and-ops` |
 | The report line where the score stands beside the response share | `crm-reporting` |
 | A remedy issued as a code or a credit: its margin, terms and expiry | `offer-design` |
-| The wording of the ask in English | `email-copy` |
+| The wording of the ask, and the form of its reminder | `email-copy` |
 | The account executive who takes an obligation from a person at an account before the deal | `b2b-lifecycle` |
 | The account manager who takes that obligation after the deal, and the relational ask's cadence per contract term | `b2b-retention` |
 | The cancel screen and its reason question | `subscription-retention` |

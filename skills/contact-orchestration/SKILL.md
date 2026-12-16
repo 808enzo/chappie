@@ -78,20 +78,21 @@ The last one has no market answer. Derive it from your own data; the method is i
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
@@ -105,12 +106,13 @@ and never hand its question back.
 | Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 | Something you launched that stopped working: a flow gone quiet, an incident, the duty roster | `program-audit-and-ops` |
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
-| Opt-in, templates, response windows and delivery inside a specific channel | `push-notifications`, `messaging-channels` |
+| Push opt-in, endpoints and the fan-out rule | `push-notifications` |
+| Reply windows, template category and prices of texts and messaging apps | `messaging-channels` |
 | Order confirmations and delivery status as a genre | `transactional-messaging` |
 | Authentication, sender reputation, inbox placement | `deliverability` |
 | The regular report to the business: cohorts, and attribution credit for revenue | `crm-reporting` |
-| Which mechanics to build and in what order | `crm-program-design`, `scenario-map` |
-| What changes inside the message, and how deep a discount goes | `personalization`, `offer-design` |
+| What the program is for, which stage the business is at, and the first launch queue | `crm-program-design` |
+| The roster of mechanics and the build order once more rows are admitted than can be built | `scenario-map` |
 | The account cadence in B2B: the value of the account cap and the salesperson's touches in the same queue | `b2b-lifecycle` before the deal, `b2b-retention` after it |
 | What the product shows a person inside a session, and the session budget | `in-product-messaging` |
 | Feedback asks and their ration inside the cap | `voice-of-customer` |

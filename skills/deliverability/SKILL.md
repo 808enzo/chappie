@@ -82,35 +82,36 @@ Three more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
 |---|---|
 | What goes out, to whom, and how often | `email-program` |
 | Whether the channel as a whole is earning less, before delivery is ruled out | `email-program` |
-| The fate of a record, the silence threshold, deletion and storage | `list-building` |
+| The fate of a record once a refusal sets it unreachable | `list-building` |
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
 | A flow that never handed a message to the channel | `program-audit-and-ops` |
-| The formula and denominator of delivery rate, bounce rate, complaint rate | `metric-definitions` |
+| What a metric means: its numerator, denominator and window | `metric-definitions` |
 | On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | Subject lines, body copy, what the message says | `email-copy` |
 | Template, layout, rendering, dark mode | `email-design` |
 | What a service message must contain and how fast it must go | `transactional-messaging` |
-| Collecting addresses, confirmed opt-in as a capture step | `onsite-capture`, `list-building` |
+| Collecting addresses on the site, and the confirmation step as a capture step | `onsite-capture` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | Bringing back people who stopped responding | `lapse-and-winback` |
 | The windows of the year and the volume spike inside them | `promo-calendar` |

@@ -71,20 +71,21 @@ Use it when the question is program-shaped:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 Email touches most of the library, so hold this boundary:
@@ -100,9 +101,11 @@ Email touches most of the library, so hold this boundary:
 | How a segment is constructed | `segmentation` |
 | What a metric means: its numerator, denominator and window | `metric-definitions` |
 | Whether a change caused anything: test design, control groups, holdouts, and reading the result | `experiments-and-holdouts` |
-| Where the year's demand peaks sit and how deep an offer goes | `promo-calendar`, `offer-design` |
+| Where the year's demand peaks sit | `promo-calendar` |
+| How deep an offer goes | `offer-design` |
 | Winning back customers who stopped buying | `lapse-and-winback` |
-| Collecting addresses in the first place | `onsite-capture`, `list-building` |
+| Collecting addresses on the site in the first place | `onsite-capture` |
+| Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 
 This skill decides what leaves the channel and who receives it. The neighboring skills own the
 message itself, its delivery, and the proof that it worked.

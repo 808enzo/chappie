@@ -56,12 +56,12 @@ Two more, specific to this skill:
 
 - **Never quote an opt-in rate or a click rate as what to expect.** Figures of that shape come from
   somebody else's platforms, apps, audiences and ask timing, and the published ones are shares of a
-  base or rates on delivered pushes, the two forms this skill's metric was built to avoid. Give the
+  base or rates on delivered pushes, the two forms this metric was built to avoid. Give the
   person the install cohort read at a fixed age instead, with its classes.
 - **Never state a platform limit without its source and date.** Push changes with every release of
   an operating system or a browser, and a text written for an earlier release states its limits as
   confidently as a current one. The limits in `references/` each carry a primary source and the
-  date it was opened; a release after that date means opening the source again.
+  date it was opened; a release after that date means opening it again.
 
 ## When to use this
 
@@ -78,20 +78,21 @@ Two more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
@@ -151,8 +152,8 @@ the upper bound. For rates, follow the `contact-orchestration` handoff: its Cont
   open: the installs of one month.
 - **The check age** is one age, the same for every cohort, which you set from your own data. Read
   how long endpoints take from install to the value moment your ask waits for, and take a late point
-  on that distribution, not the median: at the median, half of the endpoints that will be asked have
-  not been asked yet and sit in never asked. The check age is also short enough that cohorts mature
+  on that distribution, not the median: at the median, half of the endpoints that will be asked
+  sit in never asked. The check age is also short enough that cohorts mature
   within your planning cycle. Change it and you start a new baseline.
 - **The numerator** is the cohort's endpoints that are displayable at the check age: permission to
   show notifications as alerts granted (on iOS, more than quiet delivery to the notification
@@ -160,7 +161,7 @@ the upper bound. For rates, follow the `contact-orchestration` handoff: its Cont
 - **The denominator** is every endpoint in the cohort, in any state: never asked, refused, quiet,
   category off, switched off, stale, retired (people who deleted the app included).
 
-Read every class of the denominator and who owns it: the split tells you which part of the work
+Read every class of the denominator and its owner: the split tells you which part of the work
 failed.
 
 | Class at the check age | In the numerator | What it says | Where it goes |
@@ -176,14 +177,14 @@ failed.
 
 **Category off sits in the numerator on purpose.** If only endpoints open to marketing counted, the
 metric would punish categories: a person who muted promotions and kept order updates would read as
-lost, and the cheapest way to improve the number would be to offer no categories at all.
+lost, and the cheapest way to improve the number would be to offer no categories.
 
 **The staleness threshold comes from how often people open the app, not from the check age.** The
 app reads the permission only while it runs. In an app people open every few months, a threshold
 shorter than the usual gap between opens fills the stale class with people who have not opened it
-yet, and the metric reads how often people open the app. A threshold that covers the gap
+yet, and the metric reads how often people open the app. A threshold covering the gap
 keeps those endpoints in the numerator on their last reading, and a switch-off since then stays
-invisible until the next open, so the metric reads high. Set the threshold from the usual gap
+invisible until the next open, so the metric reads high. Set it from the usual gap
 between opens, and say which side of that trade your reading sits on.
 
 **Why endpoints and not people.** The permission, the ask and the loss all live on the endpoint.
@@ -194,8 +195,8 @@ links and anonymous endpoints, the quantity this metric should not hide.
 **Why an install cohort and not the share of the base with notifications on.** That share is a
 snapshot of a stock. It mixes cohorts of every age; it can rise when people who switched off also
 delete the app and leave the count, and it can fall when a wave of new installs arrives that nobody
-has asked yet. The volume of inflow does not enter a cohort read at one age. The mix of inflow
-does, since different acquisition sources bring different people, so a change of sources starts a
+has asked yet. The volume of inflow does not enter a cohort read at one age. The mix
+does, since different acquisition sources bring different people; a change of sources starts a
 new baseline.
 
 **The web is a separate population.** A web push endpoint comes into existence at the moment of
@@ -244,7 +245,7 @@ This skill **sends messages and collects a permission**, so permission to send a
 does to its neighbors, and it belongs to `consent-and-preferences`. No permission is granted here.
 Before a promotional push, answer the question that skill asks: under which country's regime is this
 person, on what basis were their details obtained, and does that basis cover marketing in this
-channel. The channel part of that question is the one this skill can narrow.
+channel. The channel part is the one this skill can narrow.
 
 Before you state what a platform or a regulator requires of a push, or who a rule does not bind, read
 `references/legal-regimes.md`: it quotes each rule, names who it does not bind, and dates every source.

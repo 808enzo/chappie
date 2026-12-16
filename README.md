@@ -33,12 +33,14 @@ Your agent picks the skill from what you describe. To pick one yourself, type `/
 Claude Code (`/chappie:deliverability` if you installed the plugin) or `$deliverability` in Codex.
 In any other agent, name the skill in your request.
 
-When part of your question belongs to another skill, the skill tells the agent to answer its own
-part and end with a handoff. The handoff names the skill that owns the rest, lists what was settled,
-one line per item, and states the question passed on, so the next skill starts from what was
-settled instead of asking you again. If the agent answers the whole question itself, ask it to hand
-that part over, or call the skill that owns it by name. If that skill isn't installed, the first
-skill says so, leaves that part unanswered and gives you the command that installs it.
+When the request asks for a part that another skill owns, the skill tells the agent to answer its
+own part and end with a handoff. The handoff names the skill that owns the rest, lists what was
+settled, one line per item, and states the question passed on, so the next skill starts from what
+was settled instead of asking you again. When the skill answers the whole request itself, it adds
+no handoff and names no neighbor. When the request does ask for a part another skill owns and the
+agent answers the whole thing itself, ask it to hand that part over, or call the skill that owns
+it by name. If that skill isn't installed, the first skill says so and leaves that part
+unanswered.
 
 Examples, as you would type them in Claude Code:
 
@@ -267,7 +269,7 @@ for skill in */; do zip -r "../${skill%/}.zip" "$skill"; done
 ```
 
 The ZIP files land in the `chappie` folder. When a skill hands part of a question to one you haven't
-uploaded, it gives you an `npx skills` command; in the Claude app, upload that skill's ZIP instead.
+uploaded, it says which skill is missing; in the Claude app, upload that skill's ZIP instead.
 These steps follow Anthropic's guides
 [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and
 [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
@@ -396,7 +398,7 @@ the agent loads a file from there only when the task needs it.
 | Opening | The question the skill answers, and the instruction to read your [program context](#program-context-beta) |
 | Limits | What the skill must never do, starting with inventing a number or acting beyond what you asked for |
 | When to use this | The situations the skill is for, written as symptoms you would recognize |
-| When to use something else | The handoff form, and which neighboring skill owns each nearby question |
+| When to use something else | The handoff form (used only when the request asks for a part a neighbor owns) and which neighboring skill owns each nearby question |
 | Reference map | Which file in `references/` to load for the task at hand |
 | Control metric | The metric you judge the work by, defined so someone else can reproduce it, and why this metric and not a nearby one |
 | Legal regime this skill assumes | The legal and platform rules the skill's steps run under, or the points where you need your own legal answer |
@@ -424,14 +426,14 @@ better?*
    It compares revenue per person assigned to each group, from any channel and without
    attribution, so a customer who buys without opening an email still counts.
 
-A part that moves on travels in a handoff, so the next skill starts from what the last one settled.
-The handoff `email-program` passes to `experiments-and-holdouts` could read:
+When the request asks for a part a neighbor skill owns, the answer ends with a handoff, so the next
+skill starts from what the last one settled. The handoff `email-program` passes to
+`experiments-and-holdouts` could read:
 
 ```text
 Handoff to `experiments-and-holdouts`
 Settled here: the metric is revenue per recipient per program cycle, read next to total channel revenue.
 Question for `experiments-and-holdouts`: did dropping the dormant tier change revenue per person, from any channel?
-Installed: yes
 ```
 
 ## What a skill won't do

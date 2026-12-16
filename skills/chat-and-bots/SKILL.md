@@ -79,20 +79,21 @@ Two more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
@@ -101,12 +102,12 @@ and never hand its question back.
 | Qualifying a lead and working it after the contact exists | `b2b-lifecycle` |
 | What a messaging app allows: reply windows, templates, buttons, pricing | `messaging-channels` |
 | Messages shown inside the app or the product | `in-product-messaging` |
-| Order confirmations and status updates the program sends on its own | `transactional-messaging` |
+| Whether a reply about the person's own purchase is a service message, and when promotion inside it makes it marketing | `transactional-messaging` |
 | How many messages one person gets across channels, quiet hours, and which message wins when two collide | `contact-orchestration` |
 | On what basis you may write to a person, the preference center, and how far and fast a withdrawal reaches | `consent-and-preferences` |
 | The survey after a conversation: its questions, who is asked, what happens after a low score | `voice-of-customer` |
 | What a metric means: its numerator, denominator and window | `metric-definitions` |
-| Matching a conversation to a person's record, merging records | `list-building` |
+| Matching a conversation to a person's record | `list-building` |
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
 | Substituted values in a reply, such as a name or an order status, and their fallbacks | `personalization` |
 | Something you launched that stopped working: a flow gone quiet, an incident, the duty roster | `program-audit-and-ops` |

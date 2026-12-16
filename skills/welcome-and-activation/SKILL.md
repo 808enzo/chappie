@@ -77,31 +77,32 @@ Two more, specific to this skill:
 
 ## When to use something else
 
-When part of the request belongs to a skill in the table below, answer your own part, then end with a handoff
-in this form:
+Only when the request itself asks for a part that the skill in the table below owns, and your own part
+cannot answer it, answer your own part and end with a handoff in this form:
 
 ```text
 Handoff to `<slug>`
 Settled here: each definition, threshold and decision you fixed, with its value, one line each, five lines at most.
 Question for `<slug>`: the open question, in one sentence.
-Installed: yes or no.
 ```
 
-If `<slug>` is installed and the user's request covers that part, invoke it and pass the handoff as its
+Do not add a handoff, a pointer to a neighbor skill, or an offer to go deeper when the request is answered
+here: a neighbor named only because it exists takes the reader's focus and routes nothing.
+
+If `<slug>` is installed and the request covers that part, invoke it and pass the handoff as its
 arguments; otherwise stop after the handoff. If it is not installed, say so and leave that part unanswered:
-never answer it from general knowledge. Tell the user that `npx skills add 808enzo/chappie --skill <slug>`
-installs it, and do not run the command yourself. When you receive a handoff, take its settled lines as given
+never answer it from general knowledge. When you receive a handoff, take its settled lines as given
 and never hand its question back.
 
 | The question is about | Use |
 |---|---|
-| A flow fired by behavior in the catalog: a browse, a cart, a price drop | `triggered-messages` |
+| A flow fired by a customer event: which event, the delay, the exit and the cascade | `triggered-messages` |
 | The form or pop-up itself, when it shows, what it asks | `onsite-capture` |
 | Where a contact record came from, merging records of one person, and when a contact stops being worth keeping | `list-building` |
 | Enrolling people into a loyalty program and the first months of the program | `loyalty-program-launch` |
 | Moving somebody from a first purchase to a second one | `repeat-purchase` |
 | Winning back people who used to buy or open and stopped | `lapse-and-winback` |
-| How a segment is written, and the RFM grid | `segmentation`, `rfm-segments` |
+| The RFM grid, which group somebody is in, how fresh that answer is | `rfm-segments` |
 | Discount depth, the economics of a promo code, the fate of an issued promise | `offer-design` |
 | What gets substituted into a message and what happens when a value is empty | `personalization` |
 | The subject line, the body, the call to action | `email-copy` |
@@ -113,8 +114,6 @@ and never hand its question back.
 | Which system owns a fact, how fresh events are, and changing platforms | `martech-stack` |
 | Something you launched that stopped working: a flow gone quiet, an incident, the duty roster | `program-audit-and-ops` |
 | The regular report to the business: cohorts, and attribution credit for revenue | `crm-reporting` |
-| Renewal, account health and expansion under a contract held by an account manager | `b2b-retention` |
-| Upgrades, extra seats or more volume on a subscription with no contract and no account manager | outside this library |
 
 Four seams get crossed by accident. Each is spelled out under "Seams with neighbors" in
 `references/welcome-vocabulary.md`; read it before you hand a case to a neighbor.
