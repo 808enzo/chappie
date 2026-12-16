@@ -1,6 +1,6 @@
 ---
 name: experiments-and-holdouts
-description: Design a comparison a decision can rest on, from an A/B test to a control group or holdout. Use when sizing a test and its length, reading a result without over-reading it, or asking whether a mechanic produces anything beyond what customers would do on their own. Not the metric formula (metric-definitions) or the regular report (crm-reporting).
+description: Design a comparison a decision can rest on, from an A/B test to a control group or holdout. Use when sizing a test, reading a result without over-reading, what alpha, beta, confidence and power each mean, or what a mechanic adds beyond what customers would do alone. Not the metric formula (metric-definitions) or the regular report (crm-reporting).
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)

@@ -1,6 +1,6 @@
 ---
 name: voice-of-customer
-description: Ask customers about an experience, route what they say to an owner, and act on it. Use when setting up a post-purchase, post-delivery or post-cancellation survey, a low score arrives and nobody owns it, or nobody can tell whether a change customers asked for worked. Not the score's formula (metric-definitions) or product research.
+description: Ask customers about an experience, route what they say to an owner, and act on it. Use when setting up a post-purchase, post-delivery or post-cancellation survey, no one owns a low score, survey answers need reading into themes by part, or replies to a sent email hold objections. Not the score's formula (metric-definitions) or product research.
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)

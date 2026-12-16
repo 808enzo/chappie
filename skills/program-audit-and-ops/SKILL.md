@@ -1,6 +1,6 @@
 ---
 name: program-audit-and-ops
-description: Notice when something you launched has stopped working, respond, and decide what keeps running. Use when a flow goes quiet, a send goes out twice or to the wrong list, an export stops refreshing, a promo pool runs dry, or a metric sags for no clear reason. Not flow design (triggered-messages) or proof a change worked (experiments-and-holdouts).
+description: Decide what to do when something you launched breaks, which incident goes first, what keeps running, and who to tell. Use when a send went out late, twice or to the wrong list, a message showed someone else's name or order, or a flow slows or goes quiet. Not flow design (triggered-messages) or proof a change worked (experiments-and-holdouts).
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)

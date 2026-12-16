@@ -1,6 +1,6 @@
 ---
 name: triggered-messages
-description: Build flows fired by a customer event such as an abandoned cart, a browsed product, back in stock, a price drop or a birthday. Use when choosing which events deserve a message, setting the delay, the exit and the cascade, or untangling flows that collide. Not order and account notices (transactional-messaging) or welcome (welcome-and-activation).
+description: Build flows fired by a customer event such as an abandoned cart, a browsed product or back in stock. Use when choosing which events deserve a message, setting the delay, exit and cascade, untangling flows that collide, or a published cart rate beats yours. Not order and account notices (transactional-messaging) or welcome (welcome-and-activation).
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)

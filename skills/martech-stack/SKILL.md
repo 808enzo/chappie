@@ -1,6 +1,6 @@
 ---
 name: martech-stack
-description: Decide which system owns each fact, how fresh events are, and how to change platforms without losing the program. Use when two systems disagree on a customer, a segment stops filling though nobody changed it, events reach a trigger late, or a platform move is planned. Not segment design (segmentation) or trigger design (triggered-messages).
+description: Decide which system owns each fact, how fresh events are, and how to change platforms without losing the program. Use when two systems disagree on a customer, a CDP segment stops filling though nobody changed it, events reach a trigger late, or a platform move is planned. Not segment design (segmentation) or trigger design (triggered-messages).
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)

@@ -1,6 +1,6 @@
 ---
 name: lapse-and-winback
-description: Decide who counts as lapsed, catch people on the way out, and run one finite attempt to bring back those already gone. Use when nobody can say how long without a purchase counts as lapsed, win-back reaches people who just bought, or re-engagement never ends. Not a failed subscription charge (subscription-retention) or discount depth (offer-design).
+description: Decide who counts as churned, catch people on the way out, and run one finite attempt to bring back those already gone. Use when nobody can say how long without a purchase counts as lapsed, win-back reaches people who just bought, or re-engagement never ends. Not a failed renewal charge (subscription-retention) or discount depth (offer-design).
 license: MIT
 metadata:
   author: 808enzo (https://github.com/808enzo)
