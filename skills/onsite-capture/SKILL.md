@@ -161,11 +161,11 @@ Fixing the denominator is the whole argument. Widget conversion counts from
 impressions, so narrowing a point to the hottest visitors improves it while the base grows more
 slowly: fewer impressions, a better ratio, the same contacts or fewer. Counting against eligible
 sessions carries the same defect one step further back, because the display rule is what decides
-who is eligible. As a worked example, take a fixed population of 1,000 sessions, all of them eligible under the current
-rule. A point that returns 50 contacts reads as 50 per thousand; narrow it to the 100 hottest
-sessions and it returns 20 contacts and reads as 200 per thousand eligible, four times better,
-while the base receives 30 contacts fewer. Against the fixed population the same change reads 50
-down to 20, which is what happened.
+who is eligible. As a worked example with made-up numbers, take a fixed population of 1,000
+sessions, all of them eligible under the current rule. A point that returns 50 contacts reads as 50
+per thousand; narrow it to the 100 hottest sessions and it returns 20 contacts and reads as 200 per
+thousand eligible, four times better, while the base receives 30 contacts fewer. Against the fixed
+population the same change reads 50 down to 20, which is what happened.
 
 Before you close a period's reading, blame the points for a rate that slides while nothing on the site
 changed, report the rule's local efficiency, or measure a change to a point, read
