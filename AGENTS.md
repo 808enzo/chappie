@@ -8,8 +8,10 @@ a request conflicts with a rule here, stop and name the rule instead of working 
 ## What this repository is
 
 Chappie is a library of Agent Skills for lifecycle marketing, CRM and retention in B2C and B2B:
-the program a business runs on people already in its database. Every file except the validator in
-`scripts/` is Markdown, and nothing needs a build step.
+the program a business runs on people already in its database. Every skill file is Markdown, and
+nothing needs a build step. Outside `skills/`, the repository holds the plugin manifests in
+`.claude-plugin/`, the workflow, forms, templates and banner image in `.github/`, the Git files
+`.gitattributes` and `.gitignore`, `LICENSE`, and the validator in `scripts/`.
 
 The product is operating detail: steps in order, entry and exit conditions, thresholds and
 timings, edge cases, failure modes. Hold every change to one test: after reading the file, a
@@ -472,9 +474,11 @@ grep -rn '`<slug>`' skills/ | grep -v '^skills/<slug>/'
 grep -nE '\| `(metric-definitions|experiments-and-holdouts|consent-and-preferences|program-audit-and-ops|crm-reporting|contact-orchestration|martech-stack|triggered-messages|list-building)` \|$' skills/<slug>/SKILL.md
 
 # after changing a manifest, with the Claude Code CLI installed
-claude plugin validate --strict .
-# expect one warning: CLAUDE.md at the plugin root is not loaded as project context.
-# That file is for people editing this repository, not for plugin users, so skip --strict here.
+# Validation passes with one warning about the plugin: CLAUDE.md at the plugin root is not loaded
+# as project context. That file is for people editing this repository, not for plugin users.
+# --strict treats that warning as an error and fails on this repository (Claude Code 2.1.334,
+# 2026-12-16), so check the manifest without --strict. The plugin directory check also warns that
+# the plugin has no icon; that warning does not change the result.
 claude plugin validate .claude-plugin/plugin.json
 ```
 

@@ -134,7 +134,7 @@ and where your platform allows it, give the connection read-only access.
 ## Install
 
 Every skill is a plain [Agent Skills](https://agentskills.io/specification) folder, so any agent
-that reads `SKILL.md` can load it. Each agent has one of three statuses:
+that reads `SKILL.md` can load it. Here's what we've checked about installation:
 
 - **Checked:** Claude Code. Installed with `npx skills`, as the plugin and by hand, each into an
   empty project, on 2026-10-11.
@@ -143,7 +143,7 @@ that reads `SKILL.md` can load it. Each agent has one of three statuses:
   ([In the Claude app](#other-ways-to-install) says what to do). The ZIP upload has not been tried.
 - **Compatible by format:** Codex, OpenClaw, Hermes Agent, Cursor, GitHub Copilot, Gemini CLI,
   OpenCode, Windsurf, Cline, Roo Code, Kiro CLI, Goose and Amp. `npx skills` writes to a folder
-  that the agent's own documentation names. The agents themselves have not been run.
+  that each agent documents. We haven't verified installation in an empty project for these agents.
 
 Four of these agents, by their own documentation, behave in a way that affects the skills:
 

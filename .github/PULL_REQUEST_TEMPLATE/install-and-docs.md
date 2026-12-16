@@ -25,9 +25,8 @@ write "not needed". -->
 - [ ] If I changed installation steps, I ran them start to finish in an empty folder.
 - [ ] The anchors other files link to still work: `README.md#install`, `README.md#skills`,
       `ROADMAP.md#on-numbers`, `ROADMAP.md#not-in-version-1`.
-- [ ] If I changed a manifest, `claude plugin validate --strict .` passes, and
-      `claude plugin validate .claude-plugin/plugin.json` shows no warning beyond the one `AGENTS.md`
-      names.
+- [ ] If I changed a manifest, `claude plugin validate .claude-plugin/plugin.json` passes and shows
+      no warning about the plugin beyond the one `AGENTS.md` names.
 - [ ] If I changed a fixed block in `AGENTS.md` or in `scripts/validate`, I changed it in the other file
       too.
 - [ ] I ran the style pass from `AGENTS.md` on the text I changed.
