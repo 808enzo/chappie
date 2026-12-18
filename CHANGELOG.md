@@ -14,6 +14,47 @@ All 35 skills share one version number. No skill has a version of its own.
 - **Patch.** A correction inside a skill: a legal or channel rule updated to match its current
   source, or a step rewritten to read more clearly.
 
+## [1.4.0] - 2026-12-18
+
+The handoff between skills now fires only when your request asks for a part another skill owns,
+every neighbor table sends one question to one neighbor, and eight descriptions name the words you
+would type. No skill is renamed, so commands such as `/chappie:deliverability` keep working.
+
+### Changed
+
+- The handoff block in all 35 skills asks for a narrower trigger. A skill hands part of a question
+  to a neighbor only when the request itself asks for that part and the skill's own part cannot
+  answer it. When the skill answers the request itself, it adds no handoff and points to no
+  neighbor. The handoff form has three lines: the `Installed:` line is gone, and a skill no longer
+  gives the command that installs a missing neighbor. It says which skill is missing and leaves
+  that part unanswered.
+- Neighbor tables in all 35 skills: 591 rows, against 584 before. Fifteen rows that passed no
+  routing, confusion or hub test were cut, 22 were reworded (10 in the wording a hub takes
+  everywhere, 12 narrowed to what the skill actually hands over), and 18 rows naming several
+  skills became 40 rows of one question each.
+- Descriptions of eight skills, to name the symptoms in the words users type:
+  `program-audit-and-ops` (which incident goes first, a send gone out late or twice, another
+  person's name in a message), `voice-of-customer` (reading answers into themes, objections in
+  replies), `onsite-capture` (keyboard focus, contacts that never buy), `experiments-and-holdouts`
+  (what alpha, beta, confidence and power each mean), `email-design` (a clipped long message),
+  `triggered-messages` (a published cart rate that beats yours), `martech-stack` (a CDP segment),
+  `lapse-and-winback` (churned, a failed renewal charge).
+- `messaging-channels`: the platform figures in `references/messaging-vocabulary.md` now point to
+  the Sources block in `references/legal-regimes.md`, where the page and date of each one stand.
+- Four skills have tighter wording where a sentence repeated itself:
+  `consent-and-preferences`, `push-notifications`, `b2b-retention` and `transactional-messaging`.
+  No step, threshold or timing changed.
+- README and `AGENTS.md`: what was checked about installation, which files sit outside `skills/`,
+  and how to validate the plugin manifest. `claude plugin validate` is run without `--strict`,
+  because `--strict` fails on the known `CLAUDE.md` warning at the plugin root (Claude Code
+  2.1.334, 2026-12-16).
+
+### Fixed
+
+- `onsite-capture`: the worked example says in its first sentence that its numbers are made up.
+- `consent-and-preferences` and `push-notifications`: a sentence whose shortened wording lost the
+  noun it pointed at now names it.
+
 ## [1.3.0] - 2026-11-24
 
 ### Changed
@@ -206,6 +247,7 @@ First public release.
 Version 2 takes two topics this release leaves out: calls and voice, and AI inside the program.
 [ROADMAP.md](ROADMAP.md#not-in-version-1) gives the reason for each.
 
+[1.4.0]: https://github.com/808enzo/chappie/releases/tag/v1.4.0
 [1.3.0]: https://github.com/808enzo/chappie/releases/tag/v1.3.0
 [1.2.1]: https://github.com/808enzo/chappie/releases/tag/v1.2.1
 [1.2.0]: https://github.com/808enzo/chappie/releases/tag/v1.2.0
