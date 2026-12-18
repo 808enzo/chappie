@@ -113,7 +113,7 @@ and never hand its question back.
 | Texts and messaging apps: templates, carrier and platform rules, prices | `messaging-channels` |
 | Building a segment once the basis for its field exists | `segmentation` |
 | What varies inside the message once the basis exists | `personalization` |
-| Test design and the assignment log as a construction | `experiments-and-holdouts` |
+| Test design, and how the assignment log is built | `experiments-and-holdouts` |
 | What an ask for feedback says, and when it counts as marketing | `voice-of-customer` |
 | The account-level "do not contact" as a stage of a sales sequence | `b2b-lifecycle` |
 | The escalation route for a disclosure, and the capture point on the monitoring roster | `program-audit-and-ops` |
@@ -181,7 +181,7 @@ the join line, computed on every send, and the trace line, read by a person on a
 
 **Why sends and not people.** A base can be clean on paper and still send to the wrong people: the
 instruction that reached the email platform did not reach the text provider. The metric counts what left,
-because that is what the law regulates and the person received.
+because the law regulates it and the person received it.
 
 **Why not opt-in rate at the point.** It rises when the box is ticked by default and when the request is
 bundled into the terms, which is the opposite of the work. It is an input to the wording
