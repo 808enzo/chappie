@@ -61,7 +61,7 @@ Two more, specific to this skill:
 - **Never state a platform limit without its source and date.** Push changes with every release of
   an operating system or a browser, and a text written for an earlier release states its limits as
   confidently as a current one. The limits in `references/` each carry a primary source and the
-  date it was opened; a release after that date means opening it again.
+  date it was opened; a later release means reopening the source.
 
 ## When to use this
 
