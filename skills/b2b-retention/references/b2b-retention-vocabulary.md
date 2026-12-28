@@ -105,7 +105,9 @@ invoice it can still move to ended (a dispute settled as termination, a provisio
 **Undecided at the end.** A contract that needs a signature and reached its end date with neither a signature nor a notice.
 
 **Holdover.** Service continuing past the end date under a written extension that has an end date and a price. That end
-date is the **ceiling**. Without the writing there is no holdover, and access ends on the end date.
+date is the **ceiling**. Without the writing there is no holdover. Check any separate duties
+to continue service during a switch or allow data retrieval before ending access
+(`renewal-case.md`, steps 8 and 10).
 
 **Decided late.** A renewal signed after the decision point, inside a holdover.
 
@@ -185,7 +187,8 @@ Seven seams get crossed by accident, so state them outright.
   holds: a cure period that runs past the end of the contract term collects a debt, not a live contract, so the contract is
   live until the effective date of the non-renewal or of the termination, whichever comes first. The rule has a price: a longer cure period or holdover
   raises retention by construction, so the count and revenue of contracts in collection and in holdover stand beside the
-  retention line. A holdover without a written extension does not exist; access ends on the end date.
+  retention line. A holdover requires a written extension. Keep required transition service
+  and data retrieval separate from the holdover and check both before ending access.
 - **The scoring of signals is the neighbor's; the contract's criteria are this skill's.** `lapse-and-winback` scores the
   signals of a departure, an account's included. The contract supplies criteria (seats in use against the account's own
   norm, the champion leaving, a request to reduce, a request for exit terms), the account manager validates, and a signal

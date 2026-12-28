@@ -122,10 +122,13 @@ do in `subscription-retention`. Record a notice that arrived in a form other tha
 whether the form is valid is a question for counsel, and the form is never used to renew a contract against the
 customer's plainly stated will.
 
-**8. A holdover exists only in writing and with a ceiling.** A contract that needs a signature reached its end date with
-neither a signature nor a notice, and the service continues: that happens only under a written extension with an end date
-(the ceiling) and a price. Without one, access ends under the contract on the end date, so a silent holdover does not
-exist. Until the ceiling the contract is live for every retention denominator. The departure date is the date the case
+**8. A holdover exists only in writing and with a ceiling.** If the term ends without the
+required signature or a notice, check for a written extension with an end date (the ceiling)
+and a price. Without it there is no holdover. Before ending service at term end or at the
+ceiling, check step 10. Preserve service during a required transition and retrieval access
+after it. Neither counts as a holdover or a decision to renew. Resolve conflicting dates
+with counsel before cutting access or recording departure. For an ordinary holdover, until
+the ceiling the contract is live for every retention denominator. The departure date is the date the case
 closes: a signature makes it decided late, with the new term running from the original end date; the ceiling passing with
 no signature ends it, and the departure date is the ceiling. The rule has a price. On every day of a holdover a contract
 nobody signed counts as retained, so the count and revenue of contracts in holdover on the period's end date stand beside
@@ -215,9 +218,10 @@ beside it come from this record and from nothing else.
   reseller's order; the case runs with both parties; the
   notice under § 5-903 comes from the party to the customer's contract.
 - **A public buyer.** A renewal is the exercise of an option by a date the contract sets, and that date is the decision
-  point; an option not exercised in time leaves the case undecided at the end. Service continues only under a written extension
-  with an end date, such as a bridge order the buyer's rules allow; otherwise access ends on the end date, even while the
-  buyer runs a new procurement. That procurement is a deal in `b2b-lifecycle`'s procurement window, and a contract won
+  point; an option not exercised in time leaves the case undecided at the end. Check for a
+  written extension with a price and end date, such as a bridge order the buyer's rules
+  allow. Without one, end ordinary access at term end subject to the transition and retrieval
+  checks in steps 8 and 10. A new procurement is a deal in `b2b-lifecycle`'s procurement window, and a contract won
   after the case ended is recorded as a return.
 - **The customer acquired mid-term.** The contract follows its assignment clause, and the opening date moves earlier: the
   new economic buyer has a different approval time and no record of it.
