@@ -66,13 +66,16 @@ gap in the period under review. Compare like seasons and contact
 policies. Choose the shortest tested cutoff within the agreed limit. With no limit, no eligible
 people or no acceptable cutoff, report the counts and leave removal pending.
 
-Pause the silence clock during a holdout. Exclude that time from calibration and preserve the
-state at assignment (`experiments-and-holdouts`). Process refusals and expired permissions
-immediately, even in a holdout.
+Pause the silence clock during a holdout that withholds the contact you are measuring.
+Exclude that time from calibration and preserve the state at assignment
+(`experiments-and-holdouts`). Process refusals and expired permissions immediately, even in
+a holdout. A skipped send supplies no evidence of silence.
 
 **4. Fit any win-back inside the active period.** The sequence itself belongs to
-`lapse-and-winback`. Recheck the basis and the active cutoff before each send. If no eligible
-time remains, skip the attempt. Two requirements come from the base side and belong here:
+`lapse-and-winback`. Before enrollment and again before each send, including queued messages,
+exclude anyone in a holdout for this attempt or for all marketing. Recheck the basis, refusals
+and active cutoff. Skip the attempt if any check fails or no eligible time remains. Do not
+replay withheld messages when the holdout ends. Two requirements belong here:
 
 - **It has an end.** A sequence with no end turns the silent group into a permanent segment nobody
   removes, and it distorts every denominator while it sits there.
