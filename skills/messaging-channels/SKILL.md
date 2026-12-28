@@ -191,11 +191,10 @@ provider. A request that stops before handoff adds no one. The numerator counts 
 **Why not reachability loss.** That metric's numerator is the loss event; this one's is the reach.
 The STOP and the block that end reachability are read beside this metric and handed to that one.
 
-**Why not opt-in rate or the price of a conversation.** Opt-in rate rises when the box is ticked by
-default; the capture point belongs to `onsite-capture`, and `consent-and-preferences` rejects the rate
-as a control metric for the same reason. The price of a conversation
-falls when marketing goes out as utility, the miscategorization this skill works against, until the
-platform recategorizes the template; it is read beside, as cost per reached person, and not promoted.
+**Why not opt-in rate or cost.** A preselected box can inflate opt-ins. Check the capture point
+with `onsite-capture` and the basis with `consent-and-preferences`. Report cost per reached
+person separately. Before quoting WhatsApp charges, read `references/send-and-cost.md`: check
+the delivered message, its pricing category, the market and any applicable exception.
 
 **What raises it without better work.** Reachability checked before the request keeps people this
 channel cannot reach out of the denominator: they were never addressed here. For the next route,

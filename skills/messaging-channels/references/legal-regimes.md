@@ -16,28 +16,31 @@ it rests on at the end. This is not legal advice.
 Eight rules, each with the boundary it does not cross.
 
 - **WhatsApp: opt-in before contact, opt-out honored anywhere, templates outside the window.** The
-  WhatsApp Business Messaging Policy allows contact "only" if "(a) they have given you their mobile
-  phone number; and (b) you have received opt-in permission from the recipient confirming that they
-  wish to receive subsequent messages or calls from you". You "must respect all requests (either on or
+  WhatsApp Business Messaging Policy refers to a "mobile phone number or username" and requires
+  opt-in permission. Meta's separate opt-in guide still specifies a mobile number. Keep the
+  number and verifiable opt-in for the named business; do not rely on a username alone.
+  You "must respect all requests (either on or
   off WhatsApp) by a person to block, discontinue, or otherwise opt out of communications from you via
-  WhatsApp, including removing that person from your contacts list". You "may reply to a user message
-  without use of a Message Template as long as it's within 24 hours of the last user message"; outside
-  that window "you may only send messages via approved Message Templates".
+  WhatsApp, including removing that person from your contacts list". Meta's pricing guide states
+  "Businesses can only send non-template messages to users when this window is open." Each user
+  message starts or resets the 24-hour window. Outside it use only approved templates.
   **Who this does not bind:** other messaging platforms and SMS, which have their own rules. It is a
   platform rule that Meta enforces through standing and access, not a statute.
 - **WhatsApp: what the opt-in has to say.** Meta's opt-in guidance says businesses "must clearly state
   that a person is opting in to receive communication from the business", "must clearly state the
-  business's name", and that the opt-in covers "the different categories of messages that a business
-  will send"; the supported methods are "SMS, Website, By phone (using an interactive voice response
-  (IVR) flow), In person or on paper". The same page says "Our systems will rate limit businesses if
-  the business's quality is low for a sustained period of time."
+  business's name". Record the categories the person expects and verify that the opt-in covers
+  the planned message. Use a collection method that meets applicable law.
   **Who this does not bind:** the lawful basis itself, which is the neighbor's question under the
   person's country; this is a condition of the platform.
 - **WhatsApp: limits, categories, pauses, time-to-live and pricing are platform rules.** Each
-  platform figure in `references/` carries its page and date: the rule files end in a Sources block,
-  and `messaging-vocabulary.md` points to the block below. Effective July 1, 2025, "Meta charges on a
-  per-message basis" and "you are only charged when a template message is delivered"; templates
-  "must be categorized as authentication, marketing, or utility"; a template at the lowest quality is
+  business phone number shares its portfolio's limit with the other numbers in it. The limit
+  counts unique user numbers reached outside the service window over a moving 24 hours.
+  Check pricing separately. Meta charges per delivered message by category and market.
+  Since October 1, 2026, check utility messages even inside the service window. The monthly
+  free tier covers 1,000 delivered service messages per business phone number. The separate
+  free entry point window can stay open for "up to 7 days" from a qualifying response. It
+  does not waive Meta Business Agent charges. See `send-and-cost.md` for the checks.
+  A template at the lowest quality is
   paused for 3 hours, then 6 hours, then disabled; marketing template messages to one person are
   limited by the platform across all businesses.
   **Who this does not bind:** other messaging apps, RCS and SMS. A release after the date on the page
@@ -116,7 +119,11 @@ Eight rules, each with the boundary it does not cross.
   into receiving your messages".
   **Who this does not bind:** SMS and WhatsApp; RCS delivered through a carrier's own platform rather
   than Google's. It is a platform rule.
-- **Twilio: how one provider executes keywords and reports statuses.** Twilio handles "STOP,
+- **Twilio: consent, identification, keywords and statuses.** Keep proof by recipient,
+  sender and subject. Promotions require "prior express written consent". Identify the sender
+  in each message except follow-ups to an ongoing conversation. The initial message needs
+  "Reply STOP to unsubscribe" or an equivalent standard opt-out keyword. Registration alone
+  cannot prove the person's consent. Twilio handles "STOP,
   UNSUBSCRIBE, END, QUIT, STOPALL, REVOKE, OPTOUT, and CANCEL" by default; "stop", "start", "unstop" and
   "help" are reserved and cannot be removed; after a stop keyword Twilio "adds this phone number to a
   list of blocked numbers" and "any subsequent outgoing messages from your account to this user will
@@ -133,21 +140,19 @@ Eight rules, each with the boundary it does not cross.
 
 **Sources, opened 2026-09-15 unless dated separately.**
 
-- WhatsApp Business Messaging Policy: https://whatsappbusiness.com/policy/
-- Meta, WhatsApp Business Platform, Getting opt-in:
+- WhatsApp Business Messaging Policy, contact and opt-out, opened 2026-12-28: https://whatsappbusiness.com/policy/
+- Meta, WhatsApp Business Platform, Getting opt-in, Requirements, opened 2026-12-28:
   https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in
-- Meta, WhatsApp Business Platform, Pricing (message categories, per-message pricing from July 1,
-  2025, the 24 hour customer service window, the 72 hour free entry point window in which every message
-  is free, utility templates free inside the window): https://developers.facebook.com/docs/whatsapp/pricing
-- Meta, WhatsApp Business Platform, Messaging limits (set per business portfolio and shared by its
-  numbers): https://developers.facebook.com/docs/whatsapp/messaging-limits
+- Meta, WhatsApp Business Platform, Pricing, Customer service window, Free entry point window and Effective October 1, 2026, opened 2026-12-28: https://developers.facebook.com/docs/whatsapp/pricing
+- Meta, WhatsApp Business Platform, Messaging limits, portfolio and scaling paths, opened 2026-12-28: https://developers.facebook.com/docs/whatsapp/messaging-limits
+- Twilio, Messaging Policy, Consent, Sender Identification Requirements and Revocation of Consent, opened 2026-12-28: https://www.twilio.com/en-us/legal/messaging-policy
 - Meta, Template fundamentals (statuses, review):
   https://developers.facebook.com/docs/whatsapp/message-templates/guidelines
 - Meta, Template categorization (mixed content, recategorization):
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
 - Meta, Template quality rating:
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality
-- Meta, Template pausing:
+- Meta, Template pausing, opened 2026-12-28:
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing
 - Meta, Per-user marketing template message limits:
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits

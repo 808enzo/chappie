@@ -83,8 +83,9 @@ is unsupported. Log any sends within the window by system and track application 
 stop; the same elements the carriers' principles put in the opt-in confirmation of a recurring
 program. No promotional content.
 
-**6. Route everything else as a reply.** A tapped button and a free-text reply open the reply window
-and a conversation: `chat-and-bots` gives it an issue and an assignee. Every automated message that can
+**6. Route everything else as a reply.** For WhatsApp, confirm that a tap actually sent a user
+message before resetting the reply window. For a conversation, `chat-and-bots` gives it an issue
+and an assignee. Every automated message that can
 be answered says in its own text whether replies are read, so that a person who writes back to an
 unattended origin learns it before they wait. Check a STOP reply to an authentication code under the
 same route and scope rules as other replies (steps 1 and 2).
@@ -128,8 +129,9 @@ The platform rows carry their sources below. The last row is yours.
 - **A one-way origin.** Take a valid withdrawal through the disclosed alternative route. Start at
   step 2 and count from receipt on that route. For a designated web page, confirm there as in step 3
   and verify application in steps 4 and 8 even when there is no provider block or reply.
-- **A reply after the platform's window closed.** It opens a new one: answer freely, and the
-  conversation is `chat-and-bots`'.
+- **A WhatsApp message after the window closed.** Check for a withdrawal first. Recalculate
+  the reply window from the new user message. Verify basis, permitted format and price before
+  answering. `chat-and-bots` owns the conversation.
 - **A stop in reply to an authentication code.** Record the valid revocation's scope (steps 1 and 2).
   On Twilio, later messages to the blocked number fail with error 21610, including the next code the
   person asks for. Do not lift or route around the block. On error 21610, offer another permitted

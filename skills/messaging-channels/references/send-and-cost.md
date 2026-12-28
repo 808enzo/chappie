@@ -34,19 +34,17 @@ template category. The class is the neighbors' word and the category the platfor
 is marketing: the platform's categorization page treats "an order update with a promo or a feedback
 survey with promotional content" as marketing, and the carriers' principles say that "adding a
 call-to-action (e.g., a coupon code to an informational text) may place the message in the promotional
-category". A service line with a promotional sentence loses its class with the gatekeeper and with the
-law at the same time (`transactional-messaging`, `consent-and-preferences`). The platform also runs "a
+category". Recheck platform category and legal purpose separately when adding promotional
+content (`transactional-messaging`, `consent-and-preferences`). The platform also runs "a
 recurring process to identify and update approved templates that should be of a different category",
 with notice before the change; when a utility template becomes marketing, its price, its per-user
 limit and its opt-in requirement change with it.
 
-**2. Pick the regime.** A reply window is open when the person's last message is younger than 24
-hours: you may write freely, and utility templates sent inside it are free. When a conversation starts at an entry point the pricing page counts as free and you answer
-inside the reply window, a 72 hour free entry point window opens in which every message you send is
-free. It does not extend the reply window: once 24 hours pass without a message from the person, only
-templates go out, free until the 72 hours end. Which entry points qualify is on that page. Outside a
-window, only an
-approved template of the right category goes out. SMS has no regime of this kind; its obligation is
+**2. Check the reply window at send time.** On WhatsApp, each user message opens or resets
+the 24-hour customer service window. Check any qualifying call under Meta's separate calling
+rules. Inside the window you can use a non-template message if the other checks pass. At
+expiry use only an approved template of the right category. A business reply, an agent's
+working hours and a pricing exemption do not extend the window. SMS has no such window. Check
 the keyword table (`references/keywords-and-replies.md`). Marketing inside an open window still stands
 on an opt-in for marketing: the platform's opt-in covers categories, and a reply that carries a
 promotional block is a touch for `contact-orchestration`, as `chat-and-bots` already counts it.
@@ -55,6 +53,11 @@ promotional block is a touch for `contact-orchestration`, as `chat-and-bots` alr
 withdrawal in the person's `consent-and-preferences` record covers this send. If it does, stop the
 send on the withdrawn basis, including any matching sends still in the queue. If it does not,
 continue the checks only if the basis still holds and the channel rules allow the send.
+
+For Twilio, verify consent for the sender and subject, including proof of prior express
+written consent for promotions. Check sender identification and the initial opt-out wording
+in `legal-regimes.md`. A registered origin, a phone number on an order or permission to email
+does not authorize a promotional text. A request for an access code covers no promotion.
 
 Log a send you stop for lack of a basis as not sent, with the reason. If the program already handed
 the send to the channel layer and you stop it before submitting it to the provider, log the outcome
@@ -111,10 +114,25 @@ online three weeks after the offer ended. If no delivered status arrives for a s
 message before the expiry, assume it was dropped. A text has the provider's validity period, under
 the same rule: the moment the content stops being true, as `push-notifications` sets it.
 
-**7. Price the send before it leaves.** A text costs the price of a part times the number of parts,
-billed for what was submitted; an undelivered text still costs. A WhatsApp template costs per
-delivered message, by category, since July 1, 2025; an attempt with a paused template is refused and
-not charged; a utility template inside an open window is free. A refusal with code 131049 means the
+**7. Price the send before it leaves.** For SMS billed on submission, multiply the segment
+price by the number of parts, including submitted texts that fail to arrive. For WhatsApp,
+use Meta's rate card for the delivery date in the messaging account's time zone. Match the
+recipient's country calling code, category and applicable volume tier. Reconcile estimates
+with delivery status and the pricing record. Add any separate provider fees.
+
+- Since October 1, 2026, an open customer service window alone does not make utility or service
+  messages free. Check any free entry point first. For service messages, check the remaining
+  monthly allowance for that business phone number. Do not apply it to utility templates.
+- For an eligible click-to-WhatsApp ad in the Android or iOS app, a qualifying response during
+  the customer service window starts a free entry point window at the response. It can last
+  up to seven days. Verify that it is still open. Meta waives charges for marketing, utility,
+  authentication and service messages there, including the qualifying reply. Meta Business
+  Agent messages remain chargeable. Recheck format and permission separately. Recheck the
+  applicable rate card for deliveries from January 1, 2027, in the account's time zone.
+- A paused template is rejected without a Meta delivery charge. Hold dependent sends until the
+  template is active and the audience, basis and expiry still pass.
+
+A refusal with code 131049 means the
 person has reached the marketing template limit the platform applies across all businesses: do not
 retry for at least 24 hours, and hand the send to the cascade as held. The price decides where a
 pitch whose only outside channel is a text shows first: inside the product for people who open the
@@ -155,13 +173,14 @@ provider states it. Send in the recipient's local time; the quiet hours belong t
 
 | Quantity | Value | Where it comes from |
 |---|---|---|
-| Reply window | 24 hours from the person's last message | platform rule, Meta |
-| Free entry point window | 72 hours from your reply inside the reply window; every message in it is free; the reply window inside it stays 24 hours | platform rule, Meta |
+| Reply window | 24 hours from the latest qualifying user event; check the current status before sending | platform rule, Meta |
+| Free entry point window | up to 7 days from the qualifying reply in step 7; separate from the 24-hour reply window | platform rule, Meta |
 | Segment | 160 GSM-7 or 70 UCS-2; concatenated 153 or 67 per part; one character outside GSM-7 switches the whole message | platform rule, Twilio and Vonage |
 | Concatenation ceiling | the provider's; Twilio states 1,600 GSM-7 or 700 UCS-2 characters | platform rule, Twilio |
 | Default time-to-live, WhatsApp | authentication 10 minutes (30 days if created before October 23, 2024); utility and marketing 30 days | platform rule, Meta |
 | Time-to-live ranges, WhatsApp | authentication 30 seconds to 15 minutes; utility 30 seconds to 12 hours; marketing 12 hours to 30 days | platform rule, Meta |
-| Pricing, WhatsApp | per delivered template message, by category, from July 1, 2025; utility inside a window free; paused template attempts not charged | platform rule, Meta |
+| Pricing, WhatsApp | per delivered message by category and market since July 1, 2025; check the October 1, 2026 changes in step 7 | platform rule, Meta |
+| Service allowance | first 1,000 delivered service messages per business phone number each month from October 1, 2026; no rollover. Check for charges from the 1,001st and verify a payment method before relying on delivery beyond the allowance | platform rule, Meta |
 | Per-user marketing limit | code 131049; no retry for at least 24 hours | platform rule, Meta |
 | Expiry | the moment the content stops being true | yours |
 | Segments per marketing text | counted on the final text; the aim is one | yours |
@@ -170,12 +189,12 @@ The platform rows are class 2 and carry their sources below. The last two are yo
 
 ## Edge cases
 
-- **The platform recategorized a template.** A utility template is now marketing: its price rose,
+- **The platform recategorized a template.** A utility template is now marketing: reprice it,
   the per-user limit applies, and the person needs an opt-in for marketing on record. The service line
   that used it is no longer a service line. Remove the promotional element and submit a new utility
   template; do not keep sending the old one to people with a service basis only.
-- **The person replied, and a neighbor wants the answer to carry an offer.** Inside the window the
-  text is free, but marketing stands on the marketing opt-in, and the reply with an offer is a touch
+- **The person replied, and a neighbor wants the answer to carry an offer.** Check the price
+  under step 7. Marketing requires a marketing opt-in, and the reply with an offer is a touch
   under the cap.
 - **An authentication code.** The default expiry is 10 minutes. The code does not fail over on its
   own: at its deadline the screen offers the other channel and the person chooses
@@ -200,12 +219,9 @@ offer's end. The time-to-live was left at its 30 day default.
 marketing price; refusals with code 131049 on a service line; a person with a service basis only
 receiving what the platform now calls marketing.
 
-**Sources for the platform rules in this file, each opened 2026-09-15.**
+**Sources for the platform rules in this file, opened 2026-09-15 unless noted.**
 
-- Meta, WhatsApp Business Platform, Pricing (categories, per-message pricing from July 1, 2025,
-  charged when delivered, the 24 hour customer service window, the 72 hour free entry point window in
-  which every message is free while only templates go out once the 24 hours close, utility templates
-  free inside the window): https://developers.facebook.com/docs/whatsapp/pricing
+- Meta, WhatsApp Business Platform, Pricing, Customer service window, Free entry point window, Free tier of monthly service messages and Effective October 1, 2026, opened 2026-12-28: https://developers.facebook.com/docs/whatsapp/pricing
 - Meta, Template categorization (mixed content, recategorization with notice):
   https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
 - Meta, Template fundamentals (review on creation and after editing, statuses):

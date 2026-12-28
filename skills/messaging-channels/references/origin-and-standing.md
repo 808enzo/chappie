@@ -43,9 +43,10 @@ sample messages; a short code under the Common Short Code program, and a toll-fr
 own program, whose rules are left to you. Unregistered traffic from a ten-digit number draws
 additional carrier fees; what a carrier does with it beyond the fee is what your provider reports. WhatsApp: a business portfolio, a
 phone number, business verification. Newly created portfolios have a messaging limit of 250 unique
-recipients outside a reply window in a moving 24 hour period, and it rises to 2,000 with business
-verification or with 2,000 messages delivered outside reply windows to unique numbers in a 30 day
-moving period using templates with a high quality rating. The limit belongs to the portfolio and every
+recipients outside a reply window in a moving 24 hour period. For a rise to 2,000, check business
+verification, eligible partner verification or 2,000 messages delivered outside reply windows to
+unique numbers in a moving 30-day period using high-quality templates. Meta reviews quality and
+can deny the increase. Verify the approved limit before expanding. The limit belongs to the portfolio and every
 number in it spends the same limit. RCS: an agent, verified and launched. Alphanumeric sender IDs: the
 registration rules differ by country and are left to you, and the ID cannot receive a reply. Under the
 United States TCPA rule, if the texting protocol does not allow replies, disclose that technical
@@ -80,10 +81,10 @@ step is released by the previous step's signals, here the gatekeeper's rather th
 provider's. On WhatsApp the first tier inside open windows makes no progress toward the limit: only
 messages delivered outside a reply window count toward the 2,000 that a new portfolio needs to raise
 its limit without verification, and a free-form reply gives no template a rating. The service lines to recent buyers,
-sent as templates outside a window, are the tier that counts. Above 2,000 the limit rises on its own:
-when the portfolio has used at least half of its current limit in the last 7 days with
-high-quality messaging across all numbers and templates, the limit rises one level within 6 hours,
-through 10,000 and 100,000 to unlimited. No such published ladder exists for a carrier, so the audience
+sent as templates outside a window, can count if they qualify. Above 2,000 Meta can raise the
+limit automatically based in part on quality and use. Requirements vary by portfolio. Read the
+current limit and qualification rules in WhatsApp Manager before widening the audience.
+For a carrier, verify its own limits first. The audience
 sets the volume there: send to the tier that answered without complaint, and widen when the register in
 step 5 stays clean.
 
@@ -122,9 +123,9 @@ table across with it, and treat the new origin as new for the ramp.
 | Quantity | Value | Where it comes from |
 |---|---|---|
 | WhatsApp messaging limit of a new portfolio | 250 unique recipients outside a reply window per moving 24 hours | platform rule, Meta |
-| Rise to 2,000 | business verification, or 2,000 messages delivered outside reply windows to unique numbers within a 30 day moving period, with templates rated high | platform rule, Meta |
+| Rise to 2,000 | verify the approved increase after the quality review; see the verification and volume paths in step 2 | platform rule, Meta |
 | Who spends the limit | every number in the portfolio | platform rule, Meta |
-| Rise above 2,000 | at least half of the current limit used in the last 7 days with high-quality messaging, then one level up within 6 hours: 10,000, 100,000, unlimited | platform rule, Meta |
+| Rise above 2,000 | check portfolio eligibility and the actual limit before planning for 10,000, 100,000 or unlimited | platform rule, Meta |
 | Template pause at the lowest quality | 3 hours, then 6 hours, then disabled; attempts are rejected and not charged | platform rule, Meta |
 | Per-user marketing limit | refusal code 131049; do not retry for at least 24 hours | platform rule, Meta |
 | Deactivation files | processed regularly, "e.g., daily" | industry principle, CTIA 5.1.5 |
@@ -164,9 +165,9 @@ limit before the service line ran. Step 3 was skipped, or answered with a separa
 limit or a template.
 
 **The limit has sat at 250 for months.** The sign: deliveries outside a window stop at 250 people a day
-while the base is larger. The business was never verified, and the other route never completes: its
-2,000 unique numbers take at least eight days of 250 different people each, on templates rated high,
-and a daily send that starts from the top of the same list reaches the same 250 people every day.
+while the base is larger. Check verification, unique numbers reached on qualifying templates in
+the moving period, and Meta's decision. A recurring send to the same people does not demonstrate
+that you reached 2,000 unique numbers.
 
 **The carrier bills for unregistered traffic.** The sign: a fee line in the provider's invoice. Step
 2 was skipped, or a new number was added without a registered campaign.
@@ -175,10 +176,9 @@ and a daily send that starts from the top of the same list reaches the same 250 
 event in the window, or with a basis dated the day of an import. A rented or shared list, which the
 carriers' principles rule out, or a list whose basis does not cover this channel.
 
-**Sources for the platform and industry rules in this file, each opened 2026-09-15.**
+**Sources for the platform and industry rules in this file, opened 2026-09-15 unless noted.**
 
-- Meta, WhatsApp Business Platform, Messaging limits (250, 2,000, the 30 day and 7 day criteria, one
-  level within 6 hours, one limit per portfolio shared by its numbers):
+- Meta, WhatsApp Business Platform, Messaging limits, Scaling paths and Automatic scaling, opened 2026-12-28:
   https://developers.facebook.com/docs/whatsapp/messaging-limits
 - Meta, WhatsApp Business Platform, Getting opt-in (rate limiting of a business whose quality stays
   low): https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in

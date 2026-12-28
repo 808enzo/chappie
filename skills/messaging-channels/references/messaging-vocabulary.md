@@ -19,12 +19,13 @@ encoding sizes and the capability check, rest on the pages listed under Sources 
 Three properties make the channel unlike any other in this library.
 
 1. **The gatekeeper prices every message and scores the sender collectively.** A carrier bills per
-   segment; a messaging platform bills per delivered template, by category. The platform reads
+   segment under a per-part tariff; WhatsApp prices delivered messages by category and market.
+   The platform reads
    blocks and reports, pauses a template or holds the business at its limit. One bad send costs every
    send after it.
 2. **A message from the business and a reply to the person are two regimes.** Outside a reply window
    the business speaks only through approved templates of a declared category; inside 24 hours of
-   the person's last message it speaks freely. SMS has no window, and instead has keywords that have
+   the person's last WhatsApp message a non-template reply can qualify. SMS has no such window and has keywords that have
    to work.
 3. **The address is a phone number, and the person may not be on the platform.** Reachability is
    checked per platform: RCS by a capability check on the device, WhatsApp by the provider's error on
@@ -57,8 +58,7 @@ register. Not the person's basis for receiving texts, which is a record in `cons
 
 **Messaging limit.** On WhatsApp, the number of unique recipients a portfolio may message outside a
 reply window in a moving 24 hour period: 250 for a new portfolio, then 2,000, 10,000, 100,000,
-unlimited. It rises on delivered volume with high-quality templates, and every number in the portfolio
-spends the same limit.
+unlimited. Check the actual approved limit in the portfolio. Every number in it shares that limit.
 
 **Quality rating.** The platform's rating of a template, from usage, customer feedback and
 engagement: GREEN, YELLOW, RED, and UNKNOWN on a template that has no signals yet.
@@ -103,14 +103,14 @@ platform when the content says otherwise. Mixed content is marketing.
 and language fixed; an edit starts a new review. The only form a message may take outside a reply
 window.
 
-**Reply window.** The period after the person's last message in which the business may write freely;
-24 hours on WhatsApp, which calls it the customer service window. A tapped button opens one. Not the
-settle window of `chat-and-bots`, which is how long that skill waits before counting an issue settled.
+**Reply window.** On WhatsApp a user message opens or resets the 24-hour customer service
+window. Count a button only when it generates a user message. Verify the window before a
+non-template reply. Check permission and pricing separately. The settle window of `chat-and-bots`
+determines when to count an issue as settled.
 
-**Free entry point.** The pricing page's term for a conversation that begins through one of the
-platform's qualifying entry points. If you answer inside the reply window, a 72 hour window opens in
-which every message is free. It does not extend the reply window: after 24 hours without a message
-from the person, only templates go out. The page lists which entry points qualify.
+**Free entry point.** A WhatsApp pricing exception for eligible traffic, lasting up to seven
+days from the qualifying reply. It does not extend the customer service window. Verify
+eligibility, category and expiry in `send-and-cost.md`, step 7.
 
 **Segment.** The unit a carrier bills a text by: 160 characters in GSM-7 or 70 in UCS-2 for a single
 message, 153 or 67 per part when concatenated. One character outside GSM-7 switches the whole message
