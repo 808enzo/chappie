@@ -42,7 +42,8 @@ guess.
 provider's environments or concentrated in one? Check the affected seed mailbox with `email-design`
 for a concentrated fall. For a broad fall, check shared template changes and whether test clicks
 reach the correct report before investigating placement. Neither pattern proves a cause.
-Compare absolute rates and weights. With only one known environment and a positive rate, its
+Compare absolute rates and weights. If one environment dominates or is the only one known,
+open its seed mailbox before changing volume even when every row fell. With only one known environment and a positive rate, its
 environment index is 1. With more than one, a dominant row can still move substantially.
 With no qualifying clicks across known environments, the index is undefined.
 

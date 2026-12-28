@@ -31,9 +31,9 @@ identities, not about companies.
 **Mailbox provider.** The receiving side that decides whether to accept a message and where to file
 it. Called the provider throughout. It decides independently of every other provider.
 
-**The pair.** One sending identity and one provider, read over a period. The unit of this skill:
-reputation, thresholds and incidents all live on a pair, which is why a number averaged across
-providers hides the thing you are looking for.
+**The pair.** One sending identity and one provider, read over a period. Use it to investigate
+reputation and incidents. For bulk sender status, combine traffic as the provider specifies
+in `legal-regimes.md`, even when that spans several identities.
 
 ## Acceptance and placement
 
@@ -82,12 +82,11 @@ colliding.
 **DMARC.** The policy telling a provider what to do when authentication does not line up, and the
 mechanism that reports back who is sending under your domain.
 
-**Alignment.** The separate check that the domain in the From header matches the domain that signed
-the message or the domain in the Return-Path. Passing SPF and DKIM while failing alignment is
-common and is the usual reason a bulk requirement is not met.
+**Alignment.** Check the From domain against the authenticated SPF and DKIM domains under
+the applicable alignment mode. At least one passing result must align for DMARC.
 
-**Return-Path.** The technical address failures are returned to. Sending through a platform puts
-the platform's domain here by default, which is what breaks alignment.
+**Return-Path.** The technical address failures are returned to. If a platform uses its own
+domain here, verify SPF alignment and check the DKIM result separately.
 
 ## Reputation
 

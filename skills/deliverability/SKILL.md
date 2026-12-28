@@ -223,7 +223,7 @@ what each rule governs.
 - **Yahoo, a platform rule:** authentication, the spam rate and how Yahoo computes it, and what a bulk sender
   needs on top, one-click unsubscribe included.
 - **Microsoft, for consumer Outlook.com domains, a platform rule:** what a high-volume sender must pass, and
-  the rejection that follows a failure.
+  which rejection a failure can trigger.
 - **One-click unsubscribe, RFC 8058:** the two headers and what the address must carry.
 - **Public blocklists, their operators' own rules:** who may request a removal, and how.
 

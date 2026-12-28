@@ -46,19 +46,15 @@ in transit and who signed it, DMARC says what a provider should do when the firs
 up. What you check is the authentication result in a message you received, not the configuration
 screen that produced it.
 
-**4. Check alignment separately, because this is the step that fails.** The domain in the From
-header has to match the domain that signed the message or the domain in the Return-Path. Sending
-through a platform puts the platform's domain in the Return-Path by default, and then SPF passes
-while alignment does not. The fix is your own subdomain in the Return-Path. Providers state the
-requirement as alignment with a passing SPF or DKIM result. One aligned pass can satisfy DMARC.
+**4. Check alignment separately.** Compare the From domain with the domains that passed SPF
+and DKIM. Apply the configured alignment mode to each comparison. One aligned pass can satisfy DMARC.
 That does not waive a provider's separate requirement to pass both SPF and DKIM.
 
-**5. Build the exit route the way providers require it, not only the way the law does.** A
-one-click unsubscribe header plus a visible unsubscribe link in the body. This is a provider
-requirement, and in both regimes named in `SKILL.md` its deadline for honoring a request is the
-shorter one, which makes the provider rule the binding one. The legal side is in `legal-regimes.md`; the
-operational consequence is that your suppression list has to refresh faster than the shortest
-applicable window.
+**5. Check the exit route.** For bulk marketing and subscribed messages to personal Gmail and
+Yahoo accounts, test one-click unsubscribe and a visible body link. Check the scope and timing
+for this provider and message in `legal-regimes.md`. Distinguish a recommendation from a
+requirement. Suppress covered sends immediately, including queued messages. Verify propagation
+against the earliest applicable deadline.
 
 **6. Choose a shared or a dedicated IP deliberately.** A dedicated IP means you build a reputation
 from nothing, which is an advantage only at a volume large enough that the provider sees you
@@ -108,9 +104,9 @@ threshold from your own history and read it per provider, which is `placement-re
 
 ## Edge cases
 
-- **The platform's domain sits in your Return-Path.** SPF passes on the platform's domain and
-  alignment fails on yours. Recipients may also see the message marked as sent through another
-  domain. Nothing looks wrong until volume rises.
+- **The platform's domain sits in your Return-Path.** SPF can pass for that domain without
+  aligning with yours. Check for an aligned DKIM pass. If you need SPF alignment, configure
+  a return domain that meets the applicable alignment mode and retest.
 - **One domain, several sending platforms.** DKIM is fine: each platform signs with its own
   selector and they do not collide. SPF is not: a domain must publish exactly **one** SPF record
   listing every source. Two records beginning `v=spf1` break the check entirely.
@@ -119,10 +115,9 @@ threshold from your own history and read it per provider, which is `placement-re
   Count terms, not DNS packets. An early `ip4` match can finish before a later path reaches
   its eleventh counted term and returns `permerror`. Check the separate `mx` and `ptr` limits
   too. Repeat the path checks whenever you add a sender.
-- **A strict DMARC policy with forwarding in play.** Forwarding breaks alignment, so a policy
-  stricter than monitoring starts discarding legitimate mail. Move past monitoring only after the
-  reports have shown you the full list of senders, which is the same list as step 1 and is longer
-  than it.
+- **A strict DMARC policy with forwarding in play.** Test a forwarded copy. If SPF fails,
+  check whether an aligned DKIM signature survived. Compare the reports with the sender list
+  from step 1 before you tighten the policy.
 - **The company owns domains it does not send from.** Configure them too. An unused domain with no
   policy is a ready-made tool for somebody to impersonate you, and the damage lands on the brand
   and eventually on the domains you do send from.
@@ -146,8 +141,8 @@ which is why step 3 asks for one.
 
 **The policy was tightened and legitimate mail vanished.** The sign: the complaints arrive from
 inside the company rather than from a provider, and they are about invoices and password resets.
-The cause is always a system missed in step 1. Roll the policy back to monitoring, finish reading
-the reports, then tighten again.
+Check for an unlisted sender, failed authentication or lost alignment. Verify the affected
+paths and agree on a repair or rollback with the domain owner before changing the policy.
 
 **Nobody owns DNS.** The sign: a record was changed, nobody remembers when, and the previous value
 was not kept. This one is invisible until something else goes wrong, and then it removes your
