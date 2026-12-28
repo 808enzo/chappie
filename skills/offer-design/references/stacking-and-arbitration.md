@@ -64,7 +64,16 @@ See `issuing-and-honoring.md` for settling the promise.
 **6. Compare like with like.** To find the lowest price, calculate the amount
 due on this basket under each eligible option. A fixed amount and a percentage can change places
 as the basket changes. Recheck thresholds, exclusions and the floor for each option. If the
-prices tie, preserve the code where the terms allow it and record a tie with the code retained.
+prices tie, follow the tie rule the customer received. If either option is allowed, use the
+sale and keep the code available. If you cannot establish which options are allowed, pause
+before payment and ask the offer owner. Check the checkout record and the code balance:
+
+- If the code applied, record its actual contribution, even when the sale price was identical.
+- Record a tie with the code retained only if the code did not apply and remains available
+  under its original terms.
+- If the records disagree or the code disappeared without a benefit, keep the attempt open
+  and have the offer owner reconcile it before closing the record.
+
 Record a lower eligible price only if the code still qualifies and the alternative costs less.
 If the revised basket falls below the threshold, record the unmet condition instead.
 Save the chosen price and the outcome for each offer.
