@@ -50,9 +50,11 @@ system the program does not own. The lanes run in parallel: while an item in the
 in somebody else's queue, the first lane is being built. The split is by dependency rather than by
 duration because duration is known only after the build and the dependency is known before it.
 
-**4. Inside a lane, the goal sets the order, and only while the queue is the first one.** First
-goes a ready item with a direct path to the target and an early reading. Keep blocked items
-with their dependencies, responsible people and dates. A proposal alone does not transfer
+**4. Set the initial order within each lane.** Among ready items, choose the shortest
+path to the target. For equally direct candidates, choose the one whose result you can
+read soonest, allowing for the observation window and reporting lag. If those dates tie,
+ask the program lead to decide and record the reason. Keep blocked items with their
+dependencies, responsible people and dates. A proposal alone does not transfer
 build order. Compare admitted work with what the team can build in the cycle. Use step 10
 for the handover and record its date.
 
