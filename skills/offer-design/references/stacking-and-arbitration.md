@@ -71,8 +71,11 @@ before payment and ask the offer owner. Check the checkout record and the code b
 - If the code applied, record its actual contribution, even when the sale price was identical.
 - Record a tie with the code retained only if the code did not apply and remains available
   under its original terms.
-- If the records disagree or the code disappeared without a benefit, keep the attempt open
-  and have the offer owner reconcile it before closing the record.
+- If the records disagree or the code disappeared without a benefit, keep the attempt open.
+  Before payment, stop the charge and refer the discrepancy to the offer owner. Resume only
+  after verifying the price, the benefit and the code balance. If you discover the problem
+  after payment, reopen the original attempt, refer it immediately and reconcile the charge
+  and the code with the holder. Close the record only after the owner confirms the remedy.
 
 Record a lower eligible price only if the code still qualifies and the alternative costs less.
 If the revised basket falls below the threshold, record the unmet condition instead.
@@ -87,8 +90,9 @@ exactly as designed. Check the wording against the order of application before t
 **8. Recheck at checkout.** Honor any price guarantee you gave at issue. Recalculate the
 eligible options if the basket or a price changes before payment. Verify the terms and the
 amount due at the till, including when it runs offline. If the till cannot do that, follow the
-hold in step 3. Keep the attempt open during the hold. Update that same record when the
-customer checks out or abandons the order. See `control-metric.md` for how to count retries.
+hold in step 3. Keep the attempt open during a hold or dispute. Update that same record when
+the customer checks out or abandons the order. Resolve any discrepancy in step 6 before
+closing the record. See `control-metric.md` for how to count retries.
 
 What separates arbitration from the frequency cap in `contact-orchestration` is the unit, not the
 moment: one counts a person over a period, the other counts one order. The moments differ because

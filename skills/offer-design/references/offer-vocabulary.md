@@ -24,7 +24,7 @@ is the whole point of holding it as a separate object.
 
 **Redemption attempt and its outcome.** An attempt is a code entered, or an order placed by the
 holder of an issued promise inside the redemption window; on a shared carrier, only a code entered.
-Keep the attempt open while a decision is pending. A closed attempt has one of three outcomes:
+Keep the attempt open while a decision or remedy is pending. A closed attempt has one of three outcomes:
 applied in full, reduced under a disclosed cap, or not applied. Use the reasons in
 `control-metric.md`. Keep a lower eligible price, a tie with the code retained, an unmet
 condition and abandonment separate. Read the share not applied beside realized depth:

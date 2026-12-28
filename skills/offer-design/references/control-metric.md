@@ -19,8 +19,10 @@ numbers to read beside it.
 places an order within the redemption window. For a shared code, count only code entries. Link
 the entry, any retries and the resulting order to the same attempt for that offer and checkout.
 
-Keep the record open while the till waits for a decision. Show the open count separately. Close
-it on checkout, a final refusal or confirmed abandonment. Record one outcome: applied in full,
+Show open attempts separately. If a price, benefit or code balance is in dispute, hold payment
+and refer it to the offer owner. For a discrepancy found after payment, reopen the same record.
+Keep it open until the owner confirms the remedy. Otherwise close it on checkout, a final
+refusal or confirmed abandonment. Record one outcome: applied in full,
 reduced under a disclosed cap, or not applied. For the last outcome, record why: a limit, expiry,
 an unmet condition, an exclusion, lack of stock, a failed carrier, a lower eligible price,
 a tie with the code retained or abandonment. Record any other reason in its own words.
