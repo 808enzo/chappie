@@ -53,8 +53,11 @@ purchases, or lifetime spend. The three move different behavior and fail in diff
 **Confirmation window.** The period within which a member has to qualify again or lose the tier. No
 window means a lifetime tier.
 
-**Tier value.** What a tier costs you: rate times the turnover of the group, plus the cost of any
-privilege that is delivered by systems work rather than by margin.
+**Tier value.** What a tier costs you over a stated period. For an immediate rebate, apply the
+rate to the group's total eligible sales or margin, whichever the terms specify. Add the cost
+of each privilege once. For points, distinguish the cost you expect from issuance, the amount
+members have redeemed and the outstanding obligation. Read `tiers-and-reward-value.md` before
+you total the ladder.
 
 ## Referral
 

@@ -61,11 +61,10 @@ one. Test two reward sizes against one metric. If the difference is not there, t
 one: direct cost falls and the effect stays. It is the cheapest test in this skill, and it is the
 only one that answers whether a tier is worth the rate attached to it.
 
-**6. Separate paid privileges from operational ones.** Early access, a longer hold on reserved
-items, priority service, a dedicated support route cost systems work and cost no margin. Put them
-at the top of the ladder, where cash generosity is most expensive and price sensitivity is lowest.
-A cash privilege at the top is the most expensive line in the construction and the one most likely
-to be paying for behavior that would have happened anyway.
+**6. Price privileges separately.** For early access, longer reservations, priority service or
+a dedicated support route, ask operations what it costs to provide the benefit. Include any
+extra staffing, shipping or systems costs. Check which costs the rebate calculation already
+includes before adding a separate line.
 
 **7. Check who you are paying.** The top tier consists, by construction, of people who buy a lot.
 The question is not whether they buy a lot. It is whether they buy more because of the tier. Only a
@@ -74,9 +73,25 @@ period. This is a control group defined on an attribute that is itself an outcom
 build it with `experiments-and-holdouts` rather than by hand. A construction in which that
 measurement is impossible bills you forever with no way to check the invoice.
 
-**8. Write down what the whole ladder costs.** Sum across tiers: share of the base on the tier,
-times the tier rate, times the expected turnover of that tier. Do it before you publish, because
-after publication the ladder changes only through `changing-a-live-program.md`.
+**8. Write down what the whole ladder costs.** Use one period for all tiers. Assign each eligible
+purchase to the tier and rate in effect when the member earned the benefit. Deduct reversals
+under the same rule. Keep forecasts separate from actual costs.
+
+For an immediate rebate on sales, multiply each tier's eligible sales total by its rebate rate.
+The total already covers the group. Multiplying it by the tier's share of members would count
+group size twice. If the rate applies to margin, use the group's eligible margin. If rates vary
+within a tier, calculate each rate separately and add the amounts.
+
+Cross-check a sales rebate at a single rate: multiply average eligible sales per member by the
+number of members in that same group and by the rate. Include members with zero eligible sales
+in both counts. With no members, the average is undefined. Reconcile any sales assigned to an
+empty tier before using the total.
+
+Sum the rebates and add each separate privilege cost once. For points, use the earning and
+redemption rules in `currency-and-earn-burn.md` to estimate the cost of the promise. Keep
+outstanding points separate from benefits already paid. Never apply a redemption coefficient
+to an immediate rebate. Price the ladder before you publish it. For later changes, use
+`changing-a-live-program.md`.
 
 ## Thresholds and timings
 
@@ -85,7 +100,7 @@ after publication the ladder changes only through `changing-a-live-program.md`.
 | Tier boundaries | the distribution of spend or frequency in your own base, and the mass sitting one step below |
 | Confirmation window | the purchase cycle of the category times the number of purchases the tier requires |
 | Downgrade notice | not shorter than the time in which someone could realistically make a purchase in your category |
-| Tier rate | the share of margin you will give that group, at the turnover that group produces |
+| Tier rate | state whether the percentage applies to eligible sales or eligible margin; check the resulting cost against the margin available for the group |
 
 ## Edge cases
 

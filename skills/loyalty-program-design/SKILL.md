@@ -148,14 +148,16 @@ Before you compute the redemption share or compare two periods, read `references
 the denominator has three defensible forms that do not agree, and the file says which question each
 answers and what to exclude from each side.
 
-For a discount or tier program there is no currency to redeem, and the obvious substitute measures
-the wrong thing. Every member holding a card is entitled to the benefit and every member who buys
-gets it applied automatically, so members who used it over members entitled to it is a count of
-who shopped this period and nothing more. Read the construction through what it delivered instead:
-the benefit granted to a tier in the period, over the turnover of that tier, against the rate the
-tier promises. That catches the same silent failure as redemption share. As exclusions accumulate
-and the deepest rate applies to a shrinking part of the catalog, the delivered rate drifts below
-the announced one while membership keeps climbing.
+When a benefit applies automatically to every purchase, the share of members who used it tells
+you how many shopped. To check the benefit itself, measure the rate they received.
+
+Before you price a tier, read `references/loyalty-design-vocabulary.md` and
+`references/tiers-and-reward-value.md`. For an automatic discount or rebate, compare the amount
+granted in the period with the eligible sales or margin the promised rate applies to. Divide
+the amount by that base to check the rate. For a tier with exclusions, also divide the amount
+by all tier sales to see what members received per unit of spending. If a denominator is zero,
+leave that rate undefined. Keep the cost of separate privileges out of both rates. If the
+promised rate holds but the benefit per unit of spending falls, check what the rules exclude.
 
 Two neighboring numbers look like loyalty metrics and are traps. **Share of the base enrolled**
 and **share of customers who purchase again** are both ratios whose denominator carries the flow
