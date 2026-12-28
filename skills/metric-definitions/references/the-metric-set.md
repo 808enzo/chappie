@@ -117,7 +117,9 @@ guarantees none of the three.
   either new value, averaged over possible bands. It does not give the chance of confirmation
   after a flag. With ties and otherwise identical assumptions, the formulas give upper bounds
   for strict crossings. Check for changes in denominators, trends and dependence before quoting
-  a rate. If the assumptions fail, state why and do not claim a corrected probability.
+  a rate. If the assumptions fail, state why and do not claim a corrected probability. If the
+  denominator falls below the smallest in the band, note the change in volume alongside the
+  reading even when you give no probability. Check comparability before acting.
 - **Seasonal ratios.** Divide each value by the value for the same period one seasonal cycle
   earlier. Build the band from earlier ratios. With complete observations, n ratios require
   n periods plus a full seasonal cycle under the same definition. If either input is missing
@@ -133,13 +135,16 @@ guarantees none of the three.
   band now and then. Where a late catch costs more than a false alarm, act on the flag and state its
   rate. Where a false alarm costs more, require three periods in a row and work out that rule's rate
   the same way. Choose the rule first, then compute its rate.
-- **Rebuild at a review.** Keep the band fixed while a flag awaits the next observation. If the
-  next period crosses the opposite edge, check it as a new flag. Otherwise, once you resolve
+- **Rebuild at a review.** Set the schedule for a full band whether or not you see a signal.
+  When you review every period, start by waiting at least n periods from the last build,
+  using the old band's n. For less frequent reviews use the scheduled review dates.
+  A short initial band and a documented change have separate rules. Keep the band fixed
+  while a flag awaits the next observation. If the next period crosses the opposite edge,
+  check it as a new flag. Otherwise, once you resolve
   the flag without a signal, resume the review schedule, including growth of a short initial band.
   Rebuilding before you check the pair can move the very edge you need to test.
-- **After a signal, check two dates.** First, when does the schedule allow a rebuild? If you
-  review every period, the starting rule is to wait n periods from the last build, using the
-  old band's n. For less frequent reviews use the scheduled review dates. Second, when do you
+- **After a signal, check two dates.** First, apply the schedule above using the old n, even
+  if a short initial band had been growing at each review. Second, when do you
   have eight usable, closed observations starting with the first period of the signal? Count
   valid ratios for a seasonal series. Further readings beyond the same edge continue that
   signal. They do not restart the count. At the first review that meets both conditions and has

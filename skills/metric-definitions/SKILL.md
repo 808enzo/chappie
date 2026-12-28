@@ -60,8 +60,9 @@ Three more, specific to this skill:
 - **State the signal rule and its false-alarm rate.** Build the band from the lowest to the
   highest of n comparable, completed periods of the current definition. Read new periods in order
   against the existing band before considering a rebuild. A value on either edge is inside. One
-  period outside the band is a flag: check the data and the base, and wait for the next period. A
-  flag the check explains starts no pair: a counting artifact, or a change of base where the people
+  period outside the band is a flag: check the data and the base, and wait for the next period.
+  If the denominator falls below the smallest in the band, warn about the change in volume
+  beside the flag. An explained flag starts no pair: a counting artifact, or a change of base where the people
   in the base both before and after it read inside the band of their own rates. Two periods in a row
   beyond the same edge, both read against the band in force at the first of them, are a signal. If
   nothing in the work has changed, a flag fires in 2/(n + 1) of periods and a signal in 4/((n + 1)(n
@@ -81,10 +82,11 @@ ratios. Until you have eight, publish the observations, denominators and expecte
 eighth close if known. Do not flag a value or declare a signal without a band.
 For long periods where that would take years, start with the longest comparable run available,
 label it short and extend it at each review until it holds eight or a signal fires. Freeze the
-band while a flag is unresolved. After a signal, even for long periods, require eight usable observations from
-the first period of the signal. Rebuild at the first review that also meets the schedule:
-if you review every period, wait at least n periods from the last build unless the program
-changed. Use only the new run. Its length can differ from the old n.
+band while a flag is unresolved. For a full band reviewed every period, wait at least n periods
+from the last build even without a signal, unless a documented program change permits an earlier
+rebuild. After a signal, even for long periods, require eight usable observations from the first
+period of the signal. Rebuild at the first review that also meets the schedule. Use only the
+new run. Its length can differ from the old n.
 
 ## When to use this
 
