@@ -81,20 +81,32 @@ every source it rests on at the end. This is not legal advice.
   **Who this does not bind:** a message carrying significant promotional material, which falls under the
   marketing rules; EU member states, which implement the ePrivacy Directive's marketing rule through
   national law in their own words and are not surveyed here.
-- **Canada, CASL, section 6(6): the consent exemption holds only while the message is solely service.**
-  "Paragraph (1)(a) does not apply to a commercial electronic message that solely" provides a quote or
-  estimate the person requested; "facilitates, completes or confirms a commercial transaction that the
+- **Canada, CASL, section 6(6).** Identify the specific purpose and check that the message serves
+  solely that purpose. Examples include a quote or estimate the person requested; a message that
+  "facilitates, completes or confirms a commercial transaction that the
   person to whom the message is sent previously agreed to enter into"; "provides warranty information,
   product recall information or safety or security information" about something they use or bought;
   provides "notification of factual information" about an ongoing subscription, membership, account, loan
   or similar relationship; or "delivers a product, goods or a service, including product updates or
-  upgrades". Paragraph (1)(a) is the consent requirement. Paragraph (1)(b) stays: the message still has to
-  identify the sender, give a way to contact them, and "set out an unsubscribe mechanism" (section 6(2)).
-  **Who this does not bind:** messages that are not commercial electronic messages at all, which is a
-  question for counsel about your own messages; recipients who already gave consent, for whom the
-  exemption is not needed.
+  upgrades" to which the person is entitled under a previous transaction. Check (e) separately
+  for current employment or related benefits and (g) for a purpose specified by regulation.
+  This exception removes only the consent requirement. Keep identification, contact details
+  and an unsubscribe mechanism (section 6(1)(b) and (2)). Identify both parties and their roles
+  when sending on another's behalf. Check the mailing address and additional contact method
+  under SOR/2012-36, sections 2 and 3. Offer withdrawal "at no cost to them" (section 11(1)).
+  Keep contact details and the unsubscribe address or page valid for at least 60 days after
+  each send. Act without delay, within 10 business days of the recipient sending the request,
+  with no further action by the recipient (sections 6(3) and 11(2) and (3)).
+  **Who this does not bind:** messages outside section 6. Distinguish an inquiry under section
+  6(5)(b) from a solicited response under SOR/2013-221 section 3(b). Verify all conditions
+  before relying on an exclusion. For a requested quote, retain identification, contact
+  details and the opt-out. A service label, an added promotion or permission to send a
+  different message cannot establish an exception. Check withdrawals with `consent-and-preferences`.
 - **Google's email sender guidelines, a platform rule.** "Marketing messages and subscribed messages must
-  support one-click unsubscribe", a requirement for senders of more than 5,000 messages a day. "If you must
+  support one-click unsubscribe" for bulk senders to personal Gmail accounts. Count messages
+  across the same primary domain over 24 hours. Google says "close to 5,000 messages or more"
+  and includes 5,000 in its example. Bulk status persists. The FAQ excludes transactional
+  messages from this one-click rule. Other unsubscribe rules can still apply. "If you must
   send from multiple IP addresses, use a different IP address for each message type." "Messages of the
   same category should have the same From: email address." "Don't mix different types of content in the
   same message. For example, don't include promotions in sales receipt messages."
@@ -103,7 +115,12 @@ every source it rests on at the end. This is not legal advice.
 
 ## Sources
 
-**Sources, each opened 2026-09-13.**
+**Sources, opened 2026-09-13 unless noted.**
+
+- Parliament of Canada, S.C. 2010, c. 23, sections 6 and 11 as enacted, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4
+- Canada Gazette, SOR/2012-36, sections 2 and 3, opened 2026-12-28: https://gazette.gc.ca/rp-pr/p2/2012/2012-03-28/html/sor-dors36-eng.html
+- Canada Gazette, SOR/2013-221, section 3(b), opened 2026-12-28: https://gazette.gc.ca/rp-pr/p2/2013/2013-12-18/html/sor-dors221-eng.html
+- Google, Email sender guidelines FAQ, bulk senders and one-click unsubscribe, opened 2026-12-28: https://support.google.com/a/answer/14229414?hl=en
 
 - FTC, CAN-SPAM Act: A Compliance Guide for Business:
   https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business

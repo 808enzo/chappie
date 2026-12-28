@@ -141,7 +141,7 @@ as an exception message, never as a quiet edit of the tracking page.
 
 **8. Decide what else a message may carry at the template version, by class.** By default, nothing that
 promotes. Help with what was bought (how to use it, care, assembly, how a return works) belongs to the
-transaction. A promotional block changes the class, and each regime in `legal-regimes.md` draws that
+transaction. Reclassify a promotional block under the program's rules and check how each regime in `legal-regimes.md` draws that
 line in its own terms: the subject line and the start of the body in the US, significant promotional
 material in the UK, the word "solely" in Canada, and a mailbox provider asking senders to keep
 promotions out of receipts. The working rule: a service frame reserves no place for promotion
@@ -151,6 +151,11 @@ message it wanted to ride on. If the business decides to carry promotion inside 
 anyway, that is a new row with a changed class, made in the register rather than in the content. Take it
 through the regime question with whoever owns `consent-and-preferences` questions where you work, and
 move it off the service identity (`deliverability`).
+
+For a Canadian quote, record the request and its scope. Keep the quote separate from a sales
+sequence. Check the approved sender details, contact method and free opt-out on the actual
+version that will go out, including any fallback. Do not treat a request for an estimate as
+an agreement to buy or as permission to send a promotion.
 
 **Where the class of a send gets checked: two moments.** At the release of a template version, the
 version records the class of every block, and a service row may reference only a version whose blocks are

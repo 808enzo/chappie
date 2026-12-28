@@ -248,8 +248,8 @@ source. The list below says only what each rule governs.
   law.
 - **United Kingdom, PECR, the ICO's guide:** routine customer service messages, and when promotional
   material inside one makes it marketing.
-- **Canada, CASL, section 6(6):** the consent exemption for a message that solely serves a transaction
-  or a relationship, and what still applies to it.
+- **Canada, CASL, section 6(6):** listed purposes, consent exceptions and the identification
+  and unsubscribe requirements that remain.
 - **Google's email sender guidelines, a platform rule:** one-click unsubscribe for marketing and
   subscribed mail, separate streams by message type, and no promotions in receipts.
 
