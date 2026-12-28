@@ -48,10 +48,10 @@ the current promise. When the queue grows past what the promise can hold, switch
 before the people waiting under the old promise run out of time, not after. When the bot hands over, it
 repeats the promise.
 
-**4. When the promised time passes, say so.** At the moment the promise runs out without a reply, the
-person gets a message saying the reply is late, with a new time. Have a person type it if anyone is
-free for one line; otherwise send it automatically. Silence after a broken promise tells the person the chat was never
-staffed.
+**4. When the promised time passes, record the breach.** At that point give the person a new
+time if the route and message are permitted under step 7. Run the same check for an automated
+update. If the update cannot go out, alert the assignee and keep the original deadline and
+miss in the record. A delay notice does not count as a substantive reply.
 
 **5. Off-hours mode: the bot settles what it may, and says when a person will answer.** The bot answers
 the topics in its *bot settles* class (`bot-first-line.md`). For everything else, it says when a person
@@ -63,14 +63,22 @@ not asked for anything.
 **6. Clear the morning backlog in a written order.** First the issues whose consequence falls today: a
 delivery due, a payment deadline, an appointment. Then the oldest first. Before replying to an issue
 written off hours, check whether it is still live: the person may have solved it, ordered, written again
-somewhere else, or canceled. A reply to a question asked hours ago acknowledges the wait first, then
-answers.
+somewhere else, or canceled. Merge related contacts and cancel duplicate replies. If the issue
+is still open, check the route again at send time. Acknowledge the wait, then answer.
 
-**7. A reply to a person who left goes where they will see it, and carries nothing else.** The same
-thread, if they will come back to it; otherwise the address they gave for this answer. The message
-answers their request and carries no promotion. The address taken for it holds the handover state
-*requested message* from `onsite-capture`: it permits this answer, and using it once does not make it a
-marketing address.
+**7. Check where and how you can still answer.** Use the thread if the person can see the reply
+there. On a messaging platform, check the latest qualifying user event, any withdrawal and
+the permitted format with `messaging-channels`. Staff hours, the promised response time and
+the settle window do not extend the platform's reply window. A pricing exemption does not
+reopen it. Recheck a new inbound message for a stop request before treating it as a new window.
+
+If free-form replies are closed, use a current approved template only if its purpose, terms
+and permission cover this reply. Otherwise check a separately permitted route the person gave
+for this answer. Verify any delay notice separately. The *requested message* state from
+`onsite-capture` covers only the request. Keep promotion out. If no route qualifies, hold the
+message, log the reason and assign the next check to the issue owner. Keep the issue open
+until the owner verifies the outcome. Do not mark the person answered or start a settle
+window just because the reply was queued.
 
 **8. Write the promise for a dated wave before it starts.** Take last cycle's arrival curve for it, set
 the staffing and the promise from it, and name any temporary staff before it opens. Promotion windows
@@ -86,7 +94,8 @@ The incident itself is `program-audit-and-ops`'s.
 
 - **The promise comes from your own wait distribution** for each state, at a late point you chose and
   wrote down together with the share of people it disappoints.
-- **The breach message goes out at the promised time**, not with the next reply.
+- **At the promised time**, log a miss and check the permitted route for the delay notice
+  under steps 4 and 7. Do not wait for the next reply to record the miss.
 - **An off-hours promise names a time of day** in the person's local time.
 - **Give a promise that has to reach the person after they leave** (we will write, a manager will call)
   only once you have a way to reach them: a record tied by a key, or an address taken for it. This

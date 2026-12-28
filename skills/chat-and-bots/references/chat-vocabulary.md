@@ -152,7 +152,8 @@ the person later can be promised until an address is taken for it.
   know, a follow-up that pushes the decision in a sales conversation, and any reply that carries a
   promotional block.
 - **The reply window of a messaging platform is not the settle window of this skill.** The first is
-  how long the platform lets you answer freely, and it belongs to `messaging-channels`. The second is
+  when the platform allows a non-template reply, subject to permission. Verify it at send time
+  with `messaging-channels`, including after a shift change. The second is
   how long you wait before counting an issue as settled (*Settle window*, above).
 - **The survey hangs on the closure event.** Its questions belong to `voice-of-customer`; the event
   it waits for is defined here (`references/routing-and-assignees.md`, step 8). A survey sent on
