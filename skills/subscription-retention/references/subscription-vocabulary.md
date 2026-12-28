@@ -159,8 +159,9 @@ store records refusal and silence as one outcome, so do not read the close as a 
 dispute: decided before the program saw it, kept out of the control metric's denominator and read beside
 it.
 
-**Cooling-off.** A statutory right to cancel within a set number of days of signing up, or, under some
-regimes, of a renewal, with a refund. Its arithmetic is left to the reader.
+**Cooling-off.** A statutory right to cancel during an initial period or, under some regimes,
+after a qualifying renewal. Check when the period starts and ends, including any extension.
+Check payments received and the applicable rules before promising a refund or naming an amount.
 
 **The store as payer.** For a subscription bought through Apple's or Google's store, the store holds the
 payment method, runs the retries and the grace period, and reports by notification; the program reads,

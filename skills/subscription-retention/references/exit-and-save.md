@@ -35,9 +35,11 @@ The confirmation went out; access holds until the effective date; after it the p
 ## Steps
 
 **1. Route by source, and name the owner of the stage.** Check the applicable exit rights first.
-For a covered UK contract, record when the person gave notice. If they clearly chose to end
-the contract, go straight to step 6. Keep the online exit easy to find for online contracts.
-Do not require a reason, a conversation or a response to an offer.
+For a covered UK contract, record the source, who handles the request and when the person
+gave notice. For a message, record the assignee and start the promised reply timer as well.
+Track the legal confirmation deadline separately. If the person clearly chose to end the
+contract, apply step 6 without waiting for a reply or asking for a reason, a conversation
+or a response to an offer. Keep the online exit easy to find for online contracts.
 
 *Screen:* the program, steps 2 to 5. *Message:*
 the assignee, with a promised reply time written on the request (a timer), the same script as the screen
