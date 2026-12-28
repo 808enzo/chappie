@@ -8,11 +8,11 @@ B2C or B2B program on customers already in their database.
 
 A skill is a folder of instructions that your agent loads by itself when a request matches it.
 Each skill gives you the part a framework leaves to you: the sequence of steps, the thresholds, the
-timing, who belongs in each segment, the edge cases and the ways the work can fail. Every
-threshold, timing and rate in a skill says where it comes from: a legal or channel rule with its
-source, the math, a recipe you run on your own data, a default the skill names as its own choice,
-or a worked example labeled as made up. Every file is held to one test: after reading it, you know
-what to do on Monday morning.
+timing, who belongs in each segment, the edge cases and the ways the work can fail. The skills
+show you how to calculate thresholds from your own data, suggest starting points and cite the
+laws and channel rules that set deadlines. When a step leaves a value open, agree on it with your
+team before you launch. Every file is held to one test: after reading it, you know what to do on
+Monday morning.
 
 ## Quick start
 
@@ -58,10 +58,10 @@ Examples, as you would type them in Claude Code:
 The skills hold the method, not your data. Give the agent an export from your email or CRM
 platform, or connect the agent to the platform if it offers a connector for AI agents (in Claude
 Code, an MCP server). Then ask what you would ask an analyst about that data. From your order
-history across every channel you sell in, stores included, `lapse-and-winback` tells the agent how
-to set your lapse threshold from your own median interval between purchases, and `crm-reporting`
-builds the program report and reads change on cohorts. Give the agent totals and counts where they
-answer the question; where it needs rows, such as purchase dates per customer, leave out names,
+history across every channel you sell in, stores included, `lapse-and-winback` shows you how
+different cutoffs change the list of customers to review. `crm-reporting` builds the program
+report and reads change on cohorts. Give the agent totals and counts where they answer the
+question; where it needs rows, such as purchase dates per customer, leave out names,
 addresses and contact details. Every skill tells the agent that a request to analyze does not
 authorize a send or a change to a live program ([What a skill won't do](#what-a-skill-wont-do)),
 and where your platform allows it, give the connection read-only access.
@@ -444,11 +444,16 @@ the metric, and shows you how to build a baseline from your own periods. Every s
 agent not to name a figure that circulates as a norm, even to argue against it. The agent sometimes
 names one anyway, from the model's general knowledge rather than from the library. Treat that
 figure as one you brought: ask the agent what it divides by and over what window, the check every
-skill tells it to run on an outside figure. Thresholds come from your data too: a lapse threshold
-comes from your own median interval between purchases. The numbers that do appear are legal and
-channel rules, quantities that follow from the math, parameters you compute from your own data,
-named starting points, and made-up worked examples. Every skill tells you which kind you are
-reading. If the agent gives you a number that fits none of these kinds,
+skill tells it to run on an outside figure.
+
+For a lapse threshold, start with the median interval between purchases in the same category.
+Your team decides how much extra time to allow or sets a limit on the share of completed
+intervals that can exceed the cutoff. Until you agree on a rule, compare the possible cutoffs
+and leave the threshold unset.
+
+Before you use a number, check where it comes from: a legal or channel rule, a calculation,
+your own data, a suggested starting point or a worked example with made-up numbers.
+If the agent gives you a number that fits none of these kinds,
 [CONTRIBUTING.md](CONTRIBUTING.md#2-a-skill-gets-something-wrong) says how to report it.
 [ROADMAP.md](ROADMAP.md#on-numbers) explains why the library works this way.
 
