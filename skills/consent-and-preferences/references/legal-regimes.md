@@ -122,7 +122,12 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   prior express written consent of the called party" (paragraph (a)(2)); that consent is "an
   agreement, in writing, bearing the signature of the person called that clearly authorizes the seller
   to deliver or cause to be delivered to the person called advertisements or telemarketing messages",
-  naming the telephone number (paragraph (f)(9)). The sentence that "the term
+  naming the telephone number (paragraph (f)(9)). Check the disclosures, including that the
+  person need not agree "as a condition of purchasing any property, goods, or services".
+  Under (f)(2), check the equipment's capacity to store or produce numbers using "a random or
+  sequential number generator" and to dial those numbers. Automation alone does not settle
+  that question. Check other applicable restrictions, including do-not-call rules, separately.
+  The sentence that "the term
   'call' includes a text message, including a short message service (SMS) call" is scoped to the
   exemptions of paragraph (a)(9), and the reading of texts as calls under the statute itself is a
   question for counsel.
@@ -198,11 +203,16 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   **Who this does not bind:** operators outside the rule's definitions of an operator and of a website or
   online service directed to children, or with actual knowledge, which are questions for counsel about
   your service; the rule is federal and about online collection.
-- **United States, California, CCPA as the Attorney General describes it.** The law applies to for-profit
-  businesses doing business in California with "a gross annual revenue of over $25 million", or that
-  "buy, sell, or share the personal information of 100,000 or more California residents or households",
-  or that "derive 50% or more of their annual revenue from selling California residents' personal
-  information." A consumer "may request that businesses stop selling or sharing your personal
+- **United States, California, CCPA.** Check the business definition in Civil Code section
+  1798.140(d), including who collects the information and determines the purposes and means of
+  processing. For a qualifying for-profit entity doing business in California, check each test
+  in (d)(1). As of January 1 use annual gross revenue "in the preceding calendar year" strictly
+  above the adjusted threshold: $26,625,000 for 2025 and 2026, $28,488,750 for 2027 and 2028.
+  Equality does not exceed it. Also check whether the entity alone or in combination annually
+  buys, sells or shares personal information of at least 100,000 consumers or households, or
+  derives at least 50% of annual revenue from selling or sharing consumers' personal information.
+  One test can suffice. Check the other routes in (d), including related entities, before
+  ruling out coverage. The Attorney General explains that a consumer "may request that businesses stop selling or sharing your personal
   information ('opt-out')", and "businesses must wait at least 12 months before asking you to opt back
   in." Businesses that sell personal information must "provide a clear and conspicuous 'Do Not Sell or
   Share My Personal Information' link"; a request "via a user-enabled global privacy control, like the
@@ -214,27 +224,38 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   geolocation data, or your genetic data) for limited purposes", may request deletion "subject to certain
   exceptions (such as if the business is legally required to keep the information)", and "businesses
   must respond to your request within 45 calendar days."
-  **Who this does not bind:** businesses under the thresholds; consumers outside California; the other
+  **Who this does not bind:** entities outside the statutory scope; consumers outside California; the other
   state privacy laws, not surveyed here; the opt-out is about sale and sharing, not about email consent.
-- **Canada, CASL and the CRTC.** "It is prohibited to send or cause or permit to be sent to an electronic
-  address a commercial electronic message unless the person to whom the message is sent has consented
-  to receiving it, whether the consent is express or implied" (section 6(1)(a)), and the message
-  identifies the sender, gives a way to contact them and sets out an unsubscribe mechanism (section
-  6(2)). A request for express consent "must, when requesting consent, set out clearly and simply" the
+- **Canada, CASL and the CRTC.** Under section 6(1)(a) check that "the person to whom the message
+  is sent has consented to receiving it, whether the consent is express or implied" unless an
+  exception applies. Under sections 6(1)(b), 6(2) and 6(3), identify the sender and anyone on
+  whose behalf it sends, give contact details valid for at least 60 days after the send and
+  include a way to unsubscribe. State the names and roles. Give a mailing address plus one of
+  these: a phone number reaching an agent or voicemail, an email address or a web address. Make the information and
+  opt-out prominent and easy to use. If including them in the message is impracticable, check
+  the conditions for a prominent link to a readily accessible page at no cost (SOR/2012-36,
+  sections 2 and 3). For texts, identify the business and honor STOP.
+  A request for express consent "must, when requesting consent, set out clearly and simply" the
   purposes, "prescribed information that identifies the person seeking consent" and any person on whose
   behalf, and "any other prescribed information" (section 10(1)). Consent is implied only in the cases of
   section 10(9): an existing business or non-business relationship, a conspicuously published address
   with no statement refusing unsolicited messages where the message is relevant to the person's role, an
   address the person disclosed without such a statement where the message is relevant to their role, or
-  the circumstances in the regulations. An existing business relationship arises from "the purchase or
+  the circumstances in the regulations. Ask separately for each act under sections 6 to 8. Give
+  the name of the party seeking consent, any principal's name, their roles and the prescribed contact details.
+  Explain that the person can withdraw consent (SOR/2012-36, section 4). An existing business
+  relationship can arise from "the purchase or
   lease of a product, goods, a service, land or an interest or right in land, within the two-year period
-  immediately before the day on which the message was sent", a written contract "currently in existence
-  or expired within" that period, or "an inquiry or application, within the six-month period immediately
-  before the day on which the message was sent" (section 10(10)). The unsubscribe mechanism lets the
-  person indicate "the wish to no longer receive any commercial electronic messages, or any specified
-  class of such messages", "using the same electronic means by which the message was sent" or, if not
-  practicable, another electronic means, and specifies an address or a web page (section 11(1)); that
-  address or page "is valid for a minimum of 60 days after the message has been sent" (section 11(2));
+  immediately before the day on which the message was sent". Also check qualifying acceptance
+  of an opportunity or barter in that period. For a written contract on another matter, check
+  whether it is "currently in existence or expired within" that period. The six-month test covers
+  a qualifying inquiry or application about matters in (a) to (c) (section 10(10)). Verify the
+  parties, subject, dates and current law before relying on any ground.
+  Under section 11(1), the person can opt out "at no cost to them" from all or a specified class
+  of commercial electronic messages. Use "the same electronic means by which the message was sent"
+  under (a)(i) or, if impracticable, another electronic means under (a)(ii). Specify an address
+  or a web page under (b). That address or page "is valid for a minimum of 60 days after the
+  message has been sent" (section 11(2));
   effect is given "without delay, and in any event no later than 10 business days after the indication
   has been sent, without any further action being required on the part of the person who so indicated"
   (section 11(3)). "A person who alleges that they have consent ... has the onus of proving it" (section
@@ -256,16 +277,16 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   is sent in the course of its transmission to that address (section 6(7.1)); and "an interactive
   two-way voice communication between individuals", a fax to a telephone account, or "a voice
   recording sent to a telephone account" (section 6(8)). Such a message needs neither consent nor the
-  unsubscribe mechanism, so the two periods of section 11(2) and (3) do not reach it. Section 6(6) is
-  narrower: "Paragraph (1)(a) does not apply to a commercial electronic message that solely" provides a
-  quote the person requested, completes or confirms a transaction they agreed to, gives warranty,
-  recall or safety information, reports factual information on an ongoing subscription, membership or
-  account, or delivers what they are entitled to under an earlier transaction. It removes the consent
-  requirement and nothing else: the message still identifies the sender and sets out the unsubscribe
-  mechanism (section 6(1)(b) and (2)), and both periods of section 11(2) and (3) bind it
-  (`transactional-messaging` for 6(6)). Which classes the regulations specify under section 6(5)(c) is
-  yours to check; express consent's contents beyond section 10(1) are in the regulations, not opened
-  here.
+  unsubscribe mechanism under section 6. Distinguish the inquiry in section 6(5)(b) from a
+  response. SOR/2013-221 section 3(b) addresses a message "sent in response to a request, inquiry
+  or complaint or is otherwise solicited" by the recipient. Verify its scope separately.
+  Section 6(6) removes only the consent requirement for messages that serve solely a listed purpose.
+  Examples include a requested quote, facilitating or confirming a previously agreed transaction,
+  a recall, factual account information and delivery of an existing entitlement. Check (e) for a
+  current employment relationship or benefit plan and (g) for a prescribed purpose. If relying
+  on 6(6), keep identification, contact information and the unsubscribe mechanism with both
+  deadlines in section 11. For a requested quote keep these protections pending confirmation
+  of the applicable exception. Never extend the request to a promotion or a follow-up sequence.
 - **Mailbox providers, a platform rule.** Yahoo: "Honor unsubscribes within 2 days"; "verify you're only
   sending mail to users who specifically requested it"; "when users subscribe to your mailing list, send
   them an email asking them to click to confirm their opt-in." Google: "Marketing messages and subscribed
@@ -274,7 +295,17 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   **Who this does not bind:** mail to other providers; these are rules a company enforces by filtering,
   not statutes, and `deliverability` holds the rest of them.
 
-**Sources for the rules in this file, each opened 2026-09-14.**
+**Sources for the rules in this file, opened 2026-09-14 unless noted.**
+
+- Parliament of Canada, S.C. 2010, c. 23, sections 6, 10 and 11 as enacted, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4
+- Parliament of Canada, Online Streaming Act, sections 32 to 34, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/44-1/bill/C-11/royal-assent
+- Canada Gazette, SOR/2012-36, sections 2 to 4, opened 2026-12-28: https://gazette.gc.ca/rp-pr/p2/2012/2012-03-28/html/sor-dors36-eng.html
+- Canada Gazette, SOR/2013-221, section 3(b), opened 2026-12-28: https://gazette.gc.ca/rp-pr/p2/2013/2013-12-18/html/sor-dors221-eng.html
+- Innovation, Science and Economic Development Canada, Texting for good client relations, consent and STOP, opened 2026-12-28: https://ised-isde.canada.ca/site/canada-anti-spam-legislation/en/texting-good-client-relations
+- US House of Representatives, 15 USC 7704(a)(3) and (4), opened 2026-12-28: https://uscode.house.gov/us/usc/t15/s7704/
+- eCFR, 47 CFR 64.1200(a), (c), (e), (f)(2) and (9), text of 2026-12-18, opened 2026-12-28: https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?section=64.1200
+- California Privacy Protection Agency, Civil Code sections 1798.140(d) and 1798.199.95(d), opened 2026-12-28: https://www.cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+- California Privacy Protection Agency, CPI adjustments for section 1798.140(d)(1)(A), opened 2026-12-28: https://cppa.ca.gov/regulations/cpi_adjustment.html
 
 - Regulation (EU) 2016/679 (GDPR), Articles 4(11), 5(1), 7, 8, 9, 21, Recitals 32 and 43:
   https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679

@@ -59,9 +59,10 @@ and marketing in separate categories so that switching one off does not switch o
 - a link in every marketing message to a page where withdrawal completes in one action. For TCPA-covered
   calls and texts, check the route rule below. The US commercial email rule allows no step beyond
   "sending a reply email or visiting a single page", no fee and no information beyond the email address;
-  the Canadian mechanism uses "the same electronic means by which the message
+  the Canadian mechanism must cost the recipient nothing. It uses "the same electronic means by which the message
   was sent" or, where not practicable, another electronic means; the CRTC's example of a path through a
-  login and a "delete account" page is the path not to build;
+  login and a "delete account" page is the path not to build. Process Canadian STOP replies and
+  verify that the affected messages stop, including those already queued;
 - the reply: an email reply that says stop. For TCPA-covered US calls and texts, check whether the
   caller properly designated and disclosed an exclusive method before you decide which requests count.
   A designated keyword reply must accept all the listed words, even if the message names only one.
@@ -128,8 +129,9 @@ or a question about scope. Apply the revocation without waiting for a reply. See
 written to the person-level store first. From there it reaches every system that sends under the
 company's name: the email platform, the text provider, push, messaging apps, the CRM's sequences, the
 call list, the audience exports. Pass along the scope so each system suppresses only the streams the
-instruction reaches. The deadline is the shortest of the windows that apply to that channel
-and that base: ten business days under the US email rule and the Canadian rule; two days
+instruction reaches. Suppress immediately. Calculate each deadline from its own starting event:
+ten business days from receipt for US commercial email, without delay and at most ten business
+days from the person sending the request in Canada. Use the earliest applicable deadline: two days
 under Yahoo's requirement for mail to its users; "promptly" under the ICO; "as easy as to give" under
 the GDPR. Where no window that applies to a channel is a number, set one of your own for that channel,
 no longer than the shortest number that applies to any channel of yours, and record it once: the control
@@ -145,8 +147,9 @@ the lag, and a system with no write by the deadline is the broken link.
 
 **6. Check the basis and scope before keeping a service row.** The US email rule
 exempts transactional and relationship messages from most of its provisions; the ICO says routine
-customer service is not direct marketing; in Canada the service message is exempt from the consent
-requirement and still carries an unsubscribe mechanism. What the person's unsubscribe from a Canadian
+customer service is not direct marketing. In Canada a service label alone establishes no exception.
+Check the purpose under section 6(6); that exception alone still requires identification,
+contact details and an unsubscribe mechanism. What the person's unsubscribe from a Canadian
 service message does is a question for counsel. For TCPA-covered US calls and texts, apply step 3. A
 marketing revocation does not by itself stop a separate informational stream whose basis remains valid.
 A valid revocation that reaches an informational category stops use of the revoked consent for that
@@ -185,9 +188,9 @@ withdrawal of your own.
 
 | Quantity | Where it comes from | Class |
 |---|---|---|
-| US email: honor an opt-out within 10 business days; the mechanism works for at least 30 days after the send; no fee, no information beyond the address, no step beyond a reply or a single page | FTC compliance guide, opened 2026-09-14 | legal |
+| US commercial email: honor an opt-out within 10 business days of receipt; keep the mechanism working for at least 30 days after the send; no fee, no information beyond the address, no step beyond a reply or a single page | 15 USC 7704(a)(3) and (4), opened 2026-12-28; FTC compliance guide, opened 2026-09-14 | legal |
 | TCPA-covered US calls and texts: honor a valid revocation within a reasonable time, at most 10 business days from receipt. An optional text that only confirms the revocation and carries no promotion is presumed within prior express consent if sent within 5 minutes of receipt; later, show that the delay was reasonable | [US TCPA revocation](legal-regimes.md#us-tcpa-revocation), FCC 26-67, opened 2026-11-21 | legal |
-| Canada: effect given without delay and no later than 10 business days; the address or page valid for at least 60 days after the send; no further action by the person | CASL section 11(2) and (3), opened 2026-09-14 | legal |
+| Canada: no cost or further action; act without delay and within 10 business days of the person sending the request. Keep contact details and the unsubscribe address or page valid for at least 60 days after each covered send, even after changing systems | CASL sections 6(3) and 11(1) to (3), opened 2026-12-28 | legal |
 | Yahoo: honor unsubscribes within 2 days | Yahoo sender best practices, opened 2026-09-14; a platform rule | platform |
 | UK and EU: "promptly"; "as easy to withdraw as to give" | ICO PECR guidance; GDPR Article 7(3), opened 2026-09-14 | legal |
 | Options for frequency | your own cadence: the intervals the program can keep | parameter |

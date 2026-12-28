@@ -50,8 +50,8 @@ channel:
 - **an exception**: the regime allows sending without consent when every condition holds, and the
   conditions are events and facts you can record: contact details obtained by you in the course of a sale
   or negotiations, marketing of your similar products only, a refusal offered at collection and in every
-  message (EU Article 13(2), UK regulation 22(3)); a purchase, lease or written contract within two
-  years, or an inquiry within six months (Canada, section 10(10)). One condition missing and the
+  message (EU Article 13(2), UK regulation 22(3)); a qualifying existing business relationship
+  for implied consent in Canada (section 10(10), step 5). One condition missing and the
   exception does not exist, whatever the spirit;
 - **an opt-out regime**: no prior permission, an honored opt-out and the message requirements (US
   commercial email);
@@ -63,10 +63,13 @@ channel:
 A point produces at most one basis type per channel, and the type is written in the registry next to
 the point. Where the country is unknown, the record says so and the program treats the person as if
 express consent were required until a country is known; the library grants no permission on a guess.
-For a texting channel in the United States the type is express written consent under the FCC's rule
-for calls and texts made with an automatic telephone dialing system or a prerecorded voice, a separate
-agreement naming the number; whether your sending setup falls under that definition is a question for
-counsel, and email consent does not carry over to texts in any reading. In the United Kingdom
+For US texts, establish the sender, recipient, purpose and dialing method. Check coverage and
+exceptions in `legal-regimes.md`. For covered marketing, verify the signed written agreement,
+seller, number and disclosures, including that consent is optional for purchase. An order phone
+number, email permission or a request for a login code does not establish consent to promotional
+texts. Hold the promotion if the basis is unclear. Assess the requested code separately and
+check revocation, do-not-call, state and carrier rules even if the system falls outside the
+autodialer definition. In the United Kingdom
 "electronic mail" includes texts, so the same basis rule applies to both; in the EU, the member state's
 text decides.
 
@@ -75,8 +78,9 @@ for, in which channels, what kind of messages, how often, and how to withdraw. C
 them in the request and none of them in a linked policy alone:
 
 - the sender, and every other brand or company that will rely on this permission by name (the ICO: a
-  category of third parties "will not be specific enough"; Canada: the person on whose behalf consent is
-  sought);
+  category of third parties "will not be specific enough"; in Canada identify who seeks consent
+  and on whose behalf, state their roles and include the prescribed mailing address and contact
+  method described in `legal-regimes.md`);
 - the purposes, one box per purpose where the regime wants separate consent (Recital 43), and the
   channels, one per channel where the rules differ (email and texts have different bases in the United
   States);
@@ -134,9 +138,12 @@ purpose (Article 5(1)(e)). The step itself, the message and the pending state, i
   the GDPR, which sets no term. The record carries a review date from your refresh policy (step 6), and
   the end at that date is a policy of yours, not a term of the law: the law ends this record only by
   withdrawal;
-- **until an event-based term ends**: the Canadian existing business relationship, two years from the
-  last purchase, lease or written contract, six months from the last inquiry. The record carries
-  `expires_on`, computed from the latest qualifying event, and each new qualifying event moves it. A
+- **until an event-based term ends**: for a Canadian existing business relationship, check the
+  specific ground in section 10(10). Use two years for a qualifying purchase or lease and six
+  months for a qualifying inquiry or application. For a contract under (d), check that it still
+  exists or expired within the two-year period. Record its status and actual expiry, not a
+  deadline calculated from signature. For other grounds check `legal-regimes.md`. Set
+  `expires_on` from verified events and recheck an ongoing contract before use. A
   timer, not a person, reads it: on the day it passes the record ends and the person leaves every
   marketing selection in that channel, whatever their engagement. The timer reads events by their own
   date, not by the day they arrived: a purchase logged late recomputes the date from the purchase, and a
@@ -195,7 +202,7 @@ path test runs beside it and is not replaced by it.
 
 | Quantity | Where it comes from | Class |
 |---|---|---|
-| Canada: implied basis lasts two years from a purchase, lease or written contract, six months from an inquiry | statute, CASL section 10(10), opened 2026-09-14 | legal |
+| Canada: check qualifying purchases or leases in the previous two years and inquiries or applications in the previous six months. For a qualifying contract under (d), check current status or expiry in the previous two years | CASL section 10(10), [conditions and other grounds](legal-regimes.md), opened 2026-12-28 | legal |
 | Canada: express consent has no term; records kept for as long as you contact the person | CRTC guidance and FAQ, opened 2026-09-14 | legal |
 | UK: consent "for the time being"; refresh interval "consider ... every two years" | PECR regulation 22(2) and ICO consent guidance, opened 2026-09-14; the interval is a recommendation | legal, as guidance |
 | EU: age of consent for information society services 16, member states may set 13 to 16; UK 13 | GDPR Article 8(1); UK GDPR Article 8(1), opened 2026-09-14 | legal |

@@ -52,13 +52,14 @@ conditions all hold, an opt-out regime's requirements met, or a requested messag
 not "can we prove it"; the proof is a separate field of the record.
 
 **Express consent.** The person agreed to marketing in a request written for it: an affirmative action
-on an unticked box, a signature, a spoken yes on a script, a code entered. Under the FCC's rule for
+on an unticked box, a signature, a spoken yes on a script, a code entered. Under the FCC's rule for covered
 marketing texts, an agreement in writing bearing the person's signature and naming the number.
 
 **Exception.** A regime's permission to send without consent when every named condition holds: contact
 details obtained by you in a sale or negotiations, marketing of similar products only, a refusal offered
-at collection and in every message (EU, UK); a purchase, lease or written contract within two years, an
-inquiry within six months (Canada, the *existing business relationship*). One condition missing and the
+at collection and in every message (EU, UK); a qualifying *existing business relationship* in
+Canada. For a written contract under CASL section 10(10)(d), check the subject and the expiry
+or current status in `legal-regimes.md`. One condition missing and the
 exception does not exist. Called *soft opt-in* in the UK and *implied consent* in Canada; the library uses
 *exception* for both and names the regime.
 
