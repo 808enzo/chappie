@@ -161,9 +161,10 @@ environment, in the same send.**
   across the rows being compared, and nothing else. The unknown row stays out of it. Unknown is people
   whose clicks, if any, named no environment. Its share moves whenever a cohort of new recipients
   arrives, and inside the divisor it would lift or lower every row's index at once with nothing changed
-  in any environment. With it out, the divisor is the rows' rates weighted by their shares, so the
-  indices multiplied by the same shares sum to 1, and a fall in one row is exactly offset by a rise in
-  the others.
+  in any environment. Weight the known rows' rates by their shares of accepted messages in those
+  rows. If the divisor is positive, the indices weighted by those shares sum to 1. With no accepted
+  messages in a row, its rate is undefined. With no known rows or no qualifying clicks in them,
+  report the indices as undefined.
 - **The environment** is the mail client family and device class your platform reports, taken from the
   person's clicks before this send: the last one known, however old, and never cleared. Clearing it
   would empty a broken environment's row over time and hide a lasting break; the price of keeping it is
@@ -179,25 +180,18 @@ cannot answer where one environment holds nearly all of a provider, the order of
 shared by every environment, the pull toward 1, a worked example, the numbers to read beside it, every
 class of recipient with its owner, and how to read triggered flows and templates whose recipients are new.
 
-**Why divide inside a provider.** The words, the offer, the send time and the provider's filing
-decision are shared by every environment of one provider: a provider files a message the same way
-whichever client opens it later. Dividing removes all of that and leaves only what differs by
-environment: how the message showed up.
+**Why divide inside a provider.** Compare environments on the same send. At fixed weights, a
+proportional drop across all rows leaves the indices unchanged as long as the divisor stays
+positive. Read the absolute rates too. A change in one row also changes the divisor, so another
+row's index can rise with no gain in clicks.
 
-**Why not `deliverability`'s index.** That index divides a provider by the whole send, and it sees
-placement. A rendering defect in a provider's main environment lowers it too, and on that index
-alone the defect looks like placement. **The question that separates them, written on both sides:**
-is the fall in the provider's index spread across its environments, or concentrated in one? Spread
-across, with the environment indices where they were, is placement and belongs to `deliverability`.
-Concentrated in one environment, with the provider's other environments up, is rendering and belongs
-here. The seed mailbox in that environment settles it (`references/rendering-check.md`, step 7). The
-two indices count slightly different clicks, since the neighbor counts all of them, so compare where
-the fall sits rather than whether the numbers agree.
-
-**The index is a ratio, so how it reacts depends on where the defect sits.** A defect that cuts clicks
-by the same proportion in every environment leaves every index where it was: it shows in the absolute
-click rate and at release. A defect in one environment lowers that environment's index and raises the
-others of the same provider.
+**Why not `deliverability`'s index.** That index compares the provider with the whole send and
+counts a different set of clicks. Is the fall spread across the provider's environments or
+concentrated in one? For a concentrated drop, check rendering in the affected seed mailbox
+(`references/rendering-check.md`, step 7) before changing volume. For a broad drop with steady
+indices, check the common template and tracking, then investigate placement with `deliverability`.
+Neither pattern proves the cause. With only one known row and a positive rate, its index is 1
+even when the rate falls.
 
 **This skill's own vanity metric, named so nobody reports it as a win: the number of clients that
 passed in a preview tool.** It grows with the tool's list rather than with your base, and an emulated

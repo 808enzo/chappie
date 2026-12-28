@@ -30,12 +30,18 @@ nobody should report as a win. This file holds how to read it.
 
 ## Where one environment holds nearly all of a provider
 
-**Where one environment holds nearly all of a provider, the index cannot answer the question.** A
-row holding nearly all of a provider's accepted recipients is the provider's rate, so its index sits
-at 1 and moves by no more than the other rows' share: at a 95% row, a halving of its clicks reads
-0.95. A break there shows as the small rows rising, as the provider's absolute rate falling, and as
-`deliverability`'s index falling, which is the picture placement gives too. Open the seed mailbox in
-that environment first, before you touch volume.
+**Use the other rows' click rates as well as their weights.** Let w be the main row's share of
+accepted messages with a known environment, r its click rate and s the combined rate of the
+remaining known rows. Compute the index as `r / (w*r + (1-w)*s)`. With just one known row,
+its index is 1 if it has clicks. If the provider rate across known rows is zero or undefined,
+there is no index.
+
+In a made-up example, one row accounts for 95% of known acceptances and its rate halves while
+the other rate and both weights stay fixed. If both rates started equal and positive, the new
+index is `0.5 / (0.95*0.5 + 0.05)`, about 0.95. If the other rate started twice as high,
+the index falls from `1 / (0.95 + 0.05*2)` to `0.5 / (0.95*0.5 + 0.05*2)`, about 0.87.
+The other rows' share alone puts no such limit on the drop. Check absolute rates, accepted
+counts and changes in the mix. Open the seed mailbox in that environment before changing volume.
 
 ## A fall every environment shares
 
@@ -75,8 +81,8 @@ would have moved from 1.23 and 1.64 to 1.54 and 2.05 with nothing changed in any
 
 **Read four numbers beside it and promote none of them.**
 
-- **The absolute click rate in the row.** An index of 1.0 on three clickers is noise, and a defect
-  shared by every environment leaves all indices flat.
+- **The absolute click rate in the row.** Check the counts and the row's usual variation.
+  A proportional fall across rows can leave every index flat.
 - **The share of clicks on the web version link, per row.** Rising in one environment on one send,
   it says the message is not showing there.
 - **The share of a provider's accepted recipients with a known environment.** The field is never
