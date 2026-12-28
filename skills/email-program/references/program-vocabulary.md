@@ -80,6 +80,11 @@ another channel, and merging the two views produces contradictory sends.
 
 **Silence and sunset.** Count back from the cutoff in adjacent, non-overlapping windows.
 A silent window needs a delivered opportunity, complete tracking and no verified response.
+Keep the window pending until every delivery in it has had the full follow-up horizon plus
+reporting lag. A response during follow-up breaks silence even if it arrives after the
+window ends. Defer a demotion or sunset while that follow-up is pending. Recheck the same
+window when its last follow-up closes. Before acting, check for later responses and withdrawals.
+Count newer deliveries in their own windows so they do not keep moving this review date.
 Stop the count at a response or a gap in evidence. If a gap prevents classification, hold
 the decision and preserve any existing restriction. A missed send cannot promote someone.
 Investigate gaps by provider and check for a tracking change before any demotion. Agree on positive whole counts for dormant and
@@ -159,7 +164,7 @@ sharing that From identity, even across separate lists.
 
 ## Active core
 
-Among reachable people outside the holdout, divide unique people with a verified response
+Among reachable people outside the program-wide holdout, divide unique people with a verified response
 inside the engagement window by all such reachable people. The denominator starts with
 the reachable base in the channel as `metric-definitions` states it, the people you can get a
 message to: a basis that still holds, an address that works, not suppressed. It is not
@@ -213,8 +218,9 @@ the difference. That is a control drawn from the base and rotated, which is the 
 `experiments-and-holdouts`, not the send-level holdout reserved for testing one send.
 
 **Holdout membership survives the tier recalculation.** Freeze the tier at assignment for
-analysis. Exclude controls from both sides of the active core. Honor later withdrawals
-immediately. Time in a holdout supplies no evidence of silence.
+analysis. Exclude the program-wide control from both sides of the active core. For a local
+holdout, keep unrelated eligible deliveries and responses in scope. A withheld treatment
+supplies no evidence of silence. Honor later withdrawals immediately.
 
 **This library has no citable benchmark for this metric.** Say so when asked, then build a
 self-baseline: take eight to twelve completed cycles that closed before the first cycle you read

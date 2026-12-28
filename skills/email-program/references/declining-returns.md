@@ -15,6 +15,11 @@ Where two steps do not depend on each other, take the cheaper one first.
 
 ## Entry conditions
 
+When tiers are missing, start steps 1 to 3 of `program-plan-and-cadence.md` alongside
+diagnostic steps 1 to 3 below on the first sign of a fall. Do this even without a baseline
+or with just one flag. Report gaps in coverage before interpreting the active share. Keep
+recovery changes on hold until the entry and diagnosis checks pass.
+
 - Enter on either of two conditions. (a) The control metric, revenue per recipient per cycle,
   closes below the low edge of its self-baseline band (the lowest value among the baseline's cycles)
   in two completed cycles in a row, both read against the band in force at the first of them,
@@ -106,11 +111,11 @@ Run these in order once you have the cause:
 
 1. **Freeze volume.** No new slots until the metric closes a cycle at or above the low edge of the
    band in force at entry. The freeze is what makes every later change readable.
-2. **Narrow mass sends only when you can identify the active tier.** If tiers are missing,
-   build the inventory and run steps 1 to 3 in `program-plan-and-cadence.md` alongside the
-   first three diagnostic steps here. Leave the audience decision open if the evidence
-   is insufficient. Restore hard exclusions immediately. Dormant people get eligible anchors
-   only until sunset. Email silence alone does not trigger a return attempt.
+2. **Restrict mass sends to the verified active tier.** Leave occasional and unclassified
+   people out of those sends. If you cannot identify that tier, hold the narrowing decision
+   and any changes that depend on it. Restore hard exclusions immediately in either case.
+   Dormant people get eligible anchors only until sunset. Email silence alone does not
+   trigger a return attempt.
 3. **Restore suppression rules** switched off during the push that preceded the decline. Check
    each rule against the plan rather than asking whether anyone changed one.
 4. **Move rhythm one step per cycle**, in the direction the diagnosis pointed.

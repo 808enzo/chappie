@@ -25,8 +25,10 @@ of the mechanic.
 
 ## Sequence
 
-**1. Start from the slot's tier or approved starter group.** Exclude holdouts and stop
-standing marketing at sunset. Apply the same exclusions to anchors. Without a documented
+**1. Start from the slot's tier or approved starter group.** Check each control's scope
+and dates. Exclude people from the treatment and its duplicates for the assigned period.
+A holdout for one send does not exclude unrelated sends. Check the program-wide control
+separately. Stop standing marketing at sunset. Apply the same exclusions to anchors. Without a documented
 audience and minimum gap, hold the slot. Every step after this one removes people.
 
 **2. Apply hard suppression by scope.** Non-negotiable, and enforced by the platform rather than

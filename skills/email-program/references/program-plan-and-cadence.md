@@ -52,7 +52,8 @@ for dormant and sunset, and the rhythm and gap for each tier. Show how many peop
 each candidate cutoff and the later responses, complaints and opt-outs in comparable closed
 periods. If the team has no cutoff yet, return the counts and the open decision. Do not
 assign a date for stopping mail, change cadence or create an active audience by assumption.
-Revisit after a complete window and the reporting lag, then before each cycle's calendar.
+Revisit when follow-up and reporting have closed for the last delivery in the window,
+then before each cycle's calendar. See `program-vocabulary.md`, Silence and sunset.
 
 **4. Assign a rhythm per tier.** The base rhythm belongs to the active tier. The occasional tier
 gets a smaller schedule. Record which slots it keeps and the minimum gap on the person,
