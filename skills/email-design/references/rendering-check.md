@@ -152,11 +152,11 @@ by comparing the lists from your last two periods.
 - **An environment you have no device for.** Get a mailbox there through a live rendering service or
   a colleague who reads mail in it. If neither exists, the environment stays below the unchecked line,
   and the record says so.
-- **A base concentrated in one environment.** The matrix has one or two rows and the unchecked share
-  is close to nothing. The risk left is a rendering change in that one client, so re-run the
-  matrix whenever it announces one. The index of that environment sits at 1 by construction and
-  moves by no more than the other rows' share (`control-metric.md`); the seed mailbox and the absolute rate
-  are what you have.
+- **A base concentrated in one environment.** Repeat the check when that client changes.
+  With one known row and a positive click rate, its index is 1. With no qualifying clicks
+  across known rows or no known acceptances, the index is undefined. With several rows,
+  the others' click rates matter even when their share is small (`control-metric.md`).
+  Check absolute rates and open the seed mailbox in the dominant environment.
 - **Test sends with the same subject line get grouped into one conversation** and shown as one long
   message, so take the clip point from a message with a subject nobody else used.
 - **A platform preview with demo values** hides exactly the class of defect this check exists for

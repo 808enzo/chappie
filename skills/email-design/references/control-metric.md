@@ -45,12 +45,13 @@ counts and changes in the mix. Open the seed mailbox in that environment before 
 
 ## A fall every environment shares
 
-**When every index is flat and the absolute rate fell in every environment**, look for a cause the
-environments share. Four qualify. Read them in this order: the share of sends on no released version
-(`references/template-system.md`, second failure mode); the assembly log's share of full states
-(`references/block-states.md`, first failure mode); then the words and the offer, which is
-`email-copy`; then every provider at once, which is `deliverability`. The first two are this skill's,
-and you read both from a log rather than from the index.
+**When every index is flat and the absolute rate fell in every environment**, check for a shared
+cause. Start with the share of sends on no released version (`references/template-system.md`,
+second failure mode) and the assembly log's share of full states (`references/block-states.md`,
+first failure mode). Then verify that a click on a tracked link in a test message appears in
+the event log and report for the right send. Resolve missing events before interpreting the
+rates. Check the words and offer with `email-copy`, then compare providers and investigate
+placement with `deliverability`.
 
 ## The pull toward 1
 
