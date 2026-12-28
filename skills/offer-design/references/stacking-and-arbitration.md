@@ -64,9 +64,10 @@ See `issuing-and-honoring.md` for settling the promise.
 **6. Compare like with like.** To find the lowest price, calculate the amount
 due on this basket under each eligible option. A fixed amount and a percentage can change places
 as the basket changes. Recheck thresholds, exclusions and the floor for each option. If the
-result ties, preserve the unused code where the terms allow it. Record the chosen price and
-the reason for each unused offer. Record a lower sale price as the reason only if the code
-still qualifies. If the revised basket falls below the threshold, record that reason instead.
+prices tie, preserve the code where the terms allow it and record a tie with the code retained.
+Record a lower eligible price only if the code still qualifies and the alternative costs less.
+If the revised basket falls below the threshold, record the unmet condition instead.
+Save the chosen price and the outcome for each offer.
 
 **7. Match the wording of the promise to the order of application.** Two benefits applied in
 sequence do not add up, and a person reads a sum. A message that promised the sum, and a checkout
@@ -120,7 +121,8 @@ problem, the moment is a decision you are making here.
 - **Stacking below the floor.** The signature is direct: orders exist with a margin below the
   floor. It means the floor is either absent or set on a group rather than on the order, which is
   the common version: a cap per promotion caps nothing when three promotions apply.
-- **The personal offer is devalued.** When attempts carry the reason "outranked", compare the
-  checkout amount with the lower eligible price and any promised combination. Separate a better
-  sale price from a broken promise. Stop issuing redundant offers and resolve existing claims
-  under the terms each holder received.
+- **The personal offer is devalued.** Check attempts closed for a lower eligible price and
+  those closed for a tie with the code retained separately. Compare the amount charged with
+  the eligible prices and any promised combination. Investigate any shortfall even if the
+  code applied. Stop issuing redundant offers and resolve existing claims under the terms
+  each holder received.

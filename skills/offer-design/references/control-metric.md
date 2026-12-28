@@ -22,8 +22,9 @@ the entry, any retries and the resulting order to the same attempt for that offe
 Keep the record open while the till waits for a decision. Show the open count separately. Close
 it on checkout, a final refusal or confirmed abandonment. Record one outcome: applied in full,
 reduced under a disclosed cap, or not applied. For the last outcome, record why: a limit, expiry,
-an unmet condition, an exclusion, lack of stock, a failed carrier, a better eligible price or
-abandonment. Distinguish abandonment from refusal. Closing an attempt does not cancel a promise.
+an unmet condition, an exclusion, lack of stock, a failed carrier, a lower eligible price,
+a tie with the code retained or abandonment. Record any other reason in its own words.
+Distinguish abandonment from refusal. Closing an attempt does not cancel a promise.
 
 For each offer, divide attempts closed without the benefit by all closed attempts that started
 in the reporting period. Break the numerator down by reason. If none have closed, the share is
