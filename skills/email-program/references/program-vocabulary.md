@@ -181,29 +181,28 @@ the method changed in between.
 **What it measures.** Revenue attributed to a cycle's sends, divided by the people who received at
 least one of them.
 
-- **Numerator:** revenue attributed to the cycle's sends within a stated attribution window, under
-  a stated method.
-- **Denominator:** people, counted once each however many sends they received. Not delivered
-  messages, which is `metric-definitions`' revenue per delivered message and asks about the message
-  rather than the person; its revenue per recipient is this same object read on one send. Not
-  openers, or the figure moves every time deliverability or open counting changes.
-- **Window:** fixed, and shorter than one program cycle, so consecutive cycles do not overlap and
-  double-count. A short window does not stop two sends inside one cycle from claiming the same
-  order: only a conversion key and a credit rule do that, and both belong in the definition
-  (`metric-definitions`).
+- **Numerator:** revenue credited to the cycle's sends. Match records by order ID. Apply one
+  credit rule across sends and cycles so that the total credit for an order never exceeds its value.
+- **Denominator:** combine the delivery lists for the cycle and count each person once, whether
+  they opened the messages or not. For revenue per delivered message, count every delivered copy
+  instead. If a denominator is zero, report that measure as undefined.
+- **Window:** keep the attribution window fixed and shorter than a program cycle. Even a short
+  window can cover the same order for sends on either side of a cycle boundary. Apply the credit
+  rule across that boundary and wait for every send's window to close before comparing cycles.
 
-**The denominator decides what the metric answers, so count it once on paper.** Take a cycle with
-two sends of 10,000 recipients each, 8,000 distinct people behind them, and 20,000 in attributed
-revenue. Per person it reads 2.50, per recipient-instance 1.00. Add a third send to the same 8,000
-and take revenue to 24,000: per person it rises to 3.00, per recipient-instance it falls to 0.80.
-The same program on the same data gives opposite readings, and only the first answers the question
-this skill is accountable for. Fix the denominator before you read a trend, and do not change it
-mid-series.
+**Count both ways.** In this made-up example, two sends each reach the same 10,000 people once
+and earn 20,000 in credited revenue. That gives 20,000 / 10,000 = 2.00 per person and
+20,000 / 20,000 = 1.00 per delivered message.
+
+In the next made-up cycle, repeat both sends to the same people, deliver a third to 8,000 of
+them and record 24,000 in credited revenue. Reach stays at 10,000. Deliveries total
+10,000 + 10,000 + 8,000 = 28,000. Revenue per person rises to 24,000 / 10,000 = 2.40.
+Revenue per delivered message falls to 24,000 / 28,000, about 0.86. Use the first measure for
+the program. The comparison alone cannot tell you how much the third send added.
 
 **How to read it.** Per cycle, next to total channel revenue, and against a holdout where you have
-one, otherwise against the program's own history. Reach alone moves the figure: narrow the program
-to your most responsive people and it rises while the channel earns less, which is a failure the
-figure on its own reports as success.
+one, otherwise against the program's own history. Check reach too: if you drop low-revenue
+recipients, the average can rise while the channel earns less.
 
 **Against a holdout the metric changes shape.** A control group received nothing, so there is
 nothing to attribute to it and a credited numerator is zero there by construction. Read revenue per

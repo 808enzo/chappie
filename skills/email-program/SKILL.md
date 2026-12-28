@@ -131,15 +131,14 @@ person you are helping. The mechanics assume them.
 **Revenue per recipient, per program cycle**, read next to total channel revenue, and against a
 holdout or the program's own history.
 
-**The denominator is people:** everyone who received at least one send in the cycle, counted once.
-Divide a cycle's revenue by the sum of recipients across its sends instead and you measure the
-message rather than the person, which is `metric-definitions`' revenue per delivered message and
-answers a different question. The two move in opposite directions when load rises, so fix which one
-you mean before you read a trend.
+**The denominator is people.** Count each person once if they received any send in the cycle.
+Divide the same credited revenue by all delivered copies to get revenue per delivered message
+(`metric-definitions`). If reach stays constant and revenue grows more slowly than deliveries,
+revenue per person rises while revenue per message falls.
 
-**Read it next to total channel revenue.** The figure rises when you mail only your most responsive
-people and falls when you extend reach, so on its own it cannot separate a program that got better
-from one that got smaller. The total is what separates them.
+Before you compare cycles, read `references/program-vocabulary.md` for the two counts and the
+order credit rule. **Read revenue per recipient alongside total channel revenue and reach.**
+If you reach fewer people, the average can rise even as the channel earns less.
 
 Everything else this skill names (opens, clicks, unsubscribes, complaints) is a diagnostic
 signal inside a mechanic, not the control metric. Opens carry a machine component wherever the
