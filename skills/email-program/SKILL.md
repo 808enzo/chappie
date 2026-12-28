@@ -43,9 +43,9 @@ task does not need.
 
 Two more, specific to this skill:
 
-- **Thresholds here are parameters, not norms.** You derive every window, gap and tier boundary
-  from the user's own data. A cadence that fits one category carries no information about
-  another. The counts this skill does name, two cycles before a conclusion, one rhythm step per
+- **Thresholds here are parameters, not norms.** Use the program's history and record the
+  team's choices about late responses, tier boundaries, gaps and when to stop. If a choice
+  is missing, show who can settle it and when. The counts this skill does name, two cycles before a conclusion, one rhythm step per
   tier per cycle, half a tier as the point where a suppression rule is suspect, eight to twelve
   cycles for a self-baseline, are starting points we chose rather than values read out of anyone's
   data: keep them until the program's own history contradicts them, then say what replaced them
@@ -116,7 +116,7 @@ Load the file that matches the task. Each one stands alone.
 
 | File | Claim type | Read it when |
 |---|---|---|
-| `references/program-plan-and-cadence.md` | mechanic | You are building or revising the standing program: send inventory, engagement tiers, rhythm per tier, slot calendar. Also the path for starting from zero. |
+| `references/program-plan-and-cadence.md` | mechanic | Start here for a first plan, missing tiers or a restart. Return the event inventory, a draft slot or a blocked decision, and the next review. Then set tiers, rhythm and the calendar. |
 | `references/send-selection-and-suppression.md` | mechanic | You are assembling the audience for one specific send and deciding who is held back. |
 | `references/declining-returns.md` | mechanic | The channel is losing ground. Ordered diagnosis, then staged recovery. |
 | `references/program-vocabulary.md` | definition | Terms the three mechanics assume: cycle, tier, slot, suppression, active core, revenue per recipient. |

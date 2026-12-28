@@ -42,48 +42,52 @@ are not linked yet, that is `list-building`'s to resolve before the load number 
 
 ## Engagement window
 
-The recency period you use to classify a subscriber. Derive it as the period within which most
-responses to a typical send arrive, floored at one program cycle. A window shorter than the
-purchase cycle files healthy customers as dormant.
+Agree on a follow-up horizon and how much of the late response the team can afford to miss.
+Use comparable ordinary sends with complete follow-up and reporting. For each person and
+message, measure the lag from delivery to the first verified human response: a click or an
+open you can distinguish from automated activity. Exclude bounces, prefetches, scanners and
+unverified activity. Count each responding pair once. For each lag, divide the number of
+pairs that responded by then by all pairs that responded within the horizon. Use the earliest
+lag that covers one minus the acceptable late share, with one program cycle as the minimum.
+Require a late share from zero up to but excluding one. Record both choices
+and the period used. With no verified responses, unreliable tracking or an open horizon,
+leave the estimate unset. Check for responses beyond the horizon before reusing it.
 
 ## Engagement tiers
 
-Four states plus one waiting room, assigned by recency of response inside the engagement window
-and recalculated once per cycle. Recency is the whole axis. How often somebody responds is
-`rfm-segments`' frequency axis, and a tier that counts frequency as well stops being the cut the
-neighboring skills borrow from here.
+Recalculate once per cycle at a recorded cutoff. Apply exclusions first. Keep holdout
+assignments fixed and exclude unobservable periods from evidence of silence. Use recency
+of response to email; purchase frequency belongs to `rfm-segments`.
 
-- **Active.** Responded inside the window, where responding means opening or clicking rather than
-  buying. Receives the base rhythm. `deliverability` uses the same reading, because it is the only
-  one a mailbox provider can see.
-- **Occasional.** Responded, but before the window closed on them. Receives a fraction of the
-  base rhythm.
-- **Dormant.** No response across a long multiple of the window. Anchor sends only, or a
-  deliberate return attempt owned by `lapse-and-winback`.
-- **Suppressed.** No longer eligible for marketing mail, by law, by their own choice, or by
-  technical state. Service messages and mandatory notices only.
-- **Unclassified.** Nobody has had the chance to respond yet: a new subscriber, an account handed
-  over by `b2b-lifecycle`, anyone whose history is shorter than one engagement window. File them
-  as dormant and the classification confirms itself, because the dormant rhythm is anchors only
-  and they never receive enough mail to produce the response the tier is computed from. They carry
-  the base rhythm until one full window has passed, and take a tier after that. Before the handover
-  they belong to `welcome-and-activation`.
+- **Suppressed.** No marketing where the law, the person's choice or a technical block
+  excludes it. Hold unknown eligibility for verification. Check mandatory notices and
+  service messages separately.
+- **Unclassified.** For new arrivals, including handovers from `welcome-and-activation`, keep people with less
+  than a full observable window here, even if a click has arrived. Keep that event for
+  review. Use only a permitted starter schedule. If delivery or tracking is in doubt,
+  investigate before treating missing events as silence.
+- **Active.** A verified response in the most recent window. Include its end and exclude
+  its start so a boundary event counts once. Use the base rhythm.
+- **Occasional.** No response in that window but a prior verified response, with fewer
+  complete silent windows than the agreed dormant threshold. Use the reduced schedule.
+  If there has never been a verified response, keep the person unclassified until the
+  dormant threshold is met. Do not increase their frequency.
+- **Dormant.** The count of consecutive complete silent windows meets or exceeds the
+  dormant threshold and is below sunset. Only eligible anchor sends remain.
 
 A tier belongs to the email program, not to the customer. Someone dormant here can be active in
 another channel, and merging the two views produces contradictory sends.
 
-**A demotion reads silence, and silence has two causes.** Somebody who did not read and somebody
-whose mail did not arrive look identical from here, and you answer both by mailing them less, which
-destroys the evidence. Split a wave of demotions by mailbox provider before you act on it.
-Demotions concentrated in one provider are placement, which is `deliverability`'s work rather than
-a tier change; demotions spread across providers are what they look like.
-
-**Sunset.** The point at which somebody stops receiving the standing program at all. Set it here,
-in windows rather than in months: after a stated number of engagement windows with no response, the
-person gets one deliberate return attempt (`lapse-and-winback`) and nothing else from the program.
-What happens to the record afterward is `list-building`'s, and whether the address is reachable at
-all is `deliverability`'s. Without a sunset the dormant tier only grows, and every reach figure you
-report counts people the program has already given up on.
+**Silence and sunset.** Count back from the cutoff in adjacent, non-overlapping windows.
+A silent window needs a delivered opportunity, complete tracking and no verified response.
+Stop the count at a response or a gap in evidence. If a gap prevents classification, hold
+the decision and preserve any existing restriction. A missed send cannot promote someone.
+Investigate gaps by provider and check for a tracking change before any demotion. Agree on positive whole counts for dormant and
+sunset, with sunset later. At sunset stop standing marketing email, anchors included.
+Check the customer's activity separately. Only consider a finite return attempt through
+`lapse-and-winback` if its own entry conditions, permission and control rules hold.
+Keep the stop in force until a separate re-entry decision with fresh evidence and a valid
+basis. `list-building` decides what happens to the record.
 
 ## Slot
 
@@ -155,19 +159,17 @@ sharing that From identity, even across separate lists.
 
 ## Active core
 
-The share of the addressable list that responded inside the engagement window. The denominator is
+Among reachable people outside the holdout, divide unique people with a verified response
+inside the engagement window by all such reachable people. The denominator starts with
 the reachable base in the channel as `metric-definitions` states it, the people you can get a
 message to: a basis that still holds, an address that works, not suppressed. It is not
 `list-building`'s active base, which is the wider tier the sending systems read from. It moves for reasons that have nothing to do with
 the program, so the count goes next to the share every time, or a cleanup reads as a collapse.
-Read the share as a trend across cycles rather than as a level: the level depends on how you set
-the window, the trend does not. A program whose reach grows while its active core shrinks is buying volume with
-list quality.
-
-**Responded means responded to mail, not bought.** A mailbox provider reads opens and clicks and
-nothing else, so a population picked on purchases is not the one it is measuring. The two overlap
-and do not coincide, and where a warmup or a recovery has to pick an audience the provider will
-approve of, the definition to use is `deliverability`'s.
+Report an empty denominator as undefined. Flag incomplete coverage and count recent arrivals
+separately. A verified click can count here before the person has enough history for a tier.
+Compare cycles under the same window and tracking rules. Check changes in reach and mix
+before interpreting a change in share. For warmup and recovery use `deliverability`'s
+audience and volume checks.
 
 ## Channel revenue share
 
@@ -210,11 +212,9 @@ person assigned in each group over the same window, in any channel, with no cred
 the difference. That is a control drawn from the base and rotated, which is the global control of
 `experiments-and-holdouts`, not the send-level holdout reserved for testing one send.
 
-**Holdout membership survives the tier recalculation.** Somebody who receives nothing produces no
-response, so the cycle's recalculation files them dormant and the dormant rhythm is anchors only.
-By the time they rotate out, the program has changed what it does to them, which means the control
-was treated after all and the tier mix no longer means what it did. Freeze the tier of anyone in a
-control at the value it had on assignment, and compute the active core with them excluded.
+**Holdout membership survives the tier recalculation.** Freeze the tier at assignment for
+analysis. Exclude controls from both sides of the active core. Honor later withdrawals
+immediately. Time in a holdout supplies no evidence of silence.
 
 **This library has no citable benchmark for this metric.** Say so when asked, then build a
 self-baseline: take eight to twelve completed cycles that closed before the first cycle you read

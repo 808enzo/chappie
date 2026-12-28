@@ -12,7 +12,7 @@ record, you cannot reproduce the result and you cannot read the reporting.
 
 ## Entry conditions
 
-- The program plan exists: tiers, rhythms and suppression rules are written down
+- The program plan states tiers or an eligible starter group, rhythms, gaps and suppression rules
   (`program-plan-and-cadence.md`).
 - This send has a slot and a stated purpose. A send with no purpose has no audience rule either,
   and it defaults to everybody.
@@ -25,8 +25,9 @@ of the mechanic.
 
 ## Sequence
 
-**1. Start from the slot's tier, not from the list.** The tier is your ceiling. Every step after
-this one removes people.
+**1. Start from the slot's tier or approved starter group.** Exclude holdouts and stop
+standing marketing at sunset. Apply the same exclusions to anchors. Without a documented
+audience and minimum gap, hold the slot. Every step after this one removes people.
 
 **2. Apply hard suppression by scope.** Non-negotiable, and enforced by the platform rather than
 by whoever builds the send. Start with the basis: in a regime that requires consent before the

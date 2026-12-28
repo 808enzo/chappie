@@ -12,43 +12,53 @@ volume drifts upward until the audience pushes back.
 
 ## Entry conditions
 
-- You have a legal basis to send and a list of addresses that confirmed it.
-- Event history covers at least two purchase cycles, or you are starting from zero (step 9
-  handles that case).
-- One person owns the channel end to end. With no owner, you get a calendar nobody keeps.
+Start the inventory even if history, the channel owner or evidence of permission is missing.
+Before proposing an audience, verify the basis, address and exclusions for that purpose.
+With no history use step 9. With partial history report coverage and only classify people
+with enough evidence under step 3.
 
 ## Exit conditions
 
-The program is written down: send inventory, tiers, rhythm per tier, slot list, calendar for one
-cycle, suppression rules. You do not finish the mechanic, you re-run it once per cycle, and that
-review is itself a slot in the calendar.
+For the first review, return the inventory and a row the team can use:
+`stream | eligible audience and exclusions | proposed slot or hold | evidence | missing field and source | owner | review date or event`.
+Use known facts first. For each gap ask only for the missing fact, who owns it and when it
+will arrive. If the owner or date is unknown, name the role to ask and the event that
+unblocks the decision. A draft does not authorize a send or change to a live program.
+
+For a complete plan add tiers, rhythm and minimum gap per tier, slots, suppression rules and
+a calendar for one cycle. Reserve a review before the next cycle's calendar.
 
 ## Sequence
 
-**1. Inventory what already goes out.** List everything that leaves the channel in one cycle:
-manual campaigns, automated flows, service messages. Count touches per person per tier, not
-sends per month. Start with the automated flows: they are the ones nobody adds up, and they are
-where the gap between the planned program and the real one hides.
+**1. Inventory what already goes out.** List automated flows, campaigns and service messages
+over the last complete cycle, or the available span if shorter. For sends, deliveries, human
+responses, orders, cancellations, opt-outs and suppressions, record the source, person key,
+event and message keys, timestamp, coverage and reporting lag. Mark missing feeds unknown.
+Deduplicate events, retain distinct deliveries and count touches per person before grouping
+by tier. If returns are falling and tiers are missing, run the first three diagnostic steps
+in `declining-returns.md` alongside steps 1 to 3 here. Do not wait for tiers to check tracking,
+delivery and list composition.
 
 **2. Set the planning unit.** One program cycle is the median interval between purchases in the
 category, the billing period for a subscription, the deal cycle for B2B. Plan in cycles, not in
 calendar months. A month means nothing in a category people buy from twice a year, and it
 over-plans a category they buy from weekly.
 
-**3. Sort the list into engagement tiers.** Use recency of response: active, occasional, dormant,
-suppressed. Derive the engagement window that separates them, do not pick it. Take the period
-within which most responses to a send arrive, and never let it fall below one purchase cycle. A
-window shorter than the purchase cycle files healthy customers as dormant. Anyone whose history is
-shorter than one window has no tier yet and carries the base rhythm until they do: a person who has
-never had the chance to respond is not dormant, and filing them there is what makes them dormant.
-Set the sunset in the same step, in windows rather than months: how many engagement windows without
-a response end the standing program for a person, after which they get one return attempt
-(`lapse-and-winback`) and the record's fate is `list-building`'s.
+**3. Sort the list into engagement tiers.** Use `program-vocabulary.md`, Engagement window
+and Engagement tiers. Keep verified human clicks and human opens separate from prefetches,
+scanner traffic and uncertain events. A purchase alone does not count. Confirm the cycle,
+the observation horizon, the share of late responses the team accepts missing, the boundaries
+for dormant and sunset, and the rhythm and gap for each tier. Show how many people move at
+each candidate cutoff and the later responses, complaints and opt-outs in comparable closed
+periods. If the team has no cutoff yet, return the counts and the open decision. Do not
+assign a date for stopping mail, change cadence or create an active audience by assumption.
+Revisit after a complete window and the reporting lag, then before each cycle's calendar.
 
 **4. Assign a rhythm per tier.** The base rhythm belongs to the active tier. The occasional tier
-gets a fraction of it. The dormant tier gets anchor sends only. The suppressed tier gets nothing
-but service messages and mandatory notices, which are not marketing and do not turn into marketing
-because the program has no slot for them.
+gets a smaller schedule. Record which slots it keeps and the minimum gap on the person,
+subject to the signup promise and cross-channel cap. Compare candidate schedules by test
+under step 8. The dormant tier gets anchors only until sunset. Apply hard exclusions before
+any tier, including anchors. Check service and mandatory notices separately on their own basis.
 
 **The rhythm yields to a delivery ceiling.** While `deliverability` runs a warmup or a placement
 recovery, the volume ceiling it sets outranks the planned rhythm, and the rhythm holds still for
@@ -77,26 +87,24 @@ float to a better day. Only the first group blocks anything.
 rhythm and content in the same cycle and you get a result nobody can read. Test design belongs
 to `experiments-and-holdouts`.
 
-**9. Starting from zero and restarting are two cases.** With no sending history at all, open with a
-single slot to recent subscribers and recent buyers. Recency of the relationship is the only signal
-you have; it stands in for response rather than measuring it, so say that, and replace it as soon
-as your first sends produce a response history. Restarting a program that has sent before is the
-other case, and there you pick the audience by recency of response to mail and widen it one notch
-at a time. An audience picked on purchases contains people who never open anything, and opens and
-clicks are what the provider reads, so a ladder built that way advances on signals from people who
-were never going to respond. In both cases volume follows the audience rather than the calendar,
-and the ramp itself belongs to `deliverability`. Tell people at signup how often to expect mail,
-then match it: the first cycle sets the expectation the rest of the program lives with.
+**9. Separate a first send from a restart.** With no sending history, draft one slot for
+eligible recent subscribers or buyers. Agree on a recency cutoff from the signup promise
+and the relationship cycle. Record this as a temporary proxy. A purchase gives no permission
+to send. Check exclusions, controls, gaps and the delivery ceiling. Replace the proxy after
+the first complete observation window with reliable data. If timing or eligibility is unknown,
+return the inventory and a hold. On restart use recent verified responses to mail. If the
+history is stale or missing, check delivery and tracking before widening. In both cases
+`deliverability` sets the ramp. Tell people at signup how often to expect mail and honor it.
 
 ## Thresholds and timings
 
 None of them is a market norm. The windows you compute from the program's own data; the counts are
 starting points this skill chose, and they are marked as such.
 
-- **Engagement window:** at least one purchase cycle, otherwise the period containing most
-  responses to a typical send. Computed.
-- **Sunset:** a stated number of engagement windows with no response. Computed from the window,
-  and the number of windows is yours to set and to defend.
+- **Engagement window:** at least one program cycle. Use the first-response calculation
+  in `program-vocabulary.md` with the agreed observation horizon and acceptable late share.
+- **Sunset:** the agreed count of complete silent windows with real opportunities to respond.
+  Check exclusions first. Stopping standing email does not establish customer lapse.
 - **Rhythm change step:** one send per tier per cycle, in either direction. A starting point.
 - **Reading a change:** no conclusion before two full cycles have run under the new rhythm. A
   starting point, and the one to revisit first in a category with long cycles, where two cycles can
@@ -107,16 +115,16 @@ starting points this skill chose, and they are marked as such.
 
 ## Edge cases
 
-- **The list is too small to tell tiers apart.** Do not split it. Run one rhythm and compare the
-  program against its own periods. Splitting a small list gives you four groups of noise.
+- **The list is too small to tell tiers apart.** Keep one agreed rhythm for eligible people
+  only. Compare like periods and revisit when the team can distinguish the schedules under
+  its test plan. Keep suppressions, controls and the delivery ceiling in force.
 - **No purchase history**, because the business is new or the product is bought once. Derive the
   cycle from product events instead: signup, activation, usage milestones.
 - **Seasonal category with no interval between purchases.** Replace rhythm with season windows:
   dense inside the window, anchors only outside it.
-- **The list is growing fast.** Recalculate tiers every cycle, and keep the newest arrivals out of
-  the calculation until they have seen one engagement window. Recalculating alone does not save
-  them: at every recalculation somebody who has never been mailed still has no response to show,
-  so they file as dormant, receive anchors only, and stay there by construction.
+- **The list is growing fast.** Recalculate tiers every cycle. Keep new arrivals unclassified
+  until they have a full observable window. An address that has never received mail cannot
+  supply evidence of silence.
 - **Low-frequency, high-consideration category**, bought once in several years. Content carries
   the program, the selling slots hang off anchors, and you read the control metric per cycle
   rather than per send, because single sends will show nothing.

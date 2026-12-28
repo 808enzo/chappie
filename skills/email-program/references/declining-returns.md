@@ -78,11 +78,9 @@ program.
 Restore comparability first. When the drop lives here, stop: there is nothing to fix in
 the program.
 
-**2. Rule out delivery.** Inbox placement, bounces, complaint volume. When mail does not arrive,
-every downstream number is a shadow of that, and no program change moves it. This is
-`deliverability`'s work. Come back here when it is resolved. Read it by provider rather than
-averaged: a fall that sits in one provider is placement, and it also means the tier demotions of
-that cycle are reading silence the program caused.
+**2. Rule out delivery.** Check inbox placement, bounces and complaints by provider.
+Investigate a concentrated fall with `deliverability`. Check tracking and audience mix too.
+Hold demotions based on suspect silence until you can verify delivery and measurement.
 
 **3. Rule out list composition.** Is the active share shrinking? Has the inflow of new
 subscribers dropped? A channel fed by a capture surface that stopped converting decays for
@@ -108,9 +106,11 @@ Run these in order once you have the cause:
 
 1. **Freeze volume.** No new slots until the metric closes a cycle at or above the low edge of the
    band in force at entry. The freeze is what makes every later change readable.
-2. **Narrow mass sends to the active tier.** The dormant tier gets anchors only, or one
-   deliberate return attempt run as its own campaign. That campaign belongs to
-   `lapse-and-winback`, not to the standing program.
+2. **Narrow mass sends only when you can identify the active tier.** If tiers are missing,
+   build the inventory and run steps 1 to 3 in `program-plan-and-cadence.md` alongside the
+   first three diagnostic steps here. Leave the audience decision open if the evidence
+   is insufficient. Restore hard exclusions immediately. Dormant people get eligible anchors
+   only until sunset. Email silence alone does not trigger a return attempt.
 3. **Restore suppression rules** switched off during the push that preceded the decline. Check
    each rule against the plan rather than asking whether anyone changed one.
 4. **Move rhythm one step per cycle**, in the direction the diagnosis pointed.
