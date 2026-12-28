@@ -50,8 +50,8 @@ screen that produced it.
 header has to match the domain that signed the message or the domain in the Return-Path. Sending
 through a platform puts the platform's domain in the Return-Path by default, and then SPF passes
 while alignment does not. The fix is your own subdomain in the Return-Path. Providers state the
-requirement as alignment with SPF or DKIM, so passing one of the two is enough, and passing neither
-means DMARC fails whatever the individual records say.
+requirement as alignment with a passing SPF or DKIM result. One aligned pass can satisfy DMARC.
+That does not waive a provider's separate requirement to pass both SPF and DKIM.
 
 **5. Build the exit route the way providers require it, not only the way the law does.** A
 one-click unsubscribe header plus a visible unsubscribe link in the body. This is a provider
@@ -85,23 +85,22 @@ explain.
 
 ## Thresholds and timings
 
-Every figure below is a provider or protocol requirement rather than a norm of practice. Each is
-dictated by the party named beside it, each moves when that party moves it, and the primary source
-and the date it was opened are in `legal-regimes.md`.
+Check each provider separately. Read `legal-regimes.md` for the scope, the two Microsoft
+wordings, the difference between requirements and recommendations, and the dated sources.
 
 | Quantity | Value | Whose, and where it stops |
 |---|---|---|
-| Bulk sender threshold | more than 5,000 messages a day to that provider's domains | Google and Microsoft; Yahoo publishes no figure |
+| Bulk sender count | Google: close to 5,000 or more in 24 hours to personal Gmail accounts per primary domain, including subdomains; once bulk, always bulk. Microsoft: check at 5,000 to consumer accounts for one From domain, including at the boundary as a precaution | Check status and prior volume. Yahoo publishes no figure. |
 | Authentication, all senders | SPF or DKIM | Google, Yahoo |
 | Authentication, bulk senders | SPF and DKIM and DMARC at a policy of at least none | Google, Yahoo, Microsoft |
 | Alignment | From domain aligned with the SPF or the DKIM domain | Google, Yahoo, Microsoft; Yahoo accepts relaxed alignment |
 | DKIM key length | 1024 bits or longer | Google for personal Gmail accounts, Yahoo |
-| DNS lookups in one SPF check, nested `include:` records counted | at most 10 | a limit of the protocol itself (RFC 7208, section 4.6.4); exceeding it breaks the check |
+| DNS-querying terms reached in one SPF evaluation, including nested `include:` paths | at most 10 | RFC 7208, section 4.6.4; exceeding it gives `permerror` on that path |
 | Forward and reverse DNS | required, and the sending IP must match the host named in the PTR record | Google, Yahoo |
 | Transport | TLS | Google |
 | Message format | RFC 5322; Yahoo adds RFC 5321 | Google, Yahoo |
 | One-click unsubscribe | required on marketing and subscribed messages | Google and Yahoo, for bulk senders only |
-| Spam complaint rate | below 0.30%, with 0.10% as the level to hold | Google; Yahoo requires below 0.3%, computed on mail delivered to the inbox |
+| Spam complaint rate | below 0.30%, aiming below 0.10% | Google; Yahoo requires below 0.3%, computed on mail delivered to the inbox |
 
 **A number that does not exist: an acceptable bounce rate.** No provider publishes one. Figures of
 that shape come from individual sending platforms measuring their own customers. Set your own
@@ -115,9 +114,11 @@ threshold from your own history and read it per provider, which is `placement-re
 - **One domain, several sending platforms.** DKIM is fine: each platform signs with its own
   selector and they do not collide. SPF is not: a domain must publish exactly **one** SPF record
   listing every source. Two records beginning `v=spf1` break the check entirely.
-- **The SPF record grew past the lookup limit.** Every `include:` costs lookups, and adding one
-  more platform silently pushes the record over the limit, at which point the check fails for
-  everybody. Count the lookups when you add a sender, not when mail stops.
+- **An SPF path exceeds the limit.** Test each sending source. Count the `include`, `a`, `mx`,
+  `ptr` and `exists` terms reached and any `redirect` you follow, including nested evaluations.
+  Count terms, not DNS packets. An early `ip4` match can finish before a later path reaches
+  its eleventh counted term and returns `permerror`. Check the separate `mx` and `ptr` limits
+  too. Repeat the path checks whenever you add a sender.
 - **A strict DMARC policy with forwarding in play.** Forwarding breaks alignment, so a policy
   stricter than monitoring starts discarding legitimate mail. Move past monitoring only after the
   reports have shown you the full list of senders, which is the same list as step 1 and is longer

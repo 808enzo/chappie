@@ -38,19 +38,13 @@ sight**, in which case nothing comes back at all. The first is fixed through rec
 quality, the second through reputation and behavior. Until they are separated, every fix is a
 guess.
 
-**Before you read an accepted-but-silent fall as placement, rule out rendering.** A template that
-broke in the environment where most of a provider's readers open their mail lowers that provider's
-clicks exactly as filing to spam does, and the provider response index cannot tell the two apart.
-`email-design` splits the same provider by reading environment with its environment click index,
-and the question that separates the cases is written on both sides: is the fall in this
-provider's index spread across its environments, or concentrated in one? Concentrated in one, with
-the provider's other environments up, is rendering: open the seed mailbox in that environment and
-hand the case to `email-design` before you touch volume. Spread across, with the environment
-indices where they were, is placement, and you continue here. **Where nearly all of a provider's
-readers open mail in one environment, the numbers cannot answer the question.** That
-environment's index sits at 1 by construction and barely moves when it breaks, so a rendering
-defect there shows only as this index falling, which is the picture placement gives. Open the seed
-mailbox in that environment first, and touch volume only after it.
+**Before changing volume, check rendering and click tracking.** Is the fall spread across the
+provider's environments or concentrated in one? Check the affected seed mailbox with `email-design`
+for a concentrated fall. For a broad fall, check shared template changes and whether test clicks
+reach the correct report before investigating placement. Neither pattern proves a cause.
+Compare absolute rates and weights. With only one known environment and a positive rate, its
+environment index is 1. With more than one, a dominant row can still move substantially.
+With no qualifying clicks across known environments, the index is undefined.
 
 **2. Confirm the message was handed over at all.** A flow that never gave the message to the
 channel is `program-audit-and-ops`, not deliverability. The check takes a minute, and it decides
