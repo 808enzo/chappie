@@ -64,7 +64,8 @@ conversation: tell the person their message was received and when the assignee w
 **7. Postpone with a return date.** An issue waiting on somebody outside the team (engineering,
 finance, a carrier) is neither left open nor closed. Postpone it, with a date on which the
 assignee writes to the person, and tell the person what they are waiting for and by when. On that date the assignee
-writes even if there is no news, and sets the next date. If the person may not be in the thread on
+checks the route under `waiting-and-off-hours.md`, step 7, even if there is no news. Send
+the update only if permitted. Otherwise log the block and set a new check. If the person may not be in the thread on
 that day, promise the date only once you have a way to reach them: a record tied by a key, or an address
 taken for it (`waiting-and-off-hours.md`, thresholds). Without one, give the date as the time to come
 back to this thread, and say so.

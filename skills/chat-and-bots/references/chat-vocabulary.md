@@ -126,7 +126,9 @@ after an answer. The event a post-conversation survey waits for.
 **Promise state.** The condition a promise is written for: in hours at normal load, in hours at heavy
 load, off hours, a holiday, an incident.
 
-**Breach message.** The message sent when the promised time passes without a reply, with a new time.
+**Breach message.** A permitted update with a new time after a missed promise. If no route
+qualifies, record the miss and the reason and alert the assignee or the group's duty lead.
+The update does not count as a human answer.
 
 **Off-hours mode.** The bot settling its own topics and stating the next working time for everything
 else.

@@ -207,8 +207,9 @@ beside the metric, and promote neither.
   that answers confidently and wrongly, which the main metric counts as its best result. Draw the
   sample across every topic the bot settles: a sample drawn only from the cheapest topics looks good while
   the expensive ones fail.
-- **Promise kept.** Of the issues routed to a person, the share whose first human reply arrived by the
-  time the chat promised at that moment. A person who waited far longer than promised and then got a
+- **Promise kept.** Of the issues routed to a person, the share whose first substantive human
+  reply arrived by the original deadline. Exclude greetings and delay notices from replies.
+  Keep unanswered issues in the denominator. A person who waited far longer than promised and then got a
   good answer counts as settled in the main metric; this number shows the wait. A promise padded to be
   safe makes it look excellent, which is the second signal of the failure mode in
   `references/waiting-and-off-hours.md`.

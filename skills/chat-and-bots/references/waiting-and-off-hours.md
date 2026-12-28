@@ -21,16 +21,16 @@ clock, with the same wait at every hour, needs only steps 4 and 7 and the edge c
 
 ## Exit conditions
 
-A promise is written for every state the chat can be in; the chat shows the current one; a broken
-promise produces a message rather than silence; off-hours mode is configured; the order of the morning
-backlog is written down.
+Write a promise for each state and show the one in force. Record each miss and either send
+a permitted delay notice or log the block and assign the next check. Configure off-hours mode
+and write down the order for the morning backlog.
 
 ## Steps
 
 **1. Measure the wait you deliver, by hour of the week.** For each hour, take every issue routed to a
-person and measure the time from the person's first message to the first reply typed by a person. An
-automated greeting is not a reply. A person who left before any reply counts too. Where the thread
-stays in the queue after they leave, measure their wait to the first reply typed into it. Where the
+person and measure the time from the person's first message to the first substantive human reply.
+Exclude greetings and delay notices. A person who left before any reply counts too. Where the thread
+stays in the queue after they leave, verify that the reply reached them. Where the
 tool drops it, their wait is unknown and no reply reached them: count them as waiting longer than
 every promise you consider. That overstates the wait of people who left right away, and the error falls
 on the safe side of a promise. Entering the time they stayed as their wait errs the same way as
@@ -48,10 +48,12 @@ the current promise. When the queue grows past what the promise can hold, switch
 before the people waiting under the old promise run out of time, not after. When the bot hands over, it
 repeats the promise.
 
-**4. When the promised time passes, record the breach.** At that point give the person a new
-time if the route and message are permitted under step 7. Run the same check for an automated
-update. If the update cannot go out, alert the assignee and keep the original deadline and
-miss in the record. A delay notice does not count as a substantive reply.
+**4. Check the original promise at the deadline.** If the first substantive human reply arrived
+on time, stop the timer. Otherwise record the miss and the original deadline. Give a new time
+only through a route that passes step 7 for this notice. Check automated updates too. If the
+notice cannot go out, log the reason and alert the assignee. If nobody has claimed the issue,
+alert the group's duty lead to assign it and set the next check. A greeting or delay notice
+does not count as the promised reply.
 
 **5. Off-hours mode: the bot settles what it may, and says when a person will answer.** The bot answers
 the topics in its *bot settles* class (`bot-first-line.md`). For everything else, it says when a person
@@ -76,9 +78,11 @@ If free-form replies are closed, use a current approved template only if its pur
 and permission cover this reply. Otherwise check a separately permitted route the person gave
 for this answer. Verify any delay notice separately. The *requested message* state from
 `onsite-capture` covers only the request. Keep promotion out. If no route qualifies, hold the
-message, log the reason and assign the next check to the issue owner. Keep the issue open
-until the owner verifies the outcome. Do not mark the person answered or start a settle
-window just because the reply was queued.
+message and log the reason. The assignee sets the next check. For an unclaimed issue, use
+the duty lead in step 4. If the check confirms no route is available, record the failed
+contact as unanswered, escalate any outstanding obligation and stop outbound attempts until
+a permitted route becomes available. Retain the history for a return. A queued reply does not start the
+settle window or trigger a survey.
 
 **8. Write the promise for a dated wave before it starts.** Take last cycle's arrival curve for it, set
 the staffing and the promise from it, and name any temporary staff before it opens. Promotion windows
@@ -94,8 +98,8 @@ The incident itself is `program-audit-and-ops`'s.
 
 - **The promise comes from your own wait distribution** for each state, at a late point you chose and
   wrote down together with the share of people it disappoints.
-- **At the promised time**, log a miss and check the permitted route for the delay notice
-  under steps 4 and 7. Do not wait for the next reply to record the miss.
+- **At the promised time**, log a miss only if the promised reply has not arrived. Then
+  check the route for the delay notice under steps 4 and 7.
 - **An off-hours promise names a time of day** in the person's local time.
 - **Give a promise that has to reach the person after they leave** (we will write, a manager will call)
   only once you have a way to reach them: a record tied by a key, or an address taken for it. This
