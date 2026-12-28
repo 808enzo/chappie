@@ -69,7 +69,8 @@ its end, and the resume puts the person back on their tier's cadence, not in fro
 that queued up while they were away. `consent-and-preferences` records the instruction, this step
 applies it, and a pause whose basis expired before it ended does not resume at all.
 
-**Check mandatory notices separately.** Marketing caps do not cancel an obligation. Verify the
+**Check mandatory notices separately.** Count the notice toward load and the cap even if the
+cap is already full. The cap holds back the next lower-priority touch, not the notice. Verify the
 obligation, the permitted route, deliverability and the recipient's instructions. Keep promotions
 out. If this route is barred, hold the email. Alert the notice owner immediately with the
 reason and the original deadline so they can arrange a permitted alternative. Record any

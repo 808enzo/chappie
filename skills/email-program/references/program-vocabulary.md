@@ -119,7 +119,9 @@ peak late.
   own terms (`legal-regimes.md`, and `consent-and-preferences` for the basis behind either class).
 - **Mandatory notice.** What you owe somebody by law or by contract: a recall or safety notice, a
   change of terms, points about to expire, a balance statement. Verify the obligation first.
-  Marketing caps do not apply. A technical block or a prohibition covering this notice still
+  Count the notice toward load and the cap. A full cap does not delay a required notice on
+  a permitted route. The next lower-priority message yields if the cap is full.
+  A technical block or a prohibition covering this notice still
   rules out that route. Alert the notice owner immediately. The send classes and their precedence are
   `contact-orchestration`'s: service, mandatory notice, perishable and personal, automated flow,
   campaign. This skill uses those. Its own three-way split of campaign, automated and service says
