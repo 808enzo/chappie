@@ -61,14 +61,15 @@ issue that belongs to nobody between shifts is the failure. When an assignee is 
 person was promised, a service issue is reassigned with a summary. Do not reassign a sales
 conversation: tell the person their message was received and when the assignee will answer.
 
-**7. Postpone with a return date.** An issue waiting on somebody outside the team (engineering,
-finance, a carrier) is neither left open nor closed. Postpone it, with a date on which the
-assignee writes to the person, and tell the person what they are waiting for and by when. On that date the assignee
-checks the route under `waiting-and-off-hours.md`, step 7, even if there is no news. Send
-the update only if permitted. Otherwise log the block and set a new check. If the person may not be in the thread on
-that day, promise the date only once you have a way to reach them: a record tied by a key, or an address
-taken for it (`waiting-and-off-hours.md`, thresholds). Without one, give the date as the time to come
-back to this thread, and say so.
+**7. Postpone with a return date.** When you need an answer from engineering, finance or a
+carrier, keep the assignee and set a date to check again. Explain the wait and give the person
+a date for an update only if you have a permitted way to reach them. Otherwise tell them when
+to return to the thread if you can still reach them there.
+
+On that date, the assignee checks the route under `waiting-and-off-hours.md`, step 7, even if
+there is no news. Send the update only if permitted. Otherwise record the block. In either
+case, if the dependency remains, set and record the next check before leaving the issue.
+Include that date in a permitted update. The internal check does not authorize another message.
 
 **8. Close by the written rule for the topic.** The assignee closes when the person confirms the matter
 is settled, or when the quiet period for the topic has passed after an answer. Set the quiet period
