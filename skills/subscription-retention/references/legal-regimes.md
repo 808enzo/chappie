@@ -206,8 +206,9 @@ This is not legal advice.
 - Apple, App Store Connect Help, Manage pricing for auto-renewable subscriptions (price increase consent
   and notice):
   https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions
-- Google Play Billing, Subscriptions, and Subscription lifecycle (grace period, account hold, pause,
-  cancellation, restore): https://developer.android.com/google/play/billing/subscriptions and
+- Google Play Billing, Subscriptions: https://developer.android.com/google/play/billing/subscriptions
+- Google Play Billing, Subscription lifecycle (grace period, account hold, cancellations, recovery,
+  pause and restore), opened 2026-12-28:
   https://developer.android.com/google/play/billing/lifecycle/subscriptions
 - Stripe, Automate payment retries (Smart Retries, hard decline codes, custom schedules, the end of the
   window): https://docs.stripe.com/billing/revenue-recovery/smart-retries

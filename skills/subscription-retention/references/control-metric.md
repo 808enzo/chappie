@@ -17,8 +17,11 @@ what raises the share on worse work. This file holds how to read it.
   recovery cases, the latest promised reply time among its requests by message, and the end of the cycle
   for each price consent. The effective date of a cancellation does not hold the reading: canceled, and
   kept after a restore before that date, are both decisions, so the date moves only the split between
-  them. A recovery case with no deadline written does not hold the reading either; read it as ended
-  without decision.
+  them. A recovery case with no deadline written does not hold the reading either; count it
+  as ended without decision for this reading. Keep unresolved overdue cases in the denominator
+  and outside the decided count until verified. Show the unresolved count separately and
+  reconcile corrections to the original period. This reporting rule cannot end access,
+  authorize a retry or trigger a return attempt.
 - **The unit is the case, not the person.** A person with a recovery case in March and an exit request
   in May contributes two cases, and both can close by decision. One action does not count twice: an exit
   request that ends a recovery case already open is that case's close by decision, not a second case.

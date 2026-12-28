@@ -16,11 +16,19 @@ what the record says when it closes.
 
 ## Entry conditions
 
+On a first report of failure, start with the row in `term-end-and-notices.md`. Check
+the current invoice or store record, attempt ID, time, decline or store status, any stop
+instruction, pending collections, retry limits, current access and its next change. Report
+missing evidence to the billing owner. Check again at the next billing event and at the
+case deadline. If the deadline is unknown, have the owner verify it now, before the next
+possible retry or access change. Keep due notice deadlines under separate review.
+
 A charge for a term returned a decline, on a card or a direct debit, other than a block at the bank on
 the term's first decline (step 1); or the store reported a failed renewal (Apple's DID_FAIL_TO_RENEW,
 Google's SUBSCRIPTION_IN_GRACE_PERIOD or SUBSCRIPTION_ON_HOLD). The
 first charge after a trial is an entry too, in the class "first charge". The term is registered and its
-notices went out (`references/term-end-and-notices.md`).
+notices need verification (`references/term-end-and-notices.md`). Escalate a missing notice
+without losing the failed payment from the register.
 
 ## Exit conditions
 
@@ -40,7 +48,8 @@ the issuer returned.
   must not reattempt any transaction using the same account number"; Mastercard's advice code 03, "Do not
   try again. Obtain another type of payment from consumer."; on Stripe the hard decline codes
   `incorrect_number`, `lost_card`, `pickup_card`, `stolen_card`, `highest_risk_level` and
-  `transaction_not_allowed`. No retry runs; a new payment method is needed; the message goes now.
+  `transaction_not_allowed`. Do not retry the failed method. Check step 4 for a permitted
+  way to request a replacement now.
 - *Soft:* the issuer cannot approve at this time. Visa's Category 2, with reattempts allowed "up to 15
   times in 30 days"; Mastercard's codes 24 to 30, "Retry after 1 hour" through "Retry after 10 days",
   where the issuer sets the interval. Retries run on the schedule; the message follows step 4.
@@ -77,17 +86,21 @@ Australian BECS twice within 30 days, ACSS and New Zealand BECS once within 30 d
 mandate; Apple, a billing retry state where the store "attempts to collect payment for up to 60 days";
 Google, a grace period followed by an account hold whose default length is "60 days minus any grace
 period duration", with "additional attempts to charge the payment method for up to 48 hours" before the
-hold. The deadline is the end of the retry window; write it into the case on the day the case opens:
-before it the subscription is in recovery, after it the case is ended without decision. On a store the
-window is the store's: Apple's 60 days, and Google's default 60 days of grace and hold together, run past
-the next end date of a monthly plan, and the deadline is theirs. On your own platform, choose the window
+hold. Verify the actual Google Play settings: the merchant can change the hold length or
+disable hold. Use the store's current state and effective dates. The deadline is the end
+of the retry window; write it into the case on the day the case opens:
+before it the subscription is in recovery unless the case closes earlier. At the deadline
+reconcile under step 6 before declaring a departure. On a store the
+window is the store's. The retry deadline can fall after the next monthly renewal date.
+On your own platform, choose the window
 (a parameter of yours) no longer than the term: a window that runs past the next end date puts that
 term's invoice inside the open case, since on Stripe a `past_due` subscription "continues to create
 invoices". The window is not the access you give without payment. That is the grace of step 3; after the
 grace the window runs with access restricted or closed, and its price is every day on which a
 subscription that neither pays nor is served still counts as live (`SKILL.md`, the first seam).
 
-**3. Give each stage of the case an access class, and cap the grace at the term.** Three classes.
+**3. Give each stage of the case an access class.** Check the store or contract before
+applying a local grace policy. Three classes.
 *Full:* the grace period. Apple's Billing Grace Period is 3, 16 or 28 days, and 3 or 6 days on a weekly
 subscription, and "if you choose to enable Billing Grace Period, ensure that you provide full service for
 the subscription throughout the grace period"; on Google, "during a grace period, the user should still
@@ -98,9 +111,11 @@ your product". Each stage carries its class and the date it changes; a change of
 the service row. A payment inside the grace period leaves the billing cycle where it was (Apple: no
 interruption "to the subscriber's days of paid service" if recovered "within the grace period"). On
 Apple and Google a payment after the grace period but inside the window starts a new cycle on the
-recovery date; on another platform the cycle follows its own setting. The grace does not outlast the
-term: Apple cuts a 16 or 28 day grace to 6 days on a weekly subscription "to ensure it isn't longer than
-the subscription itself", and the same ceiling holds for you.
+recovery date; on another platform the cycle follows its own setting. Apple cuts a 16 or 28
+day grace to 6 days on a weekly subscription "to ensure it isn't longer than the subscription
+itself". Cap discretionary grace at the term where you control it. On Google Play, keep
+access during the additional attempts before account hold. Check the actual state before
+removing access.
 
 **4. Time the messages to the retry schedule, not to the calendar.** The class of every message is a
 service row: an exception fired by a state change in `transactional-messaging`; a utility template
@@ -115,31 +130,41 @@ and the original notice deadline to the owner of the obligation before that dead
 obligation outstanding. Do not mark the notice delivered or resume SMS on the withdrawn consent.
 
 The order: (a) at the decline, when the class needs
-the person (hard, authentication required), the message goes at once
-with the link to update the payment method and the date access changes; when the class is soft, the first
+the person (hard, authentication required), give the correct next action on a permitted
+route: replace the failed method or complete authentication, respectively. Include the
+verified date access changes. When the class is soft, the first
 retry runs in silence and the message follows the first failed retry; (b) before the last retry, with
-the deadline; (c) at every change of access class; (d) on the deadline, a closing message with the way
+the deadline; (c) at every change of access class; (d) at the deadline, only after step 6
+confirms closure without payment or a decision, a closing message with the way
 back, which is a new subscription and not "pay the old invoice" where the platform has closed the
 subscription (on Stripe `canceled` "is a terminal state that can't be updated"). Every message names the
-date of the next retry and the date access changes, and every date it names starts a timer. Silent
-retries produce no messages. The link to the payment page lives as long as the case: on Stripe the
+next retry and access change only if scheduled and verified. If there is no retry,
+say so. For an unknown date, give a check the billing owner can honor. Every date the
+message names starts a timer. Silent retries produce no messages. Verify the payment
+link at send time. On Stripe the
 hosted link stops working when the status changes to `unpaid` or `canceled` and when "the subscription's
 current renewal period expired". For a store-billed subscription the message goes inside the product with
 a deep link to the store's payment page (Apple's Manage Payments page; on Google, in-app messaging for
 payment issues "is shown during grace period and account hold once per day"): an email that says "update
 your card with us" to a person whose payment the store holds is a routing error.
 
-**5. Retry at once after the person acts, and confirm.** Charge a card updated after a failed charge without
-waiting for the schedule. Chargebee can "immediately try to charge the card" on a card update. Stripe's
+**5. Recheck after the person acts, and confirm.** A payment update can coincide with
+an automatic retry. A bank stop, cancellation or dispute blocks a retry. Check the
+current authorization, open balance, network rules, interval, attempt count and deadline.
+Leave store retries to the store. Chargebee can "immediately try to charge the card" on a card update. Stripe's
 page says only that after a hard decline scheduled retries "only execute after detecting a new payment
-method", not that they run at once, so on Stripe charge the open invoice yourself when the update
-arrives. Charge a confirmed authentication the same way. The result goes back as a confirmation: paid,
-or declined again
-with its class. A person who updated a card and heard nothing asks "did it work?" by entering the card a
-second time or by writing to support; count both beside the inquiries, since the question was asked
-without words.
+method". Check the result of authentication or a card update before another attempt.
+Allow a manual retry only if authorized and due, with a single owner and a duplicate
+check against the invoice and attempts in flight. If the result is uncertain, reconcile
+it first. Confirm payment or record the new decline class. Track repeated card updates
+and inquiries separately.
 
-**6. Close on the deadline.** The case closes as ended without decision; access closes; the subscription
+**6. Reconcile at the deadline.** Check for a payment, cancellation, pending attempt,
+store update or contractual restriction first. If status is missing or disputed, escalate
+the overdue case, keep its original deadline and show it separately. Do not count it as
+retained past the deadline or force an access change. For confirmed exhaustion without
+payment or a decision, the case closes as ended without decision; access closes under
+the applicable terms; the subscription
 takes the platform's end state (on Stripe, after the final retry, "cancel the subscription", "mark the
 subscription as unpaid" or "leave the subscription past-due"; take the first or the second, because an
 open case with no end breaks every retention denominator). The record on the person: gone, reason
@@ -154,7 +179,10 @@ date; the case does not reopen, and "returned" is written on the person.
 insufficient funds, under the mandate, in the window of the debit type; cases of class "debit". *Store:*
 the store runs the retries and the grace period; you set the grace length in its console and send the
 in-product message; cases of class "store", closed on the store's notifications (Apple's DID_RECOVER and
-EXPIRED, Google's SUBSCRIPTION_RECOVERED and SUBSCRIPTION_CANCELED). *Invoice:* `b2b-retention`. Wallets
+EXPIRED; on Google Play check SUBSCRIPTION_RECOVERED, SUBSCRIPTION_RENEWED,
+SUBSCRIPTION_CANCELED and SUBSCRIPTION_EXPIRED against the current subscription). For
+a canceled non-installment auto-renewing plan on Google Play, check `expiryTime` before
+ending access. *Invoice:* `b2b-retention`. Wallets
 and buy-now-pay-later providers follow their own rules and are left to you.
 
 **8. Close the case with a record.** The outcome; the route where it paid (network update; retry N
@@ -221,7 +249,7 @@ of the obligation got the record before the notice deadline (step 4). For a due 
 channel, trace the event and send logs. Report a sender failure to `program-audit-and-ops` only when the
 evidence points to the sender.
 
-**Sources for the rules in this file, each opened 2026-09-15.** The addresses stand in `references/legal-regimes.md`: Visa
+**Sources for the rules in this file.** See `references/legal-regimes.md` for dates and addresses: Visa
 article AI10325; J.P. Morgan Payments, Authorization retry logic; Stripe, Automate payment retries, How
 subscriptions work, Automate customer emails, and How cards work; Chargebee, Dunning; Apple, Enable
 Billing Grace Period, and Reducing involuntary subscriber churn; Google Play, Subscriptions, and

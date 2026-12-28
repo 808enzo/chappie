@@ -14,6 +14,16 @@ what has to happen before a term ends, and what the record says afterward.
 
 ## Entry conditions
 
+For an initial review, start with any identified term, even if the payment result or notice
+record is missing. Return one row:
+`term ID | billing method and owner | start and end | renewal terms | applicable rules | notice and deadline | payment status and source | access and expiry | next decision, owner and check`.
+Record the time of each status. For a gap, name the field, the system or agreement that
+can confirm it and who will check it by what date or event. Reconcile conflicting records
+before proposing a charge or an access change. Escalate a notice due before the next check.
+Do not treat a review as approval to bill, send a message or revoke access.
+
+For the full calendar, check the following:
+
 A live subscription with an end date; or a trial or promotional period with a conversion date; or a
 price or terms change scheduled for a subscription. The subscription is paid and charged to a card, a
 direct debit or an app store: a contract billed by invoice belongs to `b2b-retention`. The confirmation at
@@ -125,6 +135,10 @@ store notification pipeline that broke. A store-billed term produces its event a
 of these counts: Apple's DID_RENEW, DID_FAIL_TO_RENEW and EXPIRED; Google's SUBSCRIPTION_RENEWED,
 SUBSCRIPTION_IN_GRACE_PERIOD, SUBSCRIPTION_ON_HOLD, SUBSCRIPTION_PAUSED and SUBSCRIPTION_EXPIRED. Watch
 fewer than the store's end states, and a paused or expired term reads as silent.
+Check the latest billing record before acting on a delayed or duplicate notification.
+For a failed renewal, use `failed-charge-recovery.md` before proposing a retry, message
+or access change. If the event is missing, investigate the source. Do not infer a decline,
+renewal or cancellation.
 
 **6. Record the outcome on the term.** Renewed on the date. Renewed through recovery: on Apple and
 Google, a recovery inside the grace period leaves the billing cycle where it was, and a recovery after the

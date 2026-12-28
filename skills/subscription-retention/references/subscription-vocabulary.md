@@ -15,9 +15,9 @@ neighbors, several of them under other meanings.
 Three properties set it apart from the rest of the library.
 
 1. **The end arrives by the calendar, not by behavior.** `lapse-and-winback` defines a departure as an
-   absence inside a window derived from the purchase interval. Here every term has a date on which one
-   of three things happens: a charge, a bank's refusal, or a cancellation. Silence on that date is not "no
-   purchase yet"; it is a failure of the record.
+   absence inside a window derived from the purchase interval. At term end, check for payment,
+   decline, cancellation or pause. If the event is missing, check the reporting window and
+   the source before assigning an outcome.
 2. **A payment system, and sometimes an app store, stands between the program and the person.** The
    bank answers with a code, the card networks limit how often a declined charge may be retried, and the
    app store runs its own retries and grace period and only sends notifications. Part of the work is out
@@ -87,8 +87,9 @@ next term's invoice does not fall inside an open case. It is not the access give
 is the grace.
 
 **Deadline.** The end of the retry window, written into the case on the day it opens. Before it the
-subscription is in recovery; on it, with no payment and no word from the person, the case is ended
-without decision, and the deadline is the departure date.
+subscription is in recovery. On confirmed exhaustion without payment or a decision, the
+deadline is the departure date. Flag unresolved status separately for reconciliation
+(`failed-charge-recovery.md`, step 6).
 
 **Account updater.** The card networks' service that replaces a stored card's details when the issuer
 reissues the card. Runs before the person is asked; its success is the network's work, read beside the
