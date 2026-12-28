@@ -129,14 +129,10 @@ because it is a decision about what you owe, not about what is running.
 - **A promise issued to the wrong segment.** A mistake in issuing does not cancel the promise to
   the person: it gets honored, and what narrows is issuance. This is step 6 seen from the other
   side, and it is worth stating separately because the instinct is the opposite.
-- **Arbitration delivers less than you promised.** The floor in `stacking-and-arbitration.md`
-  recomputes the second benefit on an order, so a promise can arrive smaller than it was sent,
-  with the stock full and nothing having run out. Step 6 does not cover this case, and stretching
-  it over this one costs you the rule. Decide it where the promise gets written: either the
-  message names the condition, so the person holds a promise that can be reduced, or you exempt
-  the offer from the floor, or you close the part that got cut like any other promise you did not
-  keep. The one answer not available to you is the silent one, because the person reads the number
-  you sent.
+- **The floor conflicts with a promise.** Check the exact terms at issue. Apply a disclosed
+  combined cap only where those terms allow it. Otherwise hold the charge and the code for the
+  offer owner to resolve before payment. If the customer already paid, reconcile the shortfall
+  against the original promise and arrange the remedy with the holder. Record the outcome.
 - **The stock runs out mid-window.** This is the ordinary case, not an incident. It is exactly
   what the named substitute in step 6 exists for, and a promotion that treats it as an emergency
   has skipped the step.

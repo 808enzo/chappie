@@ -128,7 +128,7 @@ Four seams get crossed by accident. Each is spelled out under "Seams with neighb
 |---|---|---|
 | `references/offer-construction.md` | mechanic | Naming the job and the number that has to move, testing the recipient for "would have bought anyway", the three axes of benefit form, the depth ceiling computed from margin, thresholds set from the recipient's own order value, the redemption window set from the purchase cycle, exclusions written before launch, and the three failure modes: price anchoring, cannibalization across products, and pull-forward in time |
 | `references/issuing-and-honoring.md` | mechanic | Unique against shared carriers, the six issuing limits, controlling what lives outside your system at issuance rather than at redemption, attempt limits and flags instead of automatic blocks for earned benefits, separating the redemption window from the stock, the rule that a promise outlives the stock, and the level at which issuing stops |
-| `references/stacking-and-arbitration.md` | mechanic | The register of live offers, relations set on groups rather than individual offers, personal outranking public and why, the order in which forms apply, the floor and recomputing the remainder, "best for the customer" and what it costs, matching the wording of the promise to the order of application, and computing arbitration at checkout |
+| `references/stacking-and-arbitration.md` | mechanic | How to honor promised combinations, compare eligible checkout prices, apply the floor and resolve a conflict before payment. Read it when a sale overlaps a personal offer, even if the sale starts later. |
 | `references/offer-vocabulary.md` | definition | The terms all three mechanics assume: offer, benefit form, designed against realized depth, entry condition, redemption window against stock, issued promise, redemption attempt and its outcome, carrier, exclusions, given against earned benefit, prize fund, stack, offer group, floor, the two kinds of cannibalization, price anchor; and the full seams with neighbors |
 | `references/control-metric.md` | definition | What realized depth leaves out: a promise that did not apply, the outcome and reason every redemption attempt gets, and the two numbers read beside the metric |
 | `references/legal-regimes.md` | definition | The rules for announcing a price reduction, a former price, a conditional bargain and a prize promotion, who each does not bind, and every source with its date |
@@ -140,12 +140,10 @@ carried it, read per offer.** The numerator is the money that left with those or
 denominator is the value of those same orders before any benefit was applied, which is the
 population the numerator came out of.
 
-The metric is here because it is the only number the three mechanics move from three sides, and
-it catches each of their failures separately. Construction sets the designed depth. Issuing
-decides who gets it. Arbitration decides how much actually leaves. **The gap between designed and
-realized depth is exactly what stacking produces, and there is nowhere else to see it**: the
-campaign report shows orders, the revenue report shows a total, and neither shows that every order
-gave away more than any single offer promised.
+Check the benefit on each order against the terms in force when you issued the offer.
+Record each offer's contribution separately. If a valid code loses to a lower sale price,
+count the attempt and its outcome. Keep that order and the sale discount out of the code's
+realized depth. With no orders carrying the code, its depth is undefined.
 
 Two rules about how you read it carry the value of the metric.
 

@@ -83,8 +83,8 @@ relations between individual offers do not.
 
 **Floor.** The limit arbitration does not cross. You can set it from either end, as a cap on total
 benefit per order or as a minimum margin per order; once you know the margin on the order, those
-are one limit written two ways. Reaching the floor recomputes the remaining allowance rather than
-canceling the second benefit.
+are one limit written two ways. A disclosed cap can limit the next benefit. A conflict with
+terms already promised goes to the offer owner before payment.
 
 **Reward.** Shared with `loyalty-program-design`, and the two meanings are told apart by how long
 the decision lives, not by size. Here a reward is the depth of a single discount on a single order

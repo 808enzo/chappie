@@ -37,44 +37,35 @@ groups stay in single figures. A relation set once for a group survives every ne
 it, and adding an offer becomes filing rather than rule-writing. Three relations are enough:
 compatible, incompatible, and one outranks the other.
 
-**3. Personal outranks public.** The reason is structural rather than a matter of taste. A personal
-offer buys a decision that would not otherwise be made; a public one also goes to everyone who
-would have bought anyway. Under the reverse order the personal offer applies only on the orders
-the public one happens not to reach, which is not where it was aimed, and the cost of selecting
-the segment stops being visible in the data, because on the orders it was built for, it never
-appears.
+**3. Recover the terms the customer received.** Keep the version, eligibility conditions, price
+base, exclusions, redemption window and any promise to combine benefits. Check them against the
+current basket and live prices, whichever offer started first. A group rule cannot undo a promise
+already issued.
 
-This ranking assumes you can tell both systems to stand down. A public promotion loaded onto a
-till that keeps selling when the connection drops is not one of those: it applies what it holds,
-and your ranking covers only the hours when the link is up. Where that is how it runs, set the
-relation between the two groups in advance so they cannot sum (step 2), and set the depth of the
-personal offer so that the till's promotion applying on its own still leaves you an order you
-want. An outage is not the moment to find out that the two were designed to be applied together.
+Honor any explicit promise to combine benefits in the stated order. For example, apply an extra
+discount on the sale price to that price. Otherwise compare the final prices the customer
+qualifies for and give them the lowest one. A personal code alone
+does not authorize stacking. If terms conflict or you cannot verify them, pause before charging
+the customer or consuming the code. Give the offer owner the terms, basket and competing prices
+to resolve the conflict.
 
 **4. Fix the order in which forms apply.** An accrual is computed **after** a price reduction.
 Otherwise points are earned on a price nobody paid, and the cost of the obligation is higher than
 the one you designed by exactly the depth of the discount. This is the one ordering rule that is
 not a preference: it follows from what the two forms are computed on.
 
-**5. Set a floor and recompute the remainder.** The floor is either a cap on total benefit per
-order or a minimum margin per order. When the floor is reached, the second benefit is **not**
-discarded: it is recomputed against what is left of the allowance. As an illustration of the
-arithmetic: if a general reduction has already consumed part of the permitted benefit, payment in
-points is allowed only against the remaining part, not against its own full share. The floor is
-the only place in this skill where a mistake in an individual offer is caught automatically, which
-is why it is worth setting before the offers that will test it exist.
+**5. Check the floor on the whole order.** Set a cap on total benefit or a minimum margin before
+launch. Reduce a second benefit to the remaining allowance only if the disclosed terms permit it.
+For example, a reduction may leave less room for a points payment under a stated combined cap.
+If the floor conflicts with a promised price or combination, hold the transaction for the offer
+owner before payment. Do not silently charge more, drop the benefit or consume the code.
+See `issuing-and-honoring.md` for settling the promise.
 
-What gets recomputed may be something you already promised a person by name in a message. The
-floor still holds, and the promise does not stop existing because it did: you decide which of the
-two gives way when you build the offer, not at the checkout. `issuing-and-honoring.md` carries
-that case under its edge cases.
-
-**6. Decide what happens between two compatible benefits.** "Whichever is better for the customer"
-reads easily and costs money: a percentage benefit and a fixed one win in different price bands,
-so which is better depends on the value of the particular order. The rule therefore has to be
-evaluated per order rather than chosen once. The alternative is to declare the two forms
-incompatible and give no choice at all, which is a legitimate answer, and cheaper, as long as
-somebody decides it deliberately.
+**6. Compare like with like.** To find the lowest price, calculate the amount
+due on this basket under each eligible option. A fixed amount and a percentage can change places
+as the basket changes. Recheck thresholds, exclusions and the floor for each option. If the
+result ties, preserve the unused code where the terms allow it. Record the chosen price and
+the reason for each unused offer. If the sale costs less, record the code as valid but unapplied.
 
 **7. Match the wording of the promise to the order of application.** Two benefits applied in
 sequence do not add up, and a person reads a sum. A message that promised the sum, and a checkout
@@ -82,12 +73,10 @@ that applied the sequence, produce a complaint about honesty while the arbitrati
 exactly as designed. Check the wording against the order of application before the send;
 `email-copy` writes the sentence, and this is the constraint it needs.
 
-**8. Compute arbitration at checkout.** Not when the message is sent and not when the segment is
-built: between the send and the order the set of live offers changes, and a decision made at send
-time is a decision about a different set. One case moves it, and only one: an offer whose value
-you quote to the person as a final figure has to be computed at send and then held, because the
-figure was the promise. Step 7 is the cheaper answer to that one, and where you take it,
-arbitration stays at checkout.
+**8. Recheck at checkout.** Honor any price guarantee you gave at issue. Recalculate the
+eligible options if the basket or a price changes before payment. Verify the terms and the
+amount due at the till, including when it runs offline. If the till cannot do that, follow the
+hold in step 3. Record the outcome against the original attempt so a retry does not count twice.
 
 What separates arbitration from the frequency cap in `contact-orchestration` is the unit, not the
 moment: one counts a person over a period, the other counts one order. The moments differ because
@@ -98,7 +87,7 @@ problem, the moment is a decision you are making here.
 
 | Quantity | How it is derived |
 |---|---|
-| Margin floor per order | a share of order value that arbitration does not take the order's margin below, from your own unit economics; arbitration recomputes the benefit past it (step 5) and does not refuse the order |
+| Margin floor per order | from the order's costs and required margin; check the combined benefit and route conflicts before payment (step 5) |
 | Cap on total benefit | a share of order value, set against the same margin |
 | Moment of computation | checkout, except an offer quoted to the person as a final figure, which is computed at send and held |
 | Number of relations needed | three: compatible, incompatible, outranks |
@@ -111,7 +100,7 @@ problem, the moment is a decision you are making here.
   lever is limiting issuance (`issuing-and-honoring.md`, step 3). A promotion of your own that is
   applied somewhere you do not control at that moment, such as a till running without a
   connection, is a different case: you know it exists, you can put it in a group, and the fix is
-  to set the relation in advance rather than to compute anything at checkout. Record both in the
+  to make current terms and the price comparison available offline or hold the order. Record both in the
   register as their own rows, so that nobody spends a week looking for the cause of a margin gap
   in rules that had nothing to do with it.
 - **A return on an order that carried several benefits.** What goes back to the person and what
@@ -129,8 +118,7 @@ problem, the moment is a decision you are making here.
 - **Stacking below the floor.** The signature is direct: orders exist with a margin below the
   floor. It means the floor is either absent or set on a group rather than on the order, which is
   the common version: a cap per promotion caps nothing when three promotions apply.
-- **The personal offer is devalued.** Personal offers do not apply, because the public one
-  outranks them. The signature is the share of orders where a personal offer applied sitting near
-  zero while issuance is healthy, with the unapplied attempts on personal offers carrying the
-  reason "outranked". The cost is not the discount, it is that every segment decision
-  upstream becomes unmeasurable.
+- **The personal offer is devalued.** When attempts carry the reason "outranked", compare the
+  checkout amount with the lower eligible price and any promised combination. Separate a better
+  sale price from a broken promise. Stop issuing redundant offers and resolve existing claims
+  under the terms each holder received.

@@ -91,10 +91,10 @@ margin is below the depth, items in short supply, items already marked down, ite
 commitment to somebody else. A list written after launch is not a list, it is the withdrawal of a
 promise people are already holding (`issuing-and-honoring.md`).
 
-**8. Compare against the public offer that is already running.** A personal offer that is not
-better than the public one is not a personal offer: there is no reason to use it, and the entire
-cost of selecting the segment disappears, because nothing in the order data will ever show it was
-selected.
+**8. Check for overlapping offers.** Compare the personal offer with live and scheduled public
+prices throughout its redemption window. Repeat the check before adding a sale. If the code
+would give its holder nothing extra, move the sale or revise the offer before issuing it.
+Keep the terms of codes already in circulation. Use `stacking-and-arbitration.md` at checkout.
 
 **9. Check the promise is deliverable before you send it.** Three checks. **Stock:** enough of the
 promised thing exists for the response you expect. **Path:** how many actions sit between
