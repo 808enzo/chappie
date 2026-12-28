@@ -46,14 +46,13 @@ This is not legal advice.
   "materially misrepresent, expressly or by implication, that the consumer reviews" displayed on its site
   "represent most or all the reviews submitted" "when reviews are being suppressed" "based upon their ratings or
   their negative sentiment." Section 465.7(a) bars "an unfounded or groundless legal threat, a physical threat,
-  intimidation, or a public false accusation" used to prevent a review or have it removed. Section 465.2(d)(1)
-  exempts reviews "that resulted from a business making generalized solicitations to purchasers to post reviews
-  or testimonials about their experiences." So the public review invitation goes to everyone with the
-  experience, on a rule that does not read the score; an incentive for a review of a given sentiment is a
-  violation; a remedy conditioned on changing or removing a review is one too.
-  **Who this does not bind:** reviews that appear because the business merely hosts them; suppression by
-  criteria "applied equally to all reviews submitted without regard to sentiment," as listed in 465.7(b)(1)
-  through (3).
+  intimidation, or a public false accusation" to prevent or remove a review, subject to the conditions
+  in that paragraph. Section 465.2(d) limits the application of paragraphs (b) and (c) of that section
+  for general invitations to purchasers and for mere hosting. It does not exempt a business from
+  sections 465.4 or 465.7. Keep remedies independent of any change to a review.
+  **Who this does not bind:** section 465.4 targets incentives tied to sentiment. It does not by
+  itself prohibit every neutral incentive. Check section 465.7(b) for the conditions on moderation
+  without regard to sentiment. Keep the stricter invitation rules in `SKILL.md` on every platform.
 - **Google Maps user generated content policy, "Prohibited & restricted content"** (a platform rule, opened on
   the date below). "We do not allow merchants to: Offer incentives – such as payment, discounts, free goods and/or
   services - in exchange for posting any review or revision or removal of a negative review. Discourage or
@@ -98,7 +97,7 @@ This is not legal advice.
 
 ## Sources
 
-**Sources, each opened 2026-09-13.**
+**Sources, opened 2026-09-13 unless noted.**
 
 - ICO, direct marketing guidance, "Identify direct marketing":
   https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/identify-direct-marketing/
@@ -108,6 +107,7 @@ This is not legal advice.
   https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316/section-316.3
 - eCFR, 16 CFR Part 465, Rule on the Use of Consumer Reviews and Testimonials:
   https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465
+- eCFR, 16 CFR 465.2(d), 465.4 and 465.7, text of 2026-11-18, opened 2026-12-28: https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-16.xml?part=465
 - Google, Maps User Generated Content Policy, Prohibited & restricted content:
   https://support.google.com/contributionpolicy/answer/7400114
 - legislation.gov.uk, Digital Markets, Competition and Consumers Act 2024, Schedule 20:

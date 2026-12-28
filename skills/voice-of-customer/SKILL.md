@@ -59,9 +59,9 @@ Three more, specific to this skill:
 
 - **Never report a score without the response share and the population it was asked of.** Alone, a score reads
   as progress at the moment the population was narrowed to the satisfied.
-- **Never invite a public review on a rule that reads the score, and never attach an incentive to a public
-  review.** Both are violations on the regimes quoted in `references/legal-regimes.md`, and both turn the
-  review page into a filtered one.
+- **Never use the survey score to select people for a public review invitation. Never offer an
+  incentive for a public review.** These are the program rules here. Check the law and the
+  platform's own restrictions separately in `references/legal-regimes.md`.
 - **Never launch an ask for an experience type that has no route with an owner and a written promised
   time.** An ask without a route collects obligations nobody will meet.
 

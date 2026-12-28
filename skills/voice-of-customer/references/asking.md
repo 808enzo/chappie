@@ -56,11 +56,19 @@ lag has its judging point at the closing state. For a cancellation, the judging 
 when no reason was given at the moment of canceling. For silence after an expected purchase, the neighbor's threshold
 sets the moment; this skill only supplies the questions.
 
-**3. The population is everyone who had the experience.** Not "those likely to be satisfied," not "the active
-ones," not "those with no open complaint on another order." When the channel is paid and the budget is limited,
-take a random sample and record the sampling fraction with the instrument version, so that the response share is
-computed on the asked and coverage on the experiences. People with no reachable channel go into the denominator
-of coverage, not into the denominator of the response share.
+**3. Keep everyone who had the experience in the coverage count.** Apply the channel permissions,
+limits and exclusions in step 7 before drawing a random sample. Do not select for likely satisfaction.
+Count the eligible invitations left after those checks. Keep required notices outside the draw.
+
+For a fixed positive cost per invitation, divide the available invitation budget by the unit cost
+and round down. Invite at most that many, capped at the eligible count. Budget separately for
+reminders and fallback. If costs vary, price each group before sampling. For a free channel,
+apply the contact limits without dividing by cost.
+
+Record the number selected divided by the eligible count with the instrument version. Measure
+response share as answers divided by delivered asks and coverage as answers divided by all
+experiences in the period, including those you could not reach. Report each measure with a zero
+denominator as undefined.
 
 **4. One overall question first, then the branch, then one free-text field.** The overall question about the
 experience (would you recommend, how satisfied were you with this experience; the scale and the bands are
@@ -79,8 +87,8 @@ the product: which screens, for how long, one display, and who counts as a parti
 neighbor's rule. Then email, then push; text messages and other paid channels come last and under a budget.
 Fallback is sequential and fires on non-delivery only: the next channel goes when the previous one reports
 that it did not deliver (a bounce, no token, a platform failure), never in parallel, and the fallback inherits
-the ask's window. Silence is not non-delivery: a delivered ask with no answer gets the one reminder of step 7
-and nothing else, on the same channel or on the next one in this order. A prompt on the
+the ask's window. After delivery, silence allows at most the reminder in step 7, on the same
+channel or the next eligible one. A prompt on the
 site for a person who returns without having answered from the email carries this skill's question under
 `onsite-capture`'s display rule; it is the reminder when it shows, not a third touch. Whether one channel beats
 a cascade is a test for `experiments-and-holdouts`, not a rule.
@@ -97,8 +105,17 @@ distribution of time to the next experience of that type once you have one. The 
 wrong anchor: it shrinks the window for exactly the people who have the most experiences, and a daily buyer
 gets asked daily. Three orders in a month get one ask, about the latest order. A relational ask (about the relationship rather than an
 experience) runs on the program's calendar and carries a lifetime cap per person, a parameter of the program.
-One reminder goes to those who did not answer when half the window has passed; there is no second one; the
-vote counts once. Do not condition the reminder on opens: opens are loaded by machines (`email-copy`). Do not
+For an optional survey with a delivered ask and no answer, start with at most one reminder
+halfway from delivery to the ask's expiry. This leaves time to answer before and after the
+reminder. Skip it for cancellations, an expired ask or a missing expiry. Recheck the answer,
+permission, suppressions and contact cap before it goes out. Count a reminder as a touch across
+all channels, keep the same ask ID and count each delivered ask and its answer only once.
+To revise the timing, randomly assign eligible nonrespondents to the current timing, an
+alternative or no reminder. Compare answers and opt-outs per assigned person over the same
+window. Set the acceptable increase in opt-outs before the test. Drop the reminder if it
+exceeds that limit. Keep one as the maximum to limit repeat contact.
+
+Do not condition the reminder on opens: opens are loaded by machines (`email-copy`). Do not
 ask a person with an open loop (`closing-the-loop.md`) or an open issue (`chat-and-bots`); a person who chose
 "no surveys" in the preference center (`consent-and-preferences`); a person inside a return attempt with a
 holdout (`lapse-and-winback`, `experiments-and-holdouts`). The ask is a touch under the cap of
@@ -109,9 +126,9 @@ An ask required by a contract or a regulator sits outside the ration and does no
 **8. The ask says what happens with the answer and by when.** "If something went wrong, [who] will contact you
 within [the route's promised time]." The time comes from the route (`closing-the-loop.md`, step 4); it is not
 written into the copy on its own. A route without a promised time is a defect, and a date without a timer is
-not written. An incentive, where there is one, is the same for every answer, does not depend on what the answer
-says, is named in the ask, and is marked as an incentive next to the answer; there is no incentive for a public
-review on a third-party platform (the legal regime in `SKILL.md`). An invitation to a public review, where the
+not written. A private survey incentive, where there is one, is the same for every answer, does not depend on what the answer
+says, is named in the ask, and is marked as an incentive next to the answer. Keep it independent
+of any public review, including one on your own site. An invitation to a public review, where the
 program makes one, rides on the thank-you of this ask, in the same words for every score and with no incentive;
 it is not a second ask, and no rule reads the answer before showing it. The ask carries no promotion: a promotional
 block changes the class of the touch (`contact-orchestration`, `transactional-messaging`) and makes the ask
@@ -141,8 +158,8 @@ new baseline; no reading crosses a version change.
 | Delay from the closing state to the judging point | the distribution of lags from delivery to a complaint, per product kind; no later than the end of the return or replacement window | 4, a parameter from your data |
 | Ration window per experience type | the base's median interpurchase interval for the category as a starting point, never shorter than the time a loop takes to close; holds in categories with repeat purchase; replaced by your own distribution of time to the next experience of that type; never the person's own interval | 4 and 5 |
 | Lifetime cap on relational asks | a parameter of the program | 4 |
-| The reminder | one, to those who did not answer, when half the window has passed; the only touch after a delivered ask | 3, half of a parameter |
-| Sampling fraction under a budget | the channel's budget over the cost of one ask | 4 |
+| The reminder | for eligible nonrespondents, start halfway from delivery to expiry; at most one across channels, subject to step 7 | 5, starting point for timing |
+| Sampling fraction under a budget | number selected divided by eligible invitations, after applying the cost limit in step 3 | 4 |
 | Turns before a conversation is asked about | a parameter per topic | 4 |
 
 ## Edge cases
