@@ -106,9 +106,12 @@ that turns quiet into broken, and the slot closes more records than it opens.
    tolerable until the band is next rebuilt (step 8), with the outside cause on it, as for an object
    silent for a good reason (Edge cases), or, where none turns up, with the signal's rate. Until that
    rebuild, a later period beyond the same edge is noted on that record and opens no new one. A
-   problem opened on the signal closes as fixed only when the first period that runs wholly after the
-   fix, read on its date, is back inside the band: the heartbeat cannot confirm it, because it never
-   stopped. On an object whose failure would land in a
+   problem opened on the signal needs a value check before you can close it as fixed. Read the
+   first usable observation for a full period after the repair, once the collection window closes.
+   For a seasonal ratio check both inputs as described below. If you have to exclude the reading,
+   log why, keep the problem open and schedule the next eligible close. If the value still falls
+   outside the original band, investigate again. Close as fixed only on a usable reading inside
+   that band. A heartbeat alone cannot confirm recovery. On an object whose failure would land in a
    severity class, or wherever a late catch costs more than a false alarm, open the problem on the
    flag and state the flag's rate.
 

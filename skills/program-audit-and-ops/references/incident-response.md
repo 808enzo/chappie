@@ -98,7 +98,8 @@ either way, and the log carries a cause class and the check that would have caug
    to look.
 9. **Fix it, then confirm recovery on the heartbeat rather than on the absence of errors.** Errors
    also disappear when an object is switched off. Recovery means the object is producing its sign of
-   life again at the level you expect.
+   life again at the level you expect. For a problem opened by a metric value, also verify the
+   first usable post-repair reading against the original band (`monitoring-duty.md`, step 6).
 
    Before resuming issuance, test the corrected rule in isolation: an eligible case gets the
    intended benefit once, an ineligible case gets none, and an existing holder can still redeem.
