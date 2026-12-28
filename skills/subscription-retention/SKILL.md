@@ -19,8 +19,9 @@ the library opens `references/subscription-vocabulary.md`.
 **Three units, named apart.** The *term* is one billing period of one subscription: its start, its end
 date, its price, and what falls due at the end (a charge, a trial's conversion, a price change). The unit
 of the first mechanic: the notice calendar and the timer on the charge event live on it. The *recovery
-case* opens when a charge for a term is declined, or when the store reports a failed renewal, and closes
-when the charge is paid, when the retry window ends with no payment, or when the person decides. The unit
+case* opens on a qualifying decline or a store report of failed renewal. It closes on payment,
+confirmed exhaustion without payment, or the person's decision. Reconcile pending attempts
+before declaring a departure. The unit
 of the second mechanic. The *exit request* is the person's expressed intent to stop: a cancel screen
 opened, a message to support, a block on recurring charges placed at the bank, a store's cancellation
 notification, a dispute, or the store's request for consent to a higher price. The unit of the third
@@ -159,8 +160,9 @@ Seven seams get crossed by accident. Each is spelled out under "Seams with neigh
   date, a plan change, an accepted offer, consent to a new price, "keep my plan" pressed); canceled with
   an effective date. A recovery case that a block at the bank or a dispute ends is closed by decision
   too.
-- **The remainder falls into three classes.** *Ended without decision:* the retry window closed with no
-  payment and no word from the person. *Abandoned:* the person opened an exit request and made no
+- **The remainder falls into three classes after reconciliation.** Flag overdue cases with
+  unresolved attempts separately until verified. *Ended without decision:* the retry window
+  closed with no payment, pending attempt or word from the person. *Abandoned:* the person opened an exit request and made no
   decision; for a request made by message, the promised reply time passed with no closing entry, and an
   open request past its promise counts as abandoned, not as pending. *Ended on a price not accepted:* the
   cycle ended without consent to the new price. The store's record joins the subscriber who "doesn't

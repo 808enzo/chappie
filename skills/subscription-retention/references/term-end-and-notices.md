@@ -146,8 +146,9 @@ grace period but inside the retry window starts a new cycle on the recovery date
 billing date is established on the date of recovery"; Google: "the billing date moves to the date of
 recovery"), so the next term's start moves. The subscription stays in its cohort in `crm-reporting`: the
 cohort's entry event is the subscription's start, and a recovery moves a term, not that event. Canceled,
-with the effective date from the exit mechanic. Ended without decision, on the deadline of the recovery
-case. Paused, with the resume date. Ended on a price not accepted, from step 8.
+with the effective date from the exit mechanic. Ended without decision, at the recovery
+deadline after verified exhaustion. Reconcile pending attempts in `failed-charge-recovery.md`,
+step 6. Paused, with the resume date. Ended on a price not accepted, from step 8.
 
 **7. Treat the trial's first charge as its own class.** A trial that ends without a payment method opens
 no recovery case where the platform stops billing: on Stripe a subscription is `paused` when it "has

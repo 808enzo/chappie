@@ -8,7 +8,7 @@ checked: 2026-09-15
 # The recovery case: a charge that failed
 
 The unit here is **the recovery case**: opened by a declined charge for a term, or by the store's
-notification of a failed renewal, and closed by a payment, by the end of the retry window, or by the
+notification of a failed renewal, and closed by a payment, by confirmed exhaustion of the retry window, or by the
 person's decision. The payment platform runs the retries; the program runs the messages and the access
 decision; the app store, where it bills, runs both and only reports. This file decides what a decline
 means, how long the case lives, what the person keeps while it lives, what they are told and when, and
@@ -33,7 +33,8 @@ without losing the failed payment from the register.
 ## Exit conditions
 
 The case closes as one of: paid, with the route (updated by the network, retry N with no message, card
-updated after message N, paid by hand); ended without decision, on the deadline; closed by the person's
+updated after message N, paid by hand); ended without decision, on confirmed exhaustion at
+the deadline (step 6); closed by the person's
 decision (a cancellation, a dispute, a block at the bank), which hands the case to
 `references/exit-and-save.md`. Recorded with it: the decline class, the deadline, the access history, the
 number of messages, the days without payment.
@@ -156,24 +157,29 @@ page says only that after a hard decline scheduled retries "only execute after d
 method". Check the result of authentication or a card update before another attempt.
 Allow a manual retry only if authorized and due, with a single owner and a duplicate
 check against the invoice and attempts in flight. If the result is uncertain, reconcile
-it first. Confirm payment or record the new decline class. Track repeated card updates
-and inquiries separately.
+it first. After the person acts, confirm the verified result to them under step 4, including
+a new decline and the next permitted action. Record the decline class. A silent background
+retry does not replace this confirmation. Track repeated card updates and inquiries separately.
 
 **6. Reconcile at the deadline.** Check for a payment, cancellation, pending attempt,
-store update or contractual restriction first. If status is missing or disputed, escalate
-the overdue case, keep its original deadline and show it separately. Do not count it as
-retained past the deadline or force an access change. For confirmed exhaustion without
+store update or contractual restriction first. For an attempt in flight or a missing or
+disputed result, keep the case open for reconciliation with the billing owner. Record the
+next check and the original deadline. Do not issue a duplicate, change access, report a
+departure or start a return attempt. Show the overdue case separately outside retained
+subscriptions pending verification. Match the attempt, invoice and term. If the original
+attempt pays without a break in the subscription, close the same case as paid even if
+settlement came after the deadline. Correct the original reporting period.
+
+For confirmed exhaustion without
 payment or a decision, the case closes as ended without decision; access closes under
 the applicable terms; the subscription
 takes the platform's end state (on Stripe, after the final retry, "cancel the subscription", "mark the
 subscription as unpaid" or "leave the subscription past-due"; take the first or the second, because an
 open case with no end breaks every retention denominator). The record on the person: gone, reason
 "payment", date the deadline. The person goes to `lapse-and-winback` with the reason code "payment", and
-the first message of that attempt is the way back, with the payment method fixed, not an offer. A payment
-after the deadline (on Stripe, paying the most recent invoice returns the subscription to `active`
-"regardless of whether the payment is done before or after the latest invoice due date"; on Google, "when
-a subscription recovers from account hold, the renewal date resets") starts a new term on the recovery
-date; the case does not reopen, and "returned" is written on the person.
+the first message of that attempt is the way back, with the payment method fixed, not an offer.
+Record a return only if the previous subscription ended and service resumed under a new
+term. Settlement of old debt alone does not establish a return.
 
 **7. Run the four billing methods apart.** *Card:* steps 1 to 6 in full. *Direct debit:* retries only for
 insufficient funds, under the mandate, in the window of the debit type; cases of class "debit". *Store:*
@@ -222,9 +228,10 @@ this record and from nothing else.
   notice of non-renewal that arrives while the case is open decides the renewal case at `b2b-retention`,
   and the case closes by that decision.
 - **The new card is declined too.** The same case, a new decline class, the deadline unchanged.
-- **A payment after the deadline.** Step 6: a new term, the case stays closed, "returned" on the person.
-- **A weekly plan in a store with your grace set to 28 days.** The store cuts it to 6; your access timer
-  follows the store's notification, not your setting.
+- **A payment after the deadline.** Match it under step 6 before classifying a recovery,
+  debt settlement or return. A new term after confirmed departure leaves the old case closed.
+- **A weekly Apple plan with grace set to 28 days.** Apple cuts it to 6. Check each
+  store's actual entitlement and effective date.
 - **A resume after a pause that fails.** Google moves the subscription "into account hold directly when
   the subscription resumes from a paused state with a failed form of payment", with no grace period; a
   case of class "resume", messaged as a hard decline.

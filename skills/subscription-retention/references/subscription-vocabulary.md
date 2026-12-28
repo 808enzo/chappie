@@ -98,8 +98,9 @@ control metric as a payment route.
 **Access class.** What the person keeps at a stage of the case: **full** (the grace period), **restricted**
 (read-only, export, no new work), **closed**. Each stage carries its class and the date it changes.
 
-**Grace.** The stage of full access without payment while retries run. Apple's and Google's term. Not
-longer than the term. Stripe uses "grace period" loosely for a pause of payment collection; that use is
+**Grace.** The stage of full access without payment while retries run. Apply the store's
+actual rules and the contract. Cap discretionary grace at the term where you control it.
+Stripe uses "grace period" loosely for a pause of payment collection; that use is
 not this one.
 
 **In recovery.** The state of a live subscription with an open recovery case; the platforms call it
@@ -107,9 +108,8 @@ not this one.
 as live for every retention denominator. Read the count in recovery on the end date, by access class,
 beside retention: a longer window raises retention by construction.
 
-**Ended without decision.** The close of a recovery case on the deadline with no payment and no word from
-the person. The involuntary ending as this library defines it. Its date is the deadline, never the first
-decline.
+**Ended without decision.** Confirm exhaustion with no payment, pending attempt or
+decision. Use the deadline as the departure date. A pending attempt requires reconciliation.
 
 **Payment route.** How a case that paid got there: updated by the network; a retry with no message; the
 card updated after message N; paid by hand.
@@ -174,8 +174,8 @@ Seven seams get crossed by accident, so state them outright.
 
 - **A person in a recovery case is not gone.** The state is "in recovery", it belongs to a live
   subscription, and it has a ceiling: the case's deadline, written on the day the case opens. Until that
-  day the subscription is live for every retention denominator; the departure date is the day the case
-  closes, by decision or by deadline. A bank's refusal is never the departure date. The rule has a
+  day the subscription is live for every retention denominator. A payment can close a case
+  without a departure. Reconcile pending attempts before recording an end. The rule has a
   price. On every day of the window, a subscription that does not pay, and after the grace is not
   served, still counts as retained, so a longer window or hold raises retention by construction. Read
   the count of subscriptions in recovery on the end date, by access class, beside the retention line.
@@ -221,8 +221,8 @@ Seven seams get crossed by accident, so state them outright.
   Google's name for the closed-access stage and is quoted as theirs.
 - **churn**: `metric-definitions` owns the general forms; here only "ended without decision" as an
   outcome class, and the departure date as the case's close.
-- **gone / lapsed**: `lapse-and-winback`; a person becomes gone on the effective date or on the deadline,
-  not on the day of the decline.
+- **gone / lapsed**: `lapse-and-winback`; use the effective date of cancellation or the
+  deadline after confirmed exhaustion. An unresolved payment does not establish departure.
 - **service row, promise**: `transactional-messaging`; the notices of the term and the messages of the
   case are its rows, marked "required by law or by the network".
 - **basis record, instruction**: `consent-and-preferences`; referenced only.
