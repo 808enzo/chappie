@@ -21,10 +21,20 @@ and complaints are climbing, someone said you send too much, or a new channel is
 
 ## Exit conditions
 
+For the first review, return one row per stream:
+`stream | class | owner | channel | person key | time and zone | overlap | attempt and delivery state | outcome | constraint | next decision`.
+Use the contact log, delivery reports, preference history and order records. Mark unknowns.
+For each gap, give the missing field, source, responsible role and next check date or event.
+If the log is short, report the covered dates, systems and first date a full window can close.
+Do not calculate a cap. Keep existing limits and promises within their scope. A weekly email
+promise limits that email program and gives no permission on another channel.
+
+For a complete inventory:
+
 - Every sending stream is in a register, and each one has a named owner.
 - Load per person per period is calculated across channels and in total.
-- You have the distribution, not the average, and you know how the top ten percent differ from
-  the median.
+- You have the distribution, the counts at and above each cutoff and a comparison with
+  the median, including any ties.
 - You know how many systems can physically send a message, and whether they can see each other.
 
 ## Steps
@@ -47,14 +57,20 @@ least one, and publish the count of reachable people at zero beside it: a base w
 receive nothing otherwise pulls every percentile down, and where nine people in ten received
 nothing the 90th percentile is zero. From here on, keep the send log as the contact log: one row per
 person per message, with the channel, the class, the stream and the state (held by the policy,
-reserved, in flight, delivered, unknown), fed by every system that sends a message or shows one to a
+reserved, in flight, delivered, failed, unknown), fed by every system that sends a message or shows one to a
 known person. The cap, pitch deduplication and the control metric all read this one log.
+Keep confirmed failures as attempts with no delivery. Distinguish all touches from touches
+that count toward the cap. Report service separately and include mandatory notices in the
+cap count. Reconcile unknown deliveries before relying on a percentile.
 
-**4. Build the distribution, not the average.** Median, 90th percentile, 99th percentile. Load has
-a long tail, and the damage lives in the tail. The people at the top are those who fell into
-several streams at once, which makes them your most active buyers rather than a marginal group.
+**4. Build the distribution.** Report the median, 90th and 99th percentiles. Use the first
+whole load where the cumulative share reaches the requested percentile. For the proposed
+cap, repeat on people with at least one delivery that counts toward that cap. Show those
+with only exempt deliveries separately. Check which streams overlap above each cutoff.
+If everyone received the same count, report the tie. There is no higher-load group.
 
-**5. Walk the path as a mystery shopper.** Create a fresh profile and go through signup, browsing,
+**5. Walk the path as a mystery shopper.** With permission to run a test, use a test profile
+in an approved environment and go through signup, browsing,
 an abandoned cart, a purchase and a return. Record a timing chart: what arrived, how long after,
 following which action, in which channel. Compare against the register. This step catches what the
 log does not hold, which is sends from systems that never made it into the report and flows nobody
@@ -70,7 +86,9 @@ period, then compute per bucket: revenue per person in the bucket, reachability 
 complaints, notifications turned off, hard bounces), and the share that goes silent in the following
 window. Compute the loss the way `SKILL.md` and `control-metric.md` define it: people addressed in the
 denominator, one loss per person per channel, `not defined` where a bucket addressed nobody in that
-channel. Otherwise the buckets compare to neither each other nor the program total.
+channel. Keep failed attempts with no delivery in the zero-load group for this analysis.
+These buckets describe outcomes. An early opt-out can itself cut the observed load. For a test
+use a prior full window and keep the original assignments (`contact-policy.md`, step 2).
 
 ## Thresholds and timings
 
@@ -86,8 +104,8 @@ channel. Otherwise the buckets compare to neither each other nor the program tot
 
 ## Edge cases
 
-- **The log holds sends for less time than the window you need.** Start counting forward from
-  today and postpone the cap decision by one period. Do not reconstruct the past from campaign
+- **The log holds sends for less time than the window you need.** Count from the first reliable
+  record and wait for a full window. Do not reconstruct the past from campaign
   reports: they count sends, not people.
 - **One person lives in several unmerged profiles.** Their load is understated, so mark the figure
   as a floor rather than a measurement. Merging records belongs to `list-building`.

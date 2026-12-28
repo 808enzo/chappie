@@ -49,10 +49,9 @@ task does not need.
 
 Three more, specific to this skill:
 
-- **The cap is a parameter, not a norm.** Every threshold here comes out of the user's own distribution,
-  purchase cycle and engagement tiers. A weekly ceiling that suits a grocery retailer starves a
-  furniture brand and floods a subscription product. Anyone quoting an industry standard frequency is
-  quoting one category's median as a rule.
+- **Propose a cap only with a full load window.** Separate legal limits, promises, policy
+  choices and measured load. A percentile gives a candidate to test. With no history or
+  no one above it, return the inventory and the decision still open.
 - **A policy no system enforces does not exist.** Most of the damage this skill addresses comes from a
   rule that was written down, agreed in a meeting, and never encoded anywhere a send passes through.
   Check where the rule executes before discussing what the rule should say.
@@ -132,7 +131,7 @@ Load the file that matches the task. Each one stands alone.
 
 | File | Claim type | Read it when |
 |---|---|---|
-| `references/contact-load-inventory.md` | mechanic | You need to know what one person receives: the register of sending streams, the unit of counting, the distribution and its top decile, and how load connects to outcome. |
+| `references/contact-load-inventory.md` | mechanic | Start with the streams and owners, count load per person, check overlaps and return the next decision even if the log is incomplete. |
 | `references/contact-policy.md` | mechanic | You are writing the policy: message classes and precedence, deriving the cap from your own data, per channel caps, quiet hours, what is exempt, and who can grant an exception. |
 | `references/collisions-and-enforcement.md` | mechanic | Two messages want the same person: suppress, defer or drop, deduplicating the pitch by claim rather than by delivery history, what a delayed or missing receipt means, logging what was held, and revising the policy on schedule and on signal. |
 | `references/orchestration-vocabulary.md` | definition | The terms the three mechanics assume: touch, load, reachable base, messaged person, addressed person, cap, class, precedence, held, suppression against deferral, quiet hours, pitch deduplication, contact log, reservation, pitch claim, delivery state, reachability loss; and the full seams with neighbors. |
@@ -218,7 +217,7 @@ each rule governs.
 - **EU:** prior consent for marketing email, and the narrow exemption for your own customers.
 - **UK:** consent or the soft opt-in for an individual, the corporate subscriber, and what the ICO still
   asks for both.
-- **Frequency, in both:** no cap in either regime; the promise made at collection binds you.
+- **Frequency:** check the scope of each promise and the applicable rules before choosing a cap.
 - **United States, email:** the opt-out model, the unsubscribe window and the postal address, and the
   transactional and relationship categories outside most of it.
 - **United States, phone:** the federal delivery window for telephone solicitation, a tighter state

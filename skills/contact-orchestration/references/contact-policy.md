@@ -12,8 +12,9 @@ the part that takes the time, because the number has to come out of your own bas
 
 ## Entry conditions
 
-The inventory is done: you have the distribution of load per person per period, and you can read
-every sending system in one place.
+For a numerical proposal, check that every sending system contributes to a complete load
+window in `contact-load-inventory.md`. Otherwise return that inventory, current restrictions
+and the next review. Do not infer a total cap from a promise in one channel.
 
 ## Exit conditions
 
@@ -26,11 +27,12 @@ ends, the owner of the policy, and how an exception is granted.
 **1. Sort messages into classes.** Precedence runs top to bottom:
 
 1. **Service.** A direct consequence of the person's own action, which they are waiting for: order
-   confirmation, delivery status, a login code. Never suppressed.
+   confirmation, delivery status, a login code. Exempt from the cap. Verify purpose,
+   route and deadline separately.
 2. **Mandatory notice.** What you are obliged to tell them by contract or by law: points about to
-   expire, terms changing, a product recall. Never suppressed. It is not exempt, because the person
-   is not waiting for it: it counts toward load and the cap, and when it lands on a person already at
-   the cap it still goes, and the next message below it in this order yields.
+   expire, terms changing, a product recall. Verify the obligation and its deadline.
+   Count the notice toward load and the cap. The cap cannot block a required notice.
+   Use a permitted route and let lower classes yield. Escalate if no route qualifies.
 3. **Perishable and personal.** Available to this person and only now: a slot for tomorrow, the
    last item in their size, a price drop on what sits in their cart.
 4. **Automated flow.** A reaction to an event. It has a shelf life, but a longer one.
@@ -49,18 +51,29 @@ measured it did so on another category, another purchase frequency and another b
 - For each load bucket, read reachability loss and revenue per person over the window, both under
   their own denominators: people addressed for the loss, every person in the bucket for the
   revenue.
-- Find the knee: the bucket from which loss grows faster than revenue.
-- **Set the first cap at the 90th percentile of current load**, computed on messaged people as the
-  inventory builds it. It breaks nothing that already works and trims the tail down to that level:
-  the people above the 90th percentile keep receiving, only no more than it. Their share is at most a
-  tenth of messaged people and can be much less, because load is counted in whole messages and many
-  people sit exactly on the percentile; read the count above the cap before you announce what it
-  cuts.
-- Then move it down one message per period at a time, confirming each step with a randomized
-  group.
-- **Set the cap per engagement tier, not one number for everyone.** An active buyer absorbs more
-  than a dormant one, and a single number for both hits the dormant group at the exact point where
-  they are still recoverable. A tier belongs to a channel: `email-program` computes email's, and
+- Compare relative changes in loss rate and revenue per person across adjacent buckets.
+  Flag a possible knee where loss starts growing faster. If the preceding value is zero
+  or either estimate is missing, report that comparison as undefined. A pattern across
+  buckets cannot tell you what changing the cap will do.
+- **Propose the 90th percentile as a starting point** for the relevant channel or total,
+  using deliveries that count under step 1. Count people at the boundary and strictly
+  above it separately. If nobody exceeds it, keep the current policy and show the tie.
+  Reducing a limit of one by one would stop marketing. Treat that as a separate decision.
+  Do not substitute a percentage cut. Check promises and stricter limits before any test.
+- **Plan the comparison before changing a limit.** Define the eligible population using
+  the prior full window. For a test of the tail, include only people strictly above the
+  proposed boundary. For a wider test, specify who qualifies, including how to handle
+  ties. Assign people at random to the current policy or the candidate before exposure.
+  Keep early opt-outs, held sends and nonrecipients in their original groups. Record the
+  prior settings, owner, dates, acceptable loss of reach and revenue, required improvement
+  and rollback rule. If any decision is missing, return the plan without changing the cap.
+  Review all assigned people over the same full observation period, including delayed
+  opt-outs. Compare revenue per person reachable at assignment and losses per assigned
+  person. Alongside them show the usual loss rates per addressed person, held counts
+  and reach. Restore the previous policy if an agreed limit is breached, subject to current
+  restrictions. Adopt only if the agreed test passes. Otherwise keep the prior policy.
+  Do not generalize a tail result to the whole base. Test each further step separately.
+- **Check engagement tiers.** A tier belongs to a channel: `email-program` computes email's, and
   someone dormant in email can be active on push. So the email cap follows email's tier, and the
   total cap needs a tier on the person, which no neighbor holds: compute it by the same rule, from
   recency of response in any channel, and keep someone whose history is shorter than one window on
@@ -73,15 +86,14 @@ messages, not one in each.
 **4. Set quiet hours.** In the recipient's local time, not yours. Exclude the night for every channel
 that puts a sound on a device. Apply the window by class. A service message the person can act on now (a
 login code, access, an exception whose deadline falls inside the night) and a mandatory notice whose
-deadline falls inside the night go at once; which service rows those are is `transactional-messaging`'s
+deadline falls inside the night go at once only on a permitted route. Escalate any blocked
+obligation. The service rows are in `transactional-messaging`'s
 register. Everything else waits for morning, and a perishable message whose shelf life ends before
-morning is dropped rather than held (`collisions-and-enforcement.md`, step 2). For phone channels in the
-US a federal window runs from 8:00 to 21:00 local to the recipient, and it covers cold solicitation: a
-call or message sent with prior express permission, or inside an established business relationship,
-falls outside the definition the rule uses, and the rule does not reach email or push at all
-(`legal-regimes.md` carries the citation). Treat the window as the outer edge for whatever you cannot
-place inside those exclusions. It is not a floor under everything you send. For every other channel,
-derive the window from your own activity data. Work out the recipient's time zone yourself.
+morning is dropped rather than held (`collisions-and-enforcement.md`, step 2). For US phone
+contacts verify the recipient's local time, the federal definition, state coverage,
+do-not-call rules and channel restrictions separately in `legal-regimes.md`. Use the
+intersection of applicable windows and your own policy. Hold marketing if the time zone,
+scope or permission is unknown.
 
 **5. Name what is exempt, and where the exemption ends.** Exempt what the person is waiting for as
 a consequence of their own action. The boundary: the moment a promotional block goes into a
@@ -96,15 +108,12 @@ afterward.
 
 ## Thresholds and timings
 
-- First cap: the 90th percentile of current load. Step down: one message per period.
+- First candidate: the 90th percentile of load that counts toward the cap. Test a step
+  down of one message per period only under step 2.
 - The window for checking a cap change runs no shorter than the median interpurchase interval.
 - Policy review: once per planning cycle, and on signal.
-- Night window: the recipient's local time. In US phone channels the federal window is **8:00 to
-  21:00** local to the recipient, and at least one state runs an hour tighter (Florida ends at
-  20:00). This is the only legal threshold in the skill: 47 CFR § 64.1200(c)(1) dictates it, and
-  the definition at (f) takes consented sending and established business relationships out of its
-  reach. The one other threshold from outside is the channel's technical ceiling
-  (`collisions-and-enforcement.md`).
+- Night window: apply step 4 and the rules for the specific channel, purpose and market.
+  Check technical limits separately (`collisions-and-enforcement.md`).
 - Exclude new subscribers from mass sends while the welcome series runs. Otherwise the regular
   program lands on top of the series, and people can leave before they know the company.
 - The 90th percentile, the one-message step and the planning cycle for review are starting points we
@@ -122,25 +131,24 @@ afterward.
 - **The person paused marketing until a date.** Read the pause as a cap of zero on the marketing
   classes (perishable and personal, automated flow, campaign) until the end date. Messages it stops
   are dropped, not deferred, so the person resumes into the normal cadence rather than into a
-  backlog. Service messages and mandatory notices still go. `consent-and-preferences` writes the
+  backlog. Check service and mandatory notices separately under step 1. `consent-and-preferences` writes the
   pause.
 - **Peak season.** Raise the cap in advance, for a named term, and let it fall back automatically.
   Suspending the cap for the season removes the policy instead of making an exception to it.
-- **A small base.** The distribution is noisy and the percentile unstable. Set the cap coarsely,
-  review it more often, and use a defensible ceiling plus observation instead of a percentile.
+- **A small base.** If the percentile is unstable, retain existing constraints, report
+  the complete counts and set a review with the owner after the next full window.
 - **A transactional spike.** Someone placed five orders today and will get fifteen service
   messages, which is correct. Service messages stay outside the cap, but keep them in the timing
-  chart: a campaign that follows arrives twentieth that day.
+  chart: count all earlier touches before adding a campaign.
 - **B2B.** Run a cap on the person and a second cap on the account. The cap on the person is checked here,
   first; the value of the account cap and the rule over it, one sequence per account with the salesperson's
   touches in the same queue, are `b2b-lifecycle`'s before the deal and `b2b-retention`'s after it, in the
   same form. Look for the account cadence of a customer in `b2b-retention`: `b2b-lifecycle` stops its
   sequences at the win.
-- **Switching the cap on.** A rolling window that already holds the weeks before the policy puts
-  everyone above the cap at their ceiling on day one, and the tail receives nothing that is not
-  exempt until the window rolls past. That silences the tail instead of trimming it. Count touches
-  toward the cap from the switch-on date, and read the held share per stream across the first
-  window.
+- **Switching the cap on.** Prior deliveries can fill the new allowance on day one.
+  Simulate holds on marketing separately from service and required notices. Keep the
+  history required by existing limits and promises. Agree on the transition for the
+  experimental cap and read the held share per stream across the first window.
 
 ## Failure modes
 
@@ -165,7 +173,7 @@ outcomes over the observation period.
 
 | Field | Type | What it holds | Where it comes from |
 |---|---|---|---|
-| `load` | count | emails one person received in the 30-day window | the contact log, delivered state |
+| `load` | count | emails one person received that count toward the cap in the 30-day window | the contact log, delivered state and class |
 | `people` | count | messaged people in the tier with that load, all of them addressed in email | the contact log, joined to the tier `email-program` computes |
 | `lost` | count | of those, people who lost email in the observation period, one loss per person | the contact log and the platform's unsubscribes, complaints and hard bounces |
 | `loss_rate` | percent, two decimals | `lost` over `people` | computed per bucket |
@@ -193,23 +201,22 @@ interpurchase interval of 38 days.
 
 **Steps on the worked example:**
 
-1. Messaged people in the tier: 60,000. People in the tier with no email in the window are counted
-   beside the table and stay out of it, or every percentile drops.
+1. People with at least one counted email in the tier: 60,000. Report people with no
+   counted deliveries separately. Include failed attempts when computing channel loss.
 2. The knee. Up to 7, revenue per person grows faster than the loss rate: from 6 to 7 revenue gains
    8.2% and loss 6.1% (computed on the counts), each against the bucket before. From 8 on, revenue
    per person stays flat, between 1.03 and 1.06 times the average order value, while the loss rate
    keeps rising, from 0.65% to 1.72%. The knee is at 8.
 3. The 90th percentile: the cumulative count reaches 52,200 people at load 9, 87.0%, and 55,200 at
-   load 10, 92.0%. The first cap is 10 emails per 30 days.
-4. Count above the cap before announcing it: loads 11, 12 and 13 or more hold 4,800 people, 8.0% of
-   messaged people, under a tenth, because 3,000 people sit exactly on 10. They keep receiving, ten
-   at most.
+   load 10, 92.0%. The first candidate is 10 emails per 30 days.
+4. Count above the candidate: loads 11, 12 and 13 or more hold 4,800 people, 8.0%
+   of the people in the table. The 3,000 exactly on 10 are outside this tail.
 
-**What it returns in this worked example:** email, active tier, first cap 10 per 30 days from the
-90th percentile, 4,800 people trimmed, knee at 8. The cap starts at 10 and not at the knee: the 90th
-percentile breaks nothing that already works, and a knee read across buckets of different people is
-a correlation (Failure modes in `contact-load-inventory.md`). The step down to 9 runs in the next
-period with a randomized group, and the step after it waits for that read.
+**What it returns in this worked example:** email, active tier, first candidate 10 per 30
+days from the 90th percentile, 4,800 above it, possible knee at 8. Check current eligibility
+before assigning anyone. The table alone cannot justify a change. Compare the candidate
+with the current policy under step 2. A later test of 9 needs its own prior window,
+assignment and review.
 
 **When the data is too little.** Less than one full load window in the contact log is too little:
 the 30-day window is the starting point under Thresholds and timings in `contact-load-inventory.md`.

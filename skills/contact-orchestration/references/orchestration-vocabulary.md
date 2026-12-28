@@ -58,9 +58,9 @@ traffic is the same case in `messaging-channels`.
 
 ## The rule
 
-**Cap.** The ceiling on load for a period, in total and by channel. A parameter, computed from
-your own data. It has no industry norm by construction, because it is a property of your base,
-your category and your purchase cycle. Measured in deliveries and enforced against reservations:
+**Cap.** The ceiling on counted touches for a period, in total and by channel. Use the load
+distribution to propose a limit and test it before adoption. Keep stricter promises and
+legal restrictions in force. Measure in deliveries and enforce against reservations:
 if it counted only what a receipt confirmed, two senders could both pass the last message under
 the ceiling. A mandatory notice counts toward the cap and is never held by it.
 
@@ -79,11 +79,11 @@ apply. Ask which one somebody means before agreeing to anything about "priority"
 
 **Exemption.** Freedom from the cap, granted to what the person is waiting for as a consequence of
 their own action. It ends the moment a promotional block is added to the message. A mandatory notice
-is never held and still not exempt: the person is not waiting for it.
+counts against the cap even though the cap cannot block it. Verify the route and deadline.
 
 **Quiet hours.** An interval in the recipient's local time when messages are not delivered, applied
 by class: a service message the person can act on now and a mandatory notice whose deadline falls
-inside the night go at once.
+inside the night go at once on a permitted route. Escalate a blocked obligation.
 
 ## The decision
 

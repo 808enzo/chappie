@@ -30,9 +30,9 @@ lists every source with its date at the end. This is not legal advice.
   either type of subscriber, to give a valid contact address for opting out, and to comply with a
   corporate subscriber's opt-out request; a named work address is also personal data, and the person's
   right to object stands where PECR asks for no consent (`b2b-lifecycle` holds the quotes).
-- **Frequency, in both.** Neither regime caps how many messages you send. The promise you made when you
-  collected the address binds you instead: someone signed up for a weekly digest, you send daily, and
-  you have undermined the basis you send on.
+- **Frequency policy.** Honor the promise made when you collected the address. A weekly
+  digest does not authorize daily campaigns or messages in a different channel. Check
+  local requirements and any stricter preference separately.
 - **United States, email.** Commercial email runs on an opt-out model: honor the unsubscribe within the
   statutory window and carry a physical postal address. **Who this does not bind:** a message whose
   primary purpose is one of the five narrow categories of transactional and relationship message, which
@@ -41,23 +41,24 @@ lists every source with its date at the end. This is not legal advice.
   notice about such a relationship rather than marketing to somebody who holds one. Primary purpose is
   read from the subject line and from what opens the body, so a service message with a promotional block
   can turn commercial on either.
-- **United States, phone.** The federal delivery window runs from 8:00 to 21:00 in the recipient's local
-  time, for telephone solicitation to a residential subscriber, and at least one state runs an hour
-  tighter: Florida ends at 20:00. We have not surveyed how many others narrow it, so treat that as a
-  question for your own list of states rather than a pattern. Work out the recipient's local time
-  yourself: the rule puts that job on the sender. **Who this does not bind:** email and push, which the
-  rule does not reach at all; and, under the federal rule, anyone who gave prior express permission or
-  sits inside an established business relationship, whom the definition of telephone solicitation
-  excludes. The window is therefore not a federal absolute for consented CRM sending. The Florida hour
-  binds a commercial telephone seller as that statute defines one, and its exemptions are its own: the
-  federal exclusions do not carry over, and we have not mapped the state's. For everything you cannot
-  place inside an exclusion, litigation over these hours still makes the window the default safe
-  behavior.
-- **Canada.** Consent is stricter than the US model: express consent, or implied consent whose life runs
-  from the event that created it. A purchase, a rental or an accepted business proposal gives two years
-  from the last one; a written contract gives the time it is in force and two years after it expires; an
-  inquiry or an application gives six months. The period belongs to the event, not to the regime. **Who
-  this does not bind:** express consent, which does not expire and ends only with an unsubscribe.
+- **United States, phone.** For covered residential telephone solicitation, check the
+  federal window of 8:00 to 21:00 local time under 47 CFR § 64.1200(c)(1). Check (e) for
+  wireless numbers and (f) for definitions. Verify the scope of any prior express
+  permission or established business relationship before relying on an exclusion.
+  Check do-not-call obligations, technology, purpose and state law independently.
+  Florida § 501.616(6) bars covered commercial telephone solicitation calls "before
+  8 a.m. or after 8 p.m. local time in the called person’s time zone". Check the separate
+  limit on calls about the same subject and the identification requirements in (6) and (7).
+  Where both windows apply, a call at 20:30 is too late.
+  **Who this does not bind:** these phone windows do not set email or push hours.
+  A federal exclusion does not establish a state exclusion. Verify state definitions
+  and exceptions before applying a call rule to a text. Time alone never authorizes contact.
+- **Canada.** Check the basis for the particular commercial electronic message, any
+  withdrawal and the underlying event and dates with `consent-and-preferences`. An
+  inquiry, purchase and written contract have different tests. Verify identification,
+  unsubscribe requirements and evidence before scheduling. A cap cannot extend consent.
+  **Who this does not bind:** a time limit tied to one implied basis does not set the
+  duration of express consent or establish whether an exemption applies.
 - **Everywhere.** A service message with a promotional block added to it can stop counting as a service
   message, which costs it both the consent exemption and the exemption from the cap. Settle that before
   the banner goes in, not after the complaint.
@@ -70,7 +71,7 @@ lists every source with its date at the end. This is not legal advice.
   https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
 - FCC, 47 CFR § 64.1200, restriction at (c)(1) and definition at (f), opened 2026-09-16:
   https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200
-- Florida Statutes § 501.616(6)(a), opened 2026-09-16:
+- Florida Senate, Florida Statutes § 501.616(6) and (7), opened 2026-12-28:
   https://www.flsenate.gov/Laws/Statutes/2026/501.616
 - CRTC, *Guidance on Implied Consent*, opened 2026-09-07: https://crtc.gc.ca/eng/com500/guide.htm
 - Directive 2002/58/EC as amended in 2009, article 13, opened 2026-09-07:

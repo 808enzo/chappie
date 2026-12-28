@@ -28,7 +28,9 @@ rate per channel and in total, and one loss per person per channel.
   channel against the people you addressed in that channel, then compute a separate total rate
   whose numerator is people who finished the period reachable in no channel at all. Someone whose
   email hard bounced while push still works belongs in the first number and stays out of the
-  second.
+  second. Check all channels at period end. If none is confirmed reachable but a channel
+  is unknown, put the person only in the upper bound. Use the same denominator of people
+  addressed in any channel for both bounds. Show losses outside it separately.
 - **One person, one loss per channel.** An unsubscribe followed by a complaint in the same channel
   in the same period is one channel lost, not two. Deduplicate by person and channel before you
   divide, or the rate counts reasons instead of people.
