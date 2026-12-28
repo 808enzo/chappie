@@ -17,7 +17,7 @@ what has to happen before a term ends, and what the record says afterward.
 A live subscription with an end date; or a trial or promotional period with a conversion date; or a
 price or terms change scheduled for a subscription. The subscription is paid and charged to a card, a
 direct debit or an app store: a contract billed by invoice belongs to `b2b-retention`. The confirmation at
-signup has already gone as a row of `transactional-messaging`, the confirmation of a distance contract,
+signup has already gone as a row of `transactional-messaging` under the applicable rules,
 and Visa's rule that an electronic copy of the terms goes out at enrollment "even if no amount was due at
 the time" is met there.
 
@@ -43,10 +43,20 @@ charges and recovery cases will crowd. A promotion placed near those weeks is `p
 **2. Build the notice calendar from the class.** Every notice is a row of the service register in
 `transactional-messaging`, marked "required by law or by the network", with its own deadline. Where two
 regimes apply, one notice serves both only if it goes inside every window, after the latest "at least"
-and before the earliest "at most", and carries every list of contents; where the windows do not meet,
-send two. California settles its own overlap: an offer that needs both its trial notice and its annual
+and before the earliest "at most", carries every list of contents and both rules allow a combined
+notice. Otherwise use separate notices. California settles its own overlap: an offer that needs both its trial notice and its annual
 notice needs "only the notice specified in paragraph (2)", the annual one.
 
+- *UK consumer subscriptions, including short terms.* Before scheduling a notice, check entry
+  into the contract, scope and exclusions in `legal-regimes.md`, United Kingdom. If you cannot
+  tell whether an earlier contract continued or a new one took its place, get the terms and
+  order record. Escalate unresolved deadlines before the earliest possible cutoff. For a
+  covered contract, list the dates the person incurs avoidable renewal charges. Apply the
+  concession or six-month rule, then check for an extra earlier reminder. Record the last
+  cancellation date and the promised notice period. At each renewal check separately for
+  a cooling-off period and its own notice. A successful charge does not close that task.
+  If a required notice is missing, flag the incident and check the person's rights before
+  resuming collection.
 - *The end of a trial or a promotional period.* Visa requires "an electronic reminder notification
   (i.e., email or SMS / text) a link to online cancellation at least seven (7) days before initiating a
   recurring transaction if" the trial or promotional period "has expired" or "the nature of the recurring
@@ -59,9 +69,7 @@ notice needs "only the notice specified in paragraph (2)", the annual one.
   cancel", a link "that directs the consumer to the cancellation process" when the notice is electronic,
   and contact information.
 - *A term of one year or longer.* California: "at least 15 days and not more than 45 days before" the
-  renewal. The United Kingdom, once Part 4 Chapter 2 of the DMCC Act 2024 is in force: a reminder notice
-  "in respect of each renewal payment that relates to the end of a relevant six-month period", with
-  contents and timing to come from regulations that did not exist on the day this was written. Germany:
+  renewal. Germany:
   standard terms may extend a contract tacitly only for an indefinite period, with a right to terminate
   at any time on at most one month's notice (BGB § 309 no. 9, our rendering), so an annual term there does
   not roll into another year. Section 309 sets no notice before the end; a notice you send says what the
@@ -159,7 +167,7 @@ and no offer: an offer at this point is a way around the consent.
 | Retention of consent verification | at least three years, or one year after termination, whichever is longer | 2, California § 17602(a)(6) |
 | Applicability of the AB 2863 amendments | contracts entered into, amended or extended on or after July 1, 2025 | 2, California § 17601(b) |
 | Initial term and tacit extension in Germany | at most two years; extension only indefinite with a notice period of at most one month | 2, BGB § 309 no. 9 |
-| Reminder notice in the United Kingdom | per renewal payment relating to the end of a relevant six-month period | 2, DMCC Act 2024 s. 258, not in force on 2026-09-15 |
+| UK reminder | use the concession or six-month rule and test for an additional earlier notice under step 2 | 2, DMCC ss. 258 and 259, SI 2026/1275 regs. 33 and 34 |
 | Consent to a price increase on Apple | over 50% and over about US$5 per period or US$50 per year; a region requiring consent; a second increase within 12 months | 2, Apple |
 | Minimum notice of a price change on Apple | 7 days weekly, 27 monthly, 30 longer; first email 7 days before on weekly, 27 on monthly, 60 on 2-month to annual | 2, Apple |
 | Expiring card notice | 1 month before expiry | 2, Stripe, product behavior |
@@ -204,8 +212,8 @@ period falls; "no event" terms accumulate on one billing method. A billing job o
 **The notice became marketing.** The sign: people who withdrew marketing consent got no notice and renewed
 without one; a utility template was recategorized (`messaging-channels`).
 
-**Sources for the rules in this file, each opened 2026-09-15.** The addresses stand in `references/legal-regimes.md`:
-California §§ 17601 and 17602; Visa article AI09067; BGB § 309; DMCC Act 2024 s. 258 and the government
-response of April 2, 2026; Apple, Manage pricing for auto-renewable subscriptions, and Reducing
+**Sources for the rules in this file.** See `references/legal-regimes.md` for dates and addresses:
+California §§ 17601 and 17602; Visa article AI09067; BGB § 309; DMCC Part 4 Chapter 2,
+Schedules 22 and 23, SI 2026/1365 and SI 2026/1275; Apple, Manage pricing for auto-renewable subscriptions, and Reducing
 involuntary subscriber churn; Google Play, Subscription lifecycle; Stripe, Automate customer emails, How
 cards work, and How subscriptions work.

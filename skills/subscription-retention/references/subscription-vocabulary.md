@@ -51,7 +51,9 @@ notice calendar follows from it.
 **Notice calendar.** The notices a term owes and their deadlines, taken from the class and from the
 regimes that apply: the pre-charge notice before a trial or promotional price ends, the notice before an
 annual renewal, the notice of a price change, the annual reminder, the notice before a retention discount
-ends, each a row of the service register marked "required by law or by the network". The notice before
+ends and any statutory reminders. Record each required notice in the service register. Where UK
+rules require a renewal cooling-off notice, keep it separate from the reminder. See
+`legal-regimes.md` for the scope of each rule. The notice before
 a resume after a pause is a row of the same register by the library's rule, since no law or network rule
 opened here names it.
 
@@ -137,8 +139,8 @@ A pause is a term: the resume is a charge with its timer and its notice. Not the
 messages that `consent-and-preferences` records as an instruction.
 
 **Effective date.** The date a cancellation takes effect: by default the end of the paid term, with
-access kept until then and one button to restore; earlier where a cooling-off right or your policy gives
-a refund.
+access kept until then and one button to restore. Check for an earlier end under a cooling-off
+right or your policy. Determine any refund separately.
 
 **Restore.** Reversing a cancellation before its effective date; the subscription continues as if never
 canceled.

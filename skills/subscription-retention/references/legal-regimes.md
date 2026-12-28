@@ -8,9 +8,8 @@ checked: 2026-09-15
 # Legal regimes: the rules a notice, a retry and an exit rest on, quoted from their sources
 
 `SKILL.md` names the regimes and what this skill leaves to you. This file quotes each rule in its primary
-source's words, ends it with the people it does not bind, and lists every source it quotes at the end. Seven
-rules, each with the boundary it does not cross. Every quotation comes from a page opened on 2026-09-15. This
-is not legal advice.
+source's words and names who falls outside it. See Sources for the date of each rule.
+This is not legal advice.
 
 ## The rules
 
@@ -101,23 +100,67 @@ is not legal advice.
   The European directive behind the member-state text (Directive 2011/83/EU, amended by Directive (EU)
   2023/2673 with a withdrawal function) did not open on the day these pages were checked and is left to
   you.
-- **United Kingdom: Digital Markets, Competition and Consumers Act 2024, Part 4 Chapter 2, sections
-  253 to 281, not yet in force.** Section 258: the trader "must give to the consumer a notice (referred
-  to in this Chapter as a 'reminder notice') in respect of each renewal payment that relates to the end of
-  a relevant six-month period", and where the contract includes a concessionary period, in respect of "the
-  first renewal payment for which the consumer will become liable". Section 260: arrangements to end the
-  contract "in a way which is straightforward" and "without having to take any steps which are not
-  reasonably necessary", and for a contract entered into online, arrangements that "enable a consumer to
-  bring the contract to an end online" with instructions "displayed online in a place or places that a
-  consumer seeking to end the contract is likely to find them". Every section of the chapter carries the
-  note "not in force at Royal Assent" on legislation.gov.uk, and the government's response to its
-  consultation, published April 2, 2026, says: "We will legislate when parliamentary time allows and we
-  anticipate that the regime will commence in spring 2027."
-  **Who this does not bind:** nobody, until commencement; after it, the contents and timing of notices
-  come from regulations under sections 259 and 277, which did not exist on the day opened; business
-  customers. Until then the Consumer Contracts (Information, Cancellation and Additional Charges)
-  Regulations 2013 and the general law on unfair practices apply, and their cooling-off arithmetic is left
-  to you.
+- **United Kingdom: Digital Markets, Competition and Consumers Act 2024 (DMCC), Part 4 Chapter 2.**
+  The remaining provisions and Schedules 22 and 23 "come into force on 1st January 2027"
+  (SI 2026/1365, reg. 2). Section 275(3): "This Chapter does not apply in relation to contracts
+  entered into before section 254 comes into force." A new charge alone does not establish a
+  new contract. Check the original terms, any replacement and the order date under s. 280(2)(f).
+  Check for a close UK connection even if the contract names foreign law (s. 275). Under
+  ss. 254, 255 and 280, verify the trader and consumer, the automatic payment obligations
+  for recurring or continuing supply or after a free or discounted period, and the right to
+  end the contract. Check when that right applies and any penalty under s. 254(4). Check
+  Schedule 22 as amended by SI 2026/1275, regs. 38 to 40. Check s. 279 before applying Parts
+  2 and 3 of the Consumer Contracts Regulations 2013 to the same subscription.
+
+  **Reminders.** Count payments the consumer could avoid by ending the contract. Under
+  s. 258, start the first six months the day after contract entry. Select the "last (or only)
+  renewal payment" for which liability arises in that period, or the first after it if there
+  is none inside it. Check s. 273(2) and reg. 37 before accepting a term that imposes liability
+  before renewal. For an initial concession under s. 254(3), start instead with the first
+  renewal payment. If the contract fixes an initial rate from the start of supply through a
+  specified day, automatically renews at least once at that rate during that period and
+  automatically renews at a higher rate after it, use the first renewal "at a rate higher
+  than the original rate" (reg. 33). Start each subsequent six months the day after liability
+  arises for the payment that required the last reminder. A missed notice does not reset the clock.
+
+  Under s. 259 use the period in the key pre-contract information. Allow reasonable time to
+  decide and act before the last day to avoid liability. Give the information in Schedule 23
+  Part 3 together and more prominently than other information, in writing on a durable medium
+  (reg. 34). Make the purpose clear. Include the required payment amounts and comparisons,
+  dates, further commitments and steps, contacts and deadline for ending the contract.
+  Add an earlier reminder at a reasonable time if the next renewal liability falls after
+  the 12 months starting the day **before** liability for this renewal, or there is no further
+  renewal payment and the contract runs beyond those 12 months (s. 259(6) to (8)).
+  If a qualifying contract loses its excluded status, apply s. 275(4) to (8): use the
+  ordinary schedule from the change of status, give the specified information as soon as
+  reasonably practicable and before the end of 12 months from that day, use the reminder
+  period stated there and do not open an initial cooling-off period.
+
+  **Cooling off.** Check ss. 264 to 266 and SI 2026/1275 Part 2 for exceptions, extensions
+  and refunds. The initial period starts on entry. Count 14 days from the day after entry,
+  or, for goods, the day after receipt of the complete first supply. A renewal period starts
+  on the day liability arises for the first renewal after a concession or for a renewal that
+  meets the 12-month test above (s. 265). It normally ends at the end of the 14th day after
+  that day. Give the renewal cooling-off notice "separately from the giving of any other
+  information" on the first day or as soon as reasonably practicable after it. Use a written
+  durable medium. State that the contract continues, the right and its dates, how to cancel,
+  when the right can lapse, refunds, deductions and return obligations, including costs where
+  required (s. 266, reg. 36). Check regs. 5 and 6 before denying a late request if information
+  or a notice was missing. A valid s. 264 cancellation takes effect when the consumer gives
+  notice. Charge no penalty. Determine any refund separately.
+
+  **Ending the contract.** Under s. 260 and reg. 32 let the consumer exercise the right
+  "at any time", by a clear statement or a straightforward route without unnecessary steps.
+  For an online contract provide an online exit with instructions the consumer can find.
+  Under s. 261 and reg. 35 acknowledge cancellation or termination prominently in writing
+  on a durable medium, state the effective date and refund any overpayment. Unless regulations
+  specify a different deadline, give the notice within "24 hours" of online notification or
+  within "3 working days" starting the day after other notification. Keep proof of timing.
+  Check s. 272 for electronic notices and timely dispatch by the consumer before relying
+  on the date a support agent saw the request.
+  **Who this does not bind:** contracts made before January 1, 2027, business purchases
+  outside the consumer definition, excluded contracts while excluded, and arrangements
+  outside s. 254. Check other applicable rights and terms in each case.
 - **Platforms: Apple, Google Play, Stripe, Chargebee, Paddle.** Grace periods, retry windows,
   subscription statuses, pauses, access after cancellation, price-change consent, automatic emails: each
   number in `references/` carries its page and the day it was opened.
@@ -126,7 +169,7 @@ is not legal advice.
 
 ## Sources
 
-**Sources, each opened 2026-09-15.**
+**Sources, opened 2026-09-15 unless noted.**
 
 - California Business and Professions Code § 17601 (definitions; subdivision (b) on the July 1, 2025
   applicability) and § 17602 (the article's duties):
@@ -150,11 +193,11 @@ is not legal advice.
   https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/online-payments/payment-methods/cards/authorization
 - Bürgerliches Gesetzbuch § 309 (no. 9) and § 312k: https://www.gesetze-im-internet.de/bgb/__309.html and
   https://www.gesetze-im-internet.de/bgb/__312k.html
-- Digital Markets, Competition and Consumers Act 2024, Part 4 Chapter 2 (sections 253 to 281):
-  https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2
-- Department for Business and Trade, Government response to consultation on the implementation of the new
-  subscription contracts regime (April 2, 2026):
-  https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version
+- UK Parliament, Digital Markets, Competition and Consumers Act 2024, Part 4 Chapter 2, ss. 253 to 281, opened 2026-12-28: https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2/data.xht
+- UK Parliament, DMCC Schedule 22, excluded contracts, opened 2026-12-28: https://www.legislation.gov.uk/ukpga/2024/13/schedule/22/data.xht
+- UK Parliament, DMCC Schedule 23, Parts 1 and 3, opened 2026-12-28: https://www.legislation.gov.uk/ukpga/2024/13/schedule/23/data.xht
+- UK Secretary of State, SI 2026/1365, reg. 2, commencement, opened 2026-12-28: https://www.legislation.gov.uk/uksi/2026/1365/made/data.xht
+- UK Secretary of State, Consumer Subscription Contracts (Cancellation and Information) Regulations 2026, SI 2026/1275, regs. 1 and 2, Part 2 and regs. 32 to 40, opened 2026-12-28: https://www.legislation.gov.uk/uksi/2026/1275/made/data.xht
 - Apple, App Store Connect Help, Enable Billing Grace Period for auto-renewable subscriptions:
   https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions
 - Apple, StoreKit, Reducing involuntary subscriber churn (billing retry up to 60 days, grace period

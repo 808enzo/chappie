@@ -34,7 +34,12 @@ The confirmation went out; access holds until the effective date; after it the p
 
 ## Steps
 
-**1. Route by source, and name the owner of the stage.** *Screen:* the program, steps 2 to 5. *Message:*
+**1. Route by source, and name the owner of the stage.** Check the applicable exit rights first.
+For a covered UK contract, record when the person gave notice. If they clearly chose to end
+the contract, go straight to step 6. Keep the online exit easy to find for online contracts.
+Do not require a reason, a conversation or a response to an offer.
+
+*Screen:* the program, steps 2 to 5. *Message:*
 the assignee, with a promised reply time written on the request (a timer), the same script as the screen
 (one reason question, one alternative, one offer), and a plain exit: California's telephone rule allows
 a retention offer only if the business "first clearly and conspicuously informs the consumer that they may
@@ -103,10 +108,12 @@ subscription.
 Stripe, "after canceling, customers can still renew subscriptions until the billing period ends"; on
 Google Play, access holds "until the end of the current billing cycle". One button restores the
 subscription before the date (Google: "a restored subscription continues to renew as if it were not
-canceled"). An immediate cancellation with a refund applies where a cooling-off right exists (the
-European and United Kingdom distance-contract rights were not opened here and are left to you; the
-United Kingdom's DMCC regime, once in force, adds a renewal cooling-off period) or where your policy says
-so. The confirmation is a row of `transactional-messaging`: what was canceled, the effective date, what
+canceled"). Apply any earlier end required by law or your terms. For UK subscriptions check
+`legal-regimes.md` for coverage, the initial and renewal cooling-off periods, any extension,
+and the confirmation deadline. Distinguish stopping the next renewal from exercising a
+cooling-off right. For the latter, record cancellation when the consumer gives valid notice
+and check the refund separately. Preserve the notification time even if support reads it later.
+The confirmation is a row of `transactional-messaging`: what was canceled, the effective date, what
 happens to the person's data, how to come back. Germany's § 312k requires the confirmation immediately,
 in text form, with the date and time of receipt and the end date. The same row confirms a cancellation the
 assignee took.
@@ -119,7 +126,8 @@ case. A pause with no resume date is a silent object for `program-audit-and-ops`
 fails opens a recovery case of class "resume" (`references/failed-charge-recovery.md`, edge cases).
 
 **8. Hand the person over after the effective date.** From that date the person is gone with the reason
-code; service rows end with the access; marketing sends follow the consent record
+code. Stop access-related messages when access ends. Keep required confirmations, refunds
+and return instructions open until complete. Marketing sends follow the consent record
 (`consent-and-preferences`: in Canada the existing business relationship runs two years from the last
 purchase, lease or written contract, and a win-back goes only on a live basis and by the person's
 instructions); the one finite attempt to bring the person back is `lapse-and-winback`'s, with the
@@ -162,8 +170,8 @@ reason code on its entry.
   with an account manager it decides `b2b-retention`'s renewal case. Record its effective date in the
   term register and count it as an exit decided outside the program (`term-end-and-notices.md`, edge
   cases).
-- **A cooling-off cancellation.** A full or proportionate refund by the regime; the request closes as
-  canceled, effective now, reason "cooling-off".
+- **A cooling-off cancellation.** Verify the right and its effective time. Record the reason
+  as "cooling-off". Determine any refund from the applicable rules and what the person received.
 
 ## Failure modes
 
@@ -184,7 +192,8 @@ no message.
 **A reason list of your own.** The sign: the screen's list does not match the themes of
 `voice-of-customer`; the owner of the part of the experience receives no reasons.
 
-**Sources for the rules in this file, each opened 2026-09-15.** The addresses stand in `references/legal-regimes.md`:
+**Sources for the rules in this file.** See `references/legal-regimes.md` for dates and addresses:
+DMCC Part 4 Chapter 2, Schedules 22 and 23, SI 2026/1365 and SI 2026/1275;
 California § 17602; BGB § 312k; Google Play, Subscription lifecycle; Stripe, Configure the customer
 portal, and Pause payment collection; Chargebee, Pause subscription; Paddle, Retain, Cancellation flows;
 J.P. Morgan Payments, Authorization retry logic (code 21).

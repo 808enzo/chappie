@@ -229,15 +229,16 @@ list below says only what each rule governs.
 - **Card networks, Mastercard, through one acquirer:** the merchant advice codes that stop or time a retry.
 - **Germany, BGB § 309 no. 9 and § 312k:** limits on terms, tacit extensions and notice periods, and the
   cancellation button.
-- **United Kingdom, the subscription contracts regime, not yet in force:** reminder notices and a
-  straightforward way to end the contract.
+- **United Kingdom, consumer subscriptions:** check when the contract was made and whether
+  it qualifies before setting reminders, cooling-off notices or the terms of an exit.
 - **Platforms, Apple, Google Play, Stripe, Chargebee, Paddle:** grace periods, retry windows, statuses,
   pauses and price-change consent, each dated in `references/`.
 
 **What this skill leaves to you.** Which country's and which state's law applies to a given person.
 Other states' automatic renewal laws; Canada and Australia. The text of the European directive and the
-withdrawal functions of member states other than Germany. The cooling-off period and the arithmetic of
-the refund. Your acquirer's dispute rules and Mastercard's own text. Wallets and buy-now-pay-later
+withdrawal functions of member states other than Germany. Cooling-off rights outside the UK rules
+in `references/legal-regimes.md`, exceptions and refund calculations. Your acquirer's dispute
+rules and Mastercard's own text. Wallets and buy-now-pay-later
 providers as payment methods. Taxes on refunds. Whether a store-billed annual plan still needs your own
 annual reminder where a statute requires one: a question for counsel.
 
