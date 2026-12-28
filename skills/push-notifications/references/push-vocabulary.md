@@ -101,10 +101,10 @@ first time it was seen without. A switch-off has no exact date; it has this inte
 
 ## The send
 
-**Fan-out rule.** Which of a person's endpoints receive a message of a given class. Service messages
-about an awaited event go to all displayable endpoints; everything else goes to the one used last
-among those that may receive the message: displayable, with its category open and, for marketing,
-an opt-in on record where one is required.
+**Fan-out rule.** Check the current person link, displayability, category and permission
+for this purpose on each endpoint at send time. For marketing, verify the opt-in where
+required. An awaited service update can go to each eligible endpoint. For everything else,
+use the most recently used eligible endpoint (`endpoint-registry.md`, step 7).
 
 **Expiry.** The moment after which a push should not be delivered, set from the content. Called
 expiration in APNs and time to live in web push.
@@ -130,8 +130,8 @@ their endpoints. A property of the channel, checked at the moment of sending aga
   held for quiet hours still needs an expiry that fits its content.
 - **A switch-off is a reachability loss for `contact-orchestration` only when it takes the person's
   last displayable endpoint.** It has no exact date, only an interval, and it counts in the period in
-  which you discovered it. It does not open another channel for marketing. Service messages move;
-  promotions do not.
+  which you discovered it. It does not open another channel for marketing. For service,
+  verify the deadline and a permitted fallback or escalate the undelivered obligation.
 - **The web push invitation on a site is `onsite-capture`'s capture point.** This skill covers what
   the browser allows, the endpoint that results, what the program then owes it, and how the ask is
   read: a web endpoint has no fields and, before sign-in, no person, so it is not a usable contact in
@@ -148,7 +148,8 @@ the fan-out rule writes each message to the log once, against the person.
 
 **Reachable.** In `contact-orchestration` and `list-building`, reachability is a property of a
 person in a channel. Here the endpoint-level word is displayable. A person is reachable by push when
-at least one of their endpoints is displayable.
+at least one of their endpoints is displayable. With none confirmed displayable and at least
+one still unknown, reachability is unresolved. Check eligibility for a specific send separately.
 
 **Token.** Here, the push token. In `personalization` a template token is an unresolved placeholder
 in a message. Same word, unrelated objects.

@@ -117,10 +117,11 @@ follow, in this order.
 1. **Date it as an interval.** The loss happened somewhere between the last time the endpoint was
    seen with permission and the first time it was seen without. The loss has no exact date; do not
    invent one.
-2. **Check the person's other endpoints.** A remaining displayable endpoint keeps push
-   available even if a particular category is off. If the last displayable endpoint is gone,
-   report the loss once per person and channel in the discovery period to `contact-orchestration`.
-   If another endpoint's status is unknown, report an unresolved case until checked.
+2. **Check the person's other endpoints.** If any linked endpoint is displayable, push
+   remains available even if another endpoint is unchecked. Check the message category
+   separately. If none is displayable but a linked endpoint is unchecked, leave the loss
+   unresolved. Only when you can rule out every remaining endpoint, report the loss once per
+   person and channel in the discovery period to `contact-orchestration`.
    At period end, check the other channels separately. If none works and one is unknown,
    include the person only in the upper bound for total loss. For rates use people addressed
    in the relevant channel or across channels, as defined in `contact-orchestration`.
