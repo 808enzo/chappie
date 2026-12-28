@@ -8,19 +8,11 @@ metadata:
 
 # crm-program-design
 
-The other skills in this library each describe a mechanic or a construct. None of them says which
-one this business needs now, what its position in the queue follows from, or who is answerable
-when the number does not move.
-
-That gap is expensive in a specific way. Every individual scenario can be built correctly, read
-correctly and reported on, while the program moves nothing the business cares about. Nobody is
-lying and nothing is broken. The place where this becomes visible is a review, and the review
-lives here.
-
-This skill covers three decisions in a fixed order: what the program is for, who answers for each
-part of it, and what gets built first. The order is not a preference. You cannot hand out
-ownership before there is a goal to own, and you cannot cut a queue before you know who reads
-what comes out of it.
+First confirm the CRM program's goal. Then name who can change the result and who will
+read it. Only then choose what to build first.
+Start with `references/program-goals-and-metrics.md`. Return a proposed decision, the
+evidence for it and the next check. If the goal is provisional, say who must confirm it
+before assigning responsibility or committing to a build order.
 
 Before your first step, read `.agents/chappie-context.md` in the project if it exists. It records the
 program's market, channels, systems, consent regime, customer unit and agreed definitions. Take what it states
@@ -128,7 +120,7 @@ Five seams get crossed by accident. Each is spelled out under "Seams with neighb
 
 | File | Type | What is in it |
 |---|---|---|
-| `references/program-goals-and-metrics.md` | mechanic | Establishing that a program is worth running now, taking the goal from the level above, choosing one target metric, testing it against a link model, decomposing it into key results, adding balancing and leading metrics, and separating the read cycle from the revision cycle |
+| `references/program-goals-and-metrics.md` | mechanic | First decision with or without history, viability, business goal, target metric, financial calculation, key results, balancing and leading metrics, first reading and revision. |
 | `references/ownership-and-resource.md` | mechanic | One owner per number, splitting by lifecycle stage rather than by task, attaching a segment to each owner, deciding in advance who yields, naming the infrastructure owner, the shapes a program takes at one, two and three people, and splitting the promo budget from the gap |
 | `references/launch-queue.md` | mechanic | The floor a program needs before its first mechanic, writing each item with its dependencies, two lanes split by dependency rather than by effect, the work in progress cap, launching on a slice, reading on a named date, and the dated handover of build order to the roster |
 | `references/program-design-vocabulary.md` | definition | The terms all three mechanics assume: program, program goal, target metric, key result, balancing metric, leading metric, link model, read cycle, revision cycle, zero point, owner, ownership map, infrastructure owner, service model, queue item, dependency, blocked item, lane, work in progress cap, slice launch, re-cut, handover, budget gap; the full seams with neighbors |
@@ -143,15 +135,14 @@ any key result, or if the number of people answerable for it is zero or more tha
 against the roster held by `scenario-map`, which is the list of what runs; what this skill adds to
 each row is the goal it serves and the person who answers for it.
 
-Three things make this the right number to watch.
-
-**It has a known right answer.** Anything built after the program was designed carries both a goal
-and an owner by construction, because the queue does not accept an item without them. A non zero
-value is inherited estate, and the metric measures how fast that estate is being sorted out.
-
-**All three mechanics move it from different sides.** Goals give a mechanic something to serve.
-The ownership map gives it a person. The queue is where a mechanic either gets both or does not
-get built.
+**Check the count as well as the share.** Adding rows with named owners can lower the
+share while every old gap remains. At each review show the unclaimed count and total by
+stage, then compare the same live rows on both dates. List additions and retirements
+separately. Verify who can change the result and who acted at the last review. Flag a name
+without authority separately and resolve it before treating the work as covered. With no
+live rows, report the share as undefined. This check on ownership is separate from the
+business target chosen for the program. Require a goal and one accountable person for
+each new item before it enters the build queue. Check again when either changes.
 
 **Read it per lifecycle stage, never pooled.** A stage nobody took on disappears into an overall
 share, and the pooled number is then read as a program that is mostly in order.
@@ -189,10 +180,10 @@ The list below says only what each rule governs.
 
 - **The program goal and the basis:** whether deciding what the program is for creates a right to
   message anyone.
-- **UK GDPR, purpose limitation, as the ICO's guidance states it:** naming purposes at collection,
+- **UK GDPR, purpose limitation:** naming purposes at collection,
   reusing data for a new purpose, the compatibility check, a lawful basis for the new purpose, and
   documenting purposes and telling people about them.
-- **UK GDPR, the accountability principle, as the ICO's guidance states it:** where responsibility
+- **UK GDPR, accountability:** where responsibility
   sits once owners are named inside the team.
 
 **What this skill leaves to you.** Which country's law applies, the type of recipient, the channel,

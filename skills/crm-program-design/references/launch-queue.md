@@ -20,8 +20,9 @@ live.
 
 ## Entry conditions
 
-The goal is named, the owners are named, and the program has no planned roster yet: either nothing
-runs, or what runs was never composed on purpose.
+Confirm the goal and owners. Check the roster and whether build order has already passed
+to `scenario-map` under step 10. Until then, check dependencies here and use only admitted
+items. With no admitted item, return the missing prerequisites and the next decision.
 
 ## Exit conditions
 
@@ -50,11 +51,10 @@ in somebody else's queue, the first lane is being built. The split is by depende
 duration because duration is known only after the build and the dependency is known before it.
 
 **4. Inside a lane, the goal sets the order, and only while the queue is the first one.** First
-goes the item that moves the target metric by the shortest path and can be read soonest. Where two
-are equal, take the one whose dependencies already exist. This rule holds for the first pass over
-an empty slate, where you have a goal and no roster to read from. From the moment a roster exists,
-order comes from `scenario-map` instead: it sorts by firing volume and by dependency, which is
-information about rows rather than about the goal.
+goes a ready item with a direct path to the target and an early reading. Keep blocked items
+with their dependencies, responsible people and dates. A proposal alone does not transfer
+build order. Compare admitted work with what the team can build in the cycle. Use step 10
+for the handover and record its date.
 
 **5. Do not start a new item until the previous one has been read.** Cap the work in progress at as
 many items as there are owners. Otherwise a cycle later there are many live mechanics, none of them

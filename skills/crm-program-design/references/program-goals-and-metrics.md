@@ -16,10 +16,20 @@ metric so nobody can buy it too expensively, and how often you read and re-cut t
 
 ## Entry conditions
 
-A business intends to work with people who have already been in contact with it, and nobody has
-said out loud which number that work is for.
+Start when a business needs to choose or revisit the result it expects from work with
+existing contacts. Check the agreed goal and definitions before asking for missing facts.
 
 ## Exit conditions
+
+For the first discussion, return a row the team can check:
+`business goal | action the team controls | unit | proposed target | numerator and denominator | population and window | data source and lag | accountable person | first read | next decision`.
+If a field is missing, mark it unknown. Name the source, who can confirm it and the date
+or event for the next check. If the goal is missing, state one provisional hypothesis
+and ask the person responsible for the business result to confirm it. If the date is
+unknown, give the condition for the first reading. Do not invent a baseline, appoint
+owners or authorize a launch. Record the first unmet dependency and who can remove it.
+
+For the agreed program:
 
 One target metric. Under it, key results each of which a named person moves directly. Balancing
 metrics that show what the target costs. Leading metrics per lifecycle stage. A read cycle and a
@@ -47,6 +57,8 @@ will not describe it.
 a business or marketing goal, not from a channel. Where no goal exists above you, that is the first
 thing to go and get. Until it arrives, mark the target metric provisional and give it the date you
 will revisit it.
+Before reusing records for a changed goal, check the original purpose, minimum data needed
+and lawful basis in `legal-regimes.md`. Hold the proposed reuse if the evidence is missing.
 
 **3. Choose one target metric.** It has to satisfy three conditions at once: it moves in response
 to what the program does, it converts into money through arithmetic you can show, and it is legible
@@ -54,10 +66,28 @@ on the population the program controls. The construction of the metric itself, i
 denominator, window and attribution, belongs to `metric-definitions`. What you decide here is
 which of them the program is judged on.
 
-**4. Test the choice against a link model.** A link model is a table where metrics are joined by
-formulas, so that changing one shows what happens to revenue and profit. Move the candidate by an
-amount you could plausibly achieve and look at the money. If the money barely moves, the candidate
-is a reporting metric, not a target, and it does not go into the goal.
+For a renewal goal, specify whether the decision concerns a contract or an account.
+For a contract renewal share, count contracts renewed out of all eligible contracts due
+in the same window. Fix how to treat automatic renewals, early terminations and unresolved
+cases before counting. Show pending cases separately and mark the reading provisional
+until outcomes close. With none due, the share is undefined. For an account measure,
+agree whether retaining any contract, all contracts or a specified scope counts. Do not
+deduce that rule from the contract share.
+
+Identify who can change the outcome. If sales controls the terms and the service team
+can only arrange a discussion, name one accountable person for the renewal result and
+give the service team its own controllable step. If nobody in the program can influence
+renewal, keep it as a business outcome and test a different target against step 4.
+
+**4. Test the choice against a link model.** Link the metric to revenue and profit with
+explicit formulas. Agree on the smallest change that would affect a business decision.
+Use the team's history or a labeled assumption to vary the candidate. If the resulting
+financial change falls short, keep the metric for reporting and test another target.
+For renewals, use the value and margin of the affected terms and subtract incremental
+costs once. Label assumptions. A count of renewals cannot tell you the value retained
+or how many renewals the program caused. Record the cost and contact load limits that
+would change the decision. If the team has no amounts or limits, return the calculation
+with missing inputs and leave the approval open.
 
 **5. Decompose the goal into key results.** Each one is a smaller metric that a specific person
 moves directly. The signature of a bad decomposition is a key result whose lever sits with product,
