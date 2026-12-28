@@ -15,21 +15,20 @@ numbers to read beside it.
 
 ## A promise that did not apply
 
-**A promise that did not apply is not in the metric, so record it as an outcome of its own.**
-Realized depth is computed on orders where the benefit went through. A rejected code, an exhausted
-stock, a limit that refused, and a personal offer outranked by a public one reach neither the
-numerator nor the denominator. A carrier that half died leaves depth on the orders that got through
-equal to the designed depth. A carrier that died completely leaves no rows at all, and the empty
-cell reads as missing data, not as a failure. So every **redemption attempt**, meaning a code
-entered or an order placed by the holder of an issued promise inside the redemption window, gets an
-outcome: applied in full; reduced by the floor; or not applied, with a reason. Name the reason
-after the rule that refused: an issuing limit (which of the six), the window, the entry condition, an
-exclusion, the stock, a carrier that no longer works, or an offer that outranked this one. A refusal
-with no reason of its own reads as a telemetry gap when somebody checks absolute counts. Beside the
-metric, per offer, read **the share of attempts not applied**, broken down by reason. Keep those
-attempts out of the depth denominator itself: their value would pull depth down while a leaking
-stack pushes it up, and the two failures would cancel inside one number. On a shared carrier the
-holders are unknown, so an attempt is only a code entered.
+**Record every redemption attempt.** Open a record when someone enters a code or when a holder
+places an order within the redemption window. For a shared code, count only code entries. Link
+the entry, any retries and the resulting order to the same attempt for that offer and checkout.
+
+Keep the record open while the till waits for a decision. Show the open count separately. Close
+it on checkout, a final refusal or confirmed abandonment. Record one outcome: applied in full,
+reduced under a disclosed cap, or not applied. For the last outcome, record why: a limit, expiry,
+an unmet condition, an exclusion, lack of stock, a failed carrier, a better eligible price or
+abandonment. Distinguish abandonment from refusal. Closing an attempt does not cancel a promise.
+
+For each offer, divide attempts closed without the benefit by all closed attempts that started
+in the reporting period. Break the numerator down by reason. If none have closed, the share is
+undefined. Mark it provisional while attempts remain open and update the original period as
+they close. Only orders that received this benefit enter its realized depth.
 
 ## Read beside it
 

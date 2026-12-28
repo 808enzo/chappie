@@ -24,9 +24,10 @@ is the whole point of holding it as a separate object.
 
 **Redemption attempt and its outcome.** An attempt is a code entered, or an order placed by the
 holder of an issued promise inside the redemption window; on a shared carrier, only a code entered.
-It has one of three outcomes: applied in full, reduced by the floor, or not applied, with the reason
+Keep the attempt open while a decision is pending. A closed attempt has one of three outcomes:
+applied in full, reduced under a disclosed cap, or not applied, with the reason
 named after the rule that refused (an issuing limit, the window, the entry condition, an exclusion,
-the stock, a carrier that no longer works, an offer that outranked this one). The share not applied
+the stock, a carrier that no longer works, a better eligible price or an abandoned order). The share not applied
 is read beside realized depth, because depth itself cannot see a benefit that never applied.
 
 **Order.** The unit of `stacking-and-arbitration.md`. Several promises meet here, at checkout, and

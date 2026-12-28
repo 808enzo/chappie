@@ -140,7 +140,9 @@ carried it, read per offer.** The numerator is the money that left with those or
 denominator is the value of those same orders before any benefit was applied, which is the
 population the numerator came out of.
 
-Check the benefit on each order against the terms in force when you issued the offer.
+The design sets the benefit and its price base. Issuance determines who holds the promise.
+Arbitration determines how much each offer contributes at checkout. Compare that amount with
+the terms the holder received. Track unresolved attempts separately until they close.
 Record each offer's contribution separately. If a valid code loses to a lower sale price,
 count the attempt and its outcome. Keep that order and the sale discount out of the code's
 realized depth. With no orders carrying the code, its depth is undefined.

@@ -65,7 +65,8 @@ See `issuing-and-honoring.md` for settling the promise.
 due on this basket under each eligible option. A fixed amount and a percentage can change places
 as the basket changes. Recheck thresholds, exclusions and the floor for each option. If the
 result ties, preserve the unused code where the terms allow it. Record the chosen price and
-the reason for each unused offer. If the sale costs less, record the code as valid but unapplied.
+the reason for each unused offer. Record a lower sale price as the reason only if the code
+still qualifies. If the revised basket falls below the threshold, record that reason instead.
 
 **7. Match the wording of the promise to the order of application.** Two benefits applied in
 sequence do not add up, and a person reads a sum. A message that promised the sum, and a checkout
@@ -76,7 +77,8 @@ exactly as designed. Check the wording against the order of application before t
 **8. Recheck at checkout.** Honor any price guarantee you gave at issue. Recalculate the
 eligible options if the basket or a price changes before payment. Verify the terms and the
 amount due at the till, including when it runs offline. If the till cannot do that, follow the
-hold in step 3. Record the outcome against the original attempt so a retry does not count twice.
+hold in step 3. Keep the attempt open during the hold. Update that same record when the
+customer checks out or abandons the order. See `control-metric.md` for how to count retries.
 
 What separates arbitration from the frequency cap in `contact-orchestration` is the unit, not the
 moment: one counts a person over a period, the other counts one order. The moments differ because
