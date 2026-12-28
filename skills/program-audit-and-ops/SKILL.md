@@ -167,9 +167,11 @@ wait until the next period is final under the metric's freeze rule; a flag the c
 (`references/monitoring-duty.md`, step 6) starts no pair. Two periods in a row beyond the same edge, both read against
 the band in force at the first of them, are a signal. If nothing has changed, a flag fires in
 2/(n + 1) of periods and a signal in 4/((n + 1)(n + 2)): with twelve periods, 2 in 13 and 4 in 182,
-about 1 in 45. Both rates assume independent periods with no trend or season, and where values
-repeat at the edges, as whole hours or days do, they are ceilings. State that assumption, and work
-out, for the user's own n, the rate of the rule you act on; with none of the user's periods in hand,
+about 1 in 45. Both rates assume independent readings from the same continuous distribution.
+With ties under otherwise identical assumptions they are ceilings for strict crossings.
+Seasonal ratios can share a source period. State that their rates are approximate and the actual
+rates can be higher or lower. A missing ratio breaks a pair. State the assumptions and calculate
+and report the rate of the rule you act on for the user's own n; with no periods in hand,
 give the rule and its formula, not a rate. Before the eighth period closes (in a seasonal metric, the
 eighth ratio), call nothing a flag or a signal. Eight to twelve periods and two in a row are starting
 points we chose; how to revise them is in `references/monitoring-duty.md`, step 6. Where a late catch costs more than a false alarm, act on the flag and state its rate; where a

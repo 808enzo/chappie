@@ -86,8 +86,9 @@ that turns quiet into broken, and the slot closes more records than it opens.
    them, so a shift that does not produce the signal at once can be caught later or not at all.
    Rebuild it at the review of the metric set, at most once in n periods where the set is reviewed
    every period, never while a flag waits for its second period and never over a signal's periods:
-   after a signal, the band stays in force until the periods from the signal's first period on are
-   enough for a band of their own, as `metric-definitions` sets out.
+   after a signal, require both a scheduled rebuild and eight usable observations from the
+   signal's first period. Use only that new run. Keep excluding failure windows. For a documented
+   program change, follow the earlier review rule in `metric-definitions`.
 
    One completed period outside the band is a flag: open a warning (step 5) dated to the day the next
    period completes, its end plus the provisional period of the metric's freeze rule
@@ -114,10 +115,17 @@ that turns quiet into broken, and the slot closes more records than it opens.
    If nothing in the program has changed, a flag fires in 2/(n + 1) of periods and a signal in
    4/((n + 1)(n + 2)); one edge alone halves both. With twelve periods, that is 2 in 13 for a flag,
    about two a year on a monthly metric, and 4 in 182 for a signal, about once in four years. Both
-   rates assume independent periods with no trend or season: state that, and work out, for your own
-   n, the rate of the rule you set. In a seasonal metric, read each period as its ratio to the same
-   period of the previous seasonal cycle and build the band from the same ratio, as
-   `metric-definitions` does. Until the band holds eight completed periods outside failure windows
+   rates assume independent readings from the same continuous distribution. State the assumption
+   and report the rate of the rule you use for the actual n. Note a denominator below the band's
+   minimum beside the flag.
+
+   For a seasonal metric, divide each value by the value for the same period one season earlier.
+   Build the band from earlier ratios. Exclude a ratio if either input overlaps a failure window,
+   either value is missing or the divisor is zero. Do not join flags across a gap. Record the
+   gap and investigate missing data separately. For every new pair, check for shared source
+   periods across the band and the pair. Even if the first pair shares none, a later ratio can
+   reuse a period. Treat the seasonal rates as approximations: the actual rates can be higher
+   or lower. Until the band holds eight completed periods outside failure windows
    (in a seasonal metric, eight ratios with neither period overlapping one), call nothing a flag or a
    signal: give the date the eighth such period completes, and watch the object by its heartbeat
    until then. Eight to twelve periods and two in a row are starting points: shorten
