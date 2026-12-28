@@ -193,7 +193,10 @@ The STOP and the block that end reachability are read beside this metric and han
 
 **Why not opt-in rate or cost.** A preselected box can inflate opt-ins. Check the capture point
 with `onsite-capture` and the basis with `consent-and-preferences`. Report cost per reached
-person separately. Before quoting WhatsApp charges, read `references/send-and-cost.md`: check
+person separately. When a pricing exemption expires, delivering the same messages to the
+same people can cost more without any change in reach.
+
+Before quoting WhatsApp charges, read `references/send-and-cost.md`: check
 the delivered message, its pricing category, the market and any applicable exception.
 
 **What raises it without better work.** Reachability checked before the request keeps people this

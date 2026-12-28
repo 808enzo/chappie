@@ -12,7 +12,8 @@ neighbors, several of them under other meanings.
 
 Platform figures in this file, such as messaging limits, pauses, windows, expiry, segment and
 encoding sizes and the capability check, rest on the pages listed under Sources in
-[legal regimes](legal-regimes.md#sources), opened 2026-09-15.
+[legal regimes](legal-regimes.md#sources). Use the date on each entry, or the section's
+default date when the entry gives none.
 
 ## What sets this work apart
 

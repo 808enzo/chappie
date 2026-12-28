@@ -153,7 +153,7 @@ requires a confirmation. Apply the revocation whether or not you send a confirma
 **Replies nobody reads.** The sign: windows open and close with no outbound message inside them;
 questions in replies with no issue opened in `chat-and-bots`.
 
-**Sources for the rules in this file. Platform sources opened 2026-09-15.**
+**Sources for the rules in this file. Platform sources opened 2026-09-15 unless noted.**
 
 - FCC, 47 CFR 64.1200(a)(10) through (12): see the rule and source in
   [US TCPA revocation](legal-regimes.md#us-tcpa-revocation).
@@ -168,5 +168,5 @@ questions in replies with no issue opened in `chat-and-bots`.
 - Google, RCS for Business, Acceptable Use Policy (STOP or its equivalent; revocation across all
   promotional agents):
   https://developers.google.com/business-communications/rcs-business-messaging/terms-and-policies/aup
-- Meta, WhatsApp Business Platform, Pricing (the 24 hour customer service window):
+- Meta, WhatsApp Business Platform, Pricing (the 24 hour customer service window), opened 2026-12-28:
   https://developers.facebook.com/docs/whatsapp/pricing
