@@ -14,6 +14,18 @@ account that left is `lapse-and-winback`'s.
 
 ## Entry conditions
 
+For a first review, reconcile billing with signed contracts and amendments. Return a row for
+each contract term and a separate deadline for each independent exit right:
+`account and buying unit | contract and term | account manager | customer contact and economic buyer | renewal class | end date | notice method and deadline | decision point | next action, owner and date`.
+Include the clause and any reseller deadline. Distinguish receipt from dispatch. For receipt,
+allow time for delivery and retain proof. A planned send date cannot establish timely receipt.
+
+If terms are missing, ask the contract owner for the signed version, amendments and proof of
+service. Name the next check and escalate any approaching or possibly missed deadline now.
+Do not invent a date, infer a renewal from an invoice or send a notice on the strength of a
+review. With a single case, report the facts and next step. Do not infer a usual risk level.
+Revisit when the missing evidence arrives and before the earliest applicable deadline.
+
 A live contract held by an account manager, billed by invoice (the billing method stands in the register, step 1; a
 contract paid by card is the split term of the edge cases); or a written notice of non-renewal received at any point in
 the term; or the customer's request to renew early.
@@ -79,7 +91,8 @@ decision point minus the customer's approval time, minus your own approval time 
 the customer's approval time from the original deal: the time it spent in the approval and procurement stages up to the
 signature, from that deal's stage history in the CRM, since `b2b-lifecycle` gives every stage a duration of its own. The
 won-deal record carries outcomes and dates, not stage durations. Where no stage history exists, the starting
-point is a quarter before the decision point; it holds for annual contracts with one buying unit; replace it with your own
+point for opening the case is a quarter before a verified decision point; it holds for
+annual contracts with one buying unit only. It cannot supply a missing notice date. Replace it with your own
 distribution of time from the renewal proposal to the signature, by contract class. A dead period of the customer that
 falls inside the case's window moves the opening date earlier by its length.
 
@@ -167,8 +180,8 @@ opposite sides of the cutoff, record the dates and refer the disputed charge to 
 
 After the effective date, record the reason on this contract. Check for other live contracts
 before marking the account gone. For a lost account the one finite attempt to bring it back is
-`lapse-and-winback`'s, and marketing sends to its contacts follow the basis record (`consent-and-preferences`: in Canada
-the exception covers a written contract within two years).
+`lapse-and-winback`'s. Check each contact's current basis, dates and withdrawals through
+`consent-and-preferences`. An account relationship alone does not authorize outreach.
 
 **11. Close the case with a record.** The outcome; the decision date and how many days ahead of the decision point it came;
 the terms; the reason code; the notices with their dates and methods; the days of holdover. The control metric and the lines
@@ -182,7 +195,7 @@ beside it come from this record and from nothing else.
 | Renewal period to which § 5-903 does not apply | one month or less | 2, NY General Obligations Law § 5-903(3) |
 | Decision point | the end date minus the notice period under the contract's rule; the end date for a contract that needs a signature; each anniversary with an exit right; through a reseller, the earlier of the two last days of notice | 4 |
 | Opening date of the case | the decision point minus the customer's approval time on the original deal (approval and procurement stages, from the deal's stage history), minus your approval time, minus any dead period inside the window; the QBR before the case no later than this date | 4 |
-| Customer's approval time with no record | a quarter before the decision point, as a starting point; annual contracts with one buying unit; replaced by your own distribution from proposal to signature | 5 |
+| Opening date without approval history | a quarter before the verified decision point, as a starting point; annual contracts with one buying unit; replaced by your own distribution from proposal to signature | 5 |
 | Ceiling of a holdover | the end date of the written extension | 4 |
 | Confirmation of a contract renewed by default | before the payment date of the new term's first invoice | 4 |
 | Personal data at the end of a processor's services | delete or return at the controller's choice, subject to mandatory storage under Union or member state law | 2, GDPR Article 28(3)(g) |
@@ -190,7 +203,7 @@ beside it come from this record and from nothing else.
 | Transitional period | up to 30 calendar days after the maximum notice period; if technically unfeasible, justify and notify within 14 working days of the request, with an alternative of up to seven months. Check for a separate one-time extension by the customer | 2, Data Act Article 25(2)(a), (4) and (5) |
 | Data retrieval after the transitional period | at least 30 calendar days | 2, Data Act Article 25(2)(g) |
 | Switching charges under Article 29 | none from January 12, 2027; until then, no more than the costs directly linked to the switch | 2, Data Act Article 29(1) to (3) |
-| Exception from a written contract in Canada | a written contract within two years | 2, through `consent-and-preferences` |
+| Written contract in Canada | verify the qualifying relationship, current term or expiry and applicable window before relying on implied consent | 2, through `consent-and-preferences` |
 
 ## Edge cases
 
@@ -208,8 +221,10 @@ beside it come from this record and from nothing else.
   deadline no shorter than the contract's cure period, and change access only with the contract's notice. Write the
   effective date of a notice of non-renewal into the neighbor's term register, where it counts as an exit decided outside the
   neighbor's program.
-- **Contracts with aligned end dates.** One decision point makes one case per buying unit
-  (`expansion-and-contraction.md`, step 3).
+- **Contracts with aligned end dates.** Keep separate decisions for independently renewable
+  contracts, even with one buying unit and the same end date. An amendment that follows the
+  existing term and has no separate renewal right stays in that case (`expansion-and-contraction.md`,
+  step 3). Check the notice rule on each contract before grouping meetings.
 - **A multi-year contract with price steps.** The decision point sits at the end of the multi-year term, and at
   every anniversary with an exit right, each a case of its own (step 2); a price step is a term of the contract, not an
   event of the case.

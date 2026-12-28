@@ -137,7 +137,7 @@ Seven seams get crossed by accident. Each is spelled out under "Seams with neigh
 | File | Type | What is in it |
 |---|---|---|
 | `references/success-plan-and-qbr.md` | mechanic | Accepting the won-deal record by a promised time, ownership classes of the contract term's stages, outcomes turned into milestones, the roles after the deal and their coverage, a change of role as a step, the QBR and the one before the renewal case with the economic buyer, the relational ask per account, the account cadence after the deal, the criteria the contract gives to the neighbor's scoring |
-| `references/renewal-case.md` | mechanic | The contract register, the decision point and the notices required by law, the opening date from the customer's approval time, the case with its ceiling and register of next steps, the proposal built from the plan and the entitlement, the three forms of a decision, the notice of non-renewal and the protective notice, the holdover in writing with a ceiling, renewed by default as a class, exit and data at the end |
+| `references/renewal-case.md` | mechanic | Start with one row per contract term. Check the decision point, opening date, notice method and deadlines. Record the next step, proposal, decision, protective notice, holdover, default renewal, exit and data obligations. |
 | `references/expansion-and-contraction.md` | mechanic | Classifying a change, the readiness check, aligning the end date and folding into the renewal, the projected date of reaching the entitlement, the amendment's buying group, use past the entitlement and the notice before a true-up, contraction under the contract, close codes |
 | `references/invoice-collection.md` | mechanic | Five classes of non-payment read before any reminder, the ceiling from the cure period, access classes by the contract, messages timed to the customer's payables process, confirming the payment, the close on the ceiling and the hand-off, statutory interest and compensation as a written policy |
 | `references/b2b-retention-vocabulary.md` | definition | What sets this work apart; the terms of the units, the contract, the renewal case, the plan and the collection case; the full seams with neighbors; the words shared with neighbors |
@@ -196,9 +196,10 @@ beside it and what the share cannot see.
 
 I do not have a citable benchmark for this metric; a published figure would fit it poorly: published renewal rates and
 revenue retention figures count renewals by default and holdovers as retained, and know no class "decided". Build a
-self baseline instead: quarterly, by contract class. The first period after the register starts reads the backlog, since
-every contract with no decision point counts as undecided at once; start the baseline from the first period that opened
-with a decision point on every contract. As a starting point, take eight to twelve quarters, which means two to three years
+self baseline instead: quarterly, by contract class. Report missing decision points at term end
+under the population rule above. Keep the initial backlog separate. Start the baseline with
+the first period that opened with every required decision point recorded.
+As a starting point, take eight to twelve quarters, which means two to three years
 of history. That holds while the mix of contract classes stays stable; on annual contracts each case comes once a year, so
 the baseline builds slowly, and say so. Replace it with your own median and spread once you hold two full renewal cycles.
 

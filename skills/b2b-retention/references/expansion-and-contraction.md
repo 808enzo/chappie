@@ -39,8 +39,9 @@ grace, a collection case is open, an issue about a problem is open (`chat-and-bo
 last case the expansion goes into the renewal proposal (`renewal-case.md`, step 5). Expanding an account that is not
 keeping its plan adds to the revenue a non-renewal would take.
 
-**3. Align the end date.** An amendment inside the term ends on the live contract's end date, so a buying unit keeps one
-decision point. The amendment's first term is shorter than a full one, and its price for the remainder follows the
+**3. Align the end date.** Where the terms allow, give an amendment the live contract's
+end date and renewal decision. Keep independently renewable contracts separate. The
+amendment's first term is shorter than a full one, and its price for the remainder follows the
 contract's rule; under daily proration it is the annual price × the days remaining / the days in the term. A change in the
 number of seats does not change the end date. Inside a renewal case's window, from its opening date to its decision point,
 sign no separate amendment: it folds into the renewal proposal. The exception is use already at a hard limit (step 6): an
@@ -109,8 +110,8 @@ expansions on accounts with missed milestones. Remedy: the readiness check (step
 **The true-up invoice as a surprise.** The sign: disputes over true-up invoices, and collection cases of class "disputed"
 right after them. Remedy: notice before the invoice (step 6).
 
-**Two decision points on one buying unit.** The sign: amendments with end dates of their own; more renewal cases per
-account than buying units. Remedy: align the end date (step 3).
+**An unintended extra decision point.** Check amendments with independent end dates.
+Align them under step 3 only if the parties agree and the terms permit it.
 
 **A new unit sold as seats.** The sign: seats added for a division whose buying group never met the account manager; that
 division's users inactive; at the first renewal, that part leaves as a contraction. Remedy: classify the change (step 1).

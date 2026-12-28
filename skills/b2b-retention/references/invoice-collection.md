@@ -58,7 +58,9 @@ is your breach of the contract, not the customer's.
 
 **4. Time the messages to the customer's payables process, not to the calendar.** Before the payment date, confirm that
 the invoice was received and matched to the purchase order: before the date that confirmation catches the class "not
-received", and after it the invoice is already overdue. On the day after the payment date, send a reminder to the billing
+received", and after it the invoice is already overdue. For silence under step 1, check
+for payment in progress, a dispute or an agreed payment date again before sending. If
+silence still applies, on the day after the payment date send a reminder to the billing
 contact with the invoice and order numbers. After that, follow the policy's schedule; escalate to the account manager and
 the champion on the classes "disputed" and "cash shortfall", and after the number of unanswered reminders the policy sets;
 send the formal notice of suspension in the contract's form. Finance writes; the program sends finance's templates; the
@@ -71,8 +73,10 @@ inquiries.
 
 **6. Close on the ceiling.** When the ceiling passes with neither payment nor settlement, terminate under the contract, or
 extend the cure period in writing with a new ceiling, recorded as a decision with a date; no case is left without a
-ceiling. A termination is the departure date, and the account is gone with the reason code "non-payment". The attempt to
-bring it back is `lapse-and-winback`'s, and its first message is the way back with the debt settled, not an offer.
+ceiling. Record the effective termination date and "non-payment" on the affected contract.
+Check the other contracts before declaring the account gone. Only for a lost account
+consider `lapse-and-winback`'s return attempt, subject to eligibility. Its first message
+explains the way back with the debt settled.
 
 **7. Treat statutory interest and compensation as a written policy, not a reaction.** In the European Union and the United
 Kingdom the right to interest and to a fixed compensation arises without a reminder (`legal-regimes.md`); whether you charge them

@@ -20,8 +20,9 @@ retention. This file holds how to read it.
   does not hold without the notice the law requires, a completed switch) and move to ended. Each term is its own case, so
   a contract renewed by default twice stands in the remainder twice. The effective date of a notice holds nothing: "not renewed" and
   "renewed after a protective notice" are both decisions, and the date moves only the split of the numerator.
-- **The unit is the case, not the account.** An account with two contracts on different dates contributes two cases, and
-  two cases on one buying unit stand beside the metric as the sign of unaligned end dates.
+- **Count renewal cases.** Two independently renewable contracts contribute two cases
+  even on the same date. If one buying unit has several cases, check the contract IDs,
+  notice terms and whether an amendment actually needs a separate decision.
 - **The form matches the decided-close share in `subscription-retention`,** and the units differ: a recovery case is
   the neighbor's, a renewal case is this skill's, and a contract paid by card with an account manager contributes to each
   once, on different events.

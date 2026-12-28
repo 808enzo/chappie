@@ -73,8 +73,8 @@ sets one, such as New York's General Obligations Law § 5-903. A row with its ow
 
 **Entitlement.** What the contract entitles the customer to use: seats, usage volume, modules.
 
-**Co-term.** Aligning an amendment's end date with the live contract's end date, so that one buying unit has one decision
-point.
+**Co-term.** Aligning an amendment's end date with the live contract's end date. Check
+whether the amendment shares the renewal decision. Matching dates alone do not merge cases.
 
 **True-up.** An invoice for use past the entitlement, under a clause that provides for one.
 
