@@ -178,9 +178,11 @@ of these is covered by an old record, and a new request goes only where a messag
 (step 6). An address obtained from somebody other than the person gets a record whose source says so and
 a first message that states where the address came from (GDPR Article 14(3)(b) for the notice;
 `b2b-lifecycle` writes that first message). The notice is a duty, not a basis, and the basis follows the
-source, not the handover. For Canada, check who published the address conspicuously or disclosed
-it to the sender, the absence of a statement refusing unsolicited commercial messages and the
-message's relevance to the recipient's business role or duties (section 10(9)(b) and (c)).
+source, not the handover. For Canada, verify that the recipient conspicuously published the
+address, arranged for that publication or disclosed it to the relevant sending party. Check
+that they did not indicate that they refuse unsolicited commercial messages and that the
+message relates to their business role or duties (section 10(9)(b) and (c)). Save evidence
+for every condition. If a check fails or the evidence is missing, do not rely on that ground.
 A colleague named by a champion disclosed nothing, carries no
 implied basis there, and gets one message under the referral of the edge cases or waits for express
 consent; in the EU and the UK the recipient type and the member state's text decide, and `b2b-lifecycle`
@@ -257,8 +259,9 @@ The legal rows carry their sources and the people they do not bind in `legal-reg
   a referral (Electronic Commerce Protection Regulations, section 4(1)); the record says "referral" as
   its source with the referrer's name, and the second message needs a basis of its own.
 - **A B2B contact.** A corporate subscriber in the UK needs neither consent nor a soft opt-in for email;
-  an individual subscriber does. In Canada a published or disclosed address gives an implied basis while
-  the message is relevant to the person's role. In the EU the member state decides for legal persons. The
+  an individual subscriber does. In Canada, apply all the checks in step 7. A role match cannot
+  override a refusal or establish who published or disclosed the address. Hold the message if
+  the basis is unverified. In the EU the member state decides for legal persons. The
   record holds the recipient type as a field, because it changes the basis (`b2b-lifecycle` keeps the
   field on the contact).
 - **A bot took the address.** Disclosure that the person is talking to a bot is not consent to anything
