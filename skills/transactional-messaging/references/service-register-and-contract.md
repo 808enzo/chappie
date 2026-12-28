@@ -159,11 +159,9 @@ an agreement to buy or as permission to send a promotion.
 
 **Where the class of a send gets checked: two moments.** At the release of a template version, the
 version records the class of every block, and a service row may reference only a version whose blocks are
-all service. At the send, the sending layer reads the class of the row and the class of the version; for
-a service row pointed at a version that is not all service, it sends the newest released service version
-instead and raises an alert to the row's owner. Do not let the class check block a required message: a
-blocked confirmation is a missed obligation incurred to protect an exemption, and sending a service
-version protects both.
+all service. At send time, check both the row and the rendered version. If any block fails
+the service check, alert the row's owner and look for a compliant replacement immediately.
+Keep the original deadline.
 
 The version it falls back to has to carry the current record, and you settle that before the fallback
 is ever needed. The content the record consists of (items, prices, charges, delivery terms, cancellation
@@ -172,11 +170,14 @@ system of record and from the current terms, never typed into a version: then ev
 service version renders today's record, and an older version differs in wording and layout only. Where
 a version does carry typed-in required content, its release records the date of that content, and the
 version leaves the fallback set the day the content changes (`email-design` keeps the version registry).
-The fallback picks the newest released service version still in the set. With none, the sending layer
-holds the send inside the row's deadline and alerts the owner with that deadline; at the deadline it
-sends the newest released service version anyway and sends a corrected record, same reference, marked as
-replacing the earlier one, once a current version is released. A wrong record is corrected by a second
-send; a missing one is a chase and a missed obligation both.
+Pick the newest released service version that still passes every check for this recipient,
+including current terms, sender details and any required opt-out. If none qualifies, hold the
+send and alert the owner with the reason and original deadline. Check another permitted route
+immediately (`deadline-channel-and-failover.md`, step 4). Verify its content and delivery
+requirements too. If no route qualifies, keep the send on hold even at the deadline. Escalate
+a missed required notice immediately to the obligation owner under `program-audit-and-ops`.
+Record the miss even if you deliver a valid notice later. If an incorrect version already went
+out, send a verified correction under the same reference, marked as replacing the earlier one.
 
 **9. Give every row an owner, a version and a test path.** The owner answers for the row. For a required
 row that is whoever answers for the obligation (`program-audit-and-ops`), who need not sit in marketing.
