@@ -49,7 +49,7 @@ lists every source with its date at the end. This is not legal advice.
   Florida § 501.616(6) bars covered commercial telephone solicitation calls "before
   8 a.m. or after 8 p.m. local time in the called person’s time zone". Check the separate
   limit on calls about the same subject and the identification requirements in (6) and (7).
-  Where both windows apply, a call at 20:30 is too late.
+  In a made-up example where both windows apply, a call at 20:30 is too late.
   **Who this does not bind:** these phone windows do not set email or push hours.
   A federal exclusion does not establish a state exclusion. Verify state definitions
   and exceptions before applying a call rule to a text. Time alone never authorizes contact.

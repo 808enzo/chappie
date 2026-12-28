@@ -93,7 +93,9 @@ morning is dropped rather than held (`collisions-and-enforcement.md`, step 2). F
 contacts verify the recipient's local time, the federal definition, state coverage,
 do-not-call rules and channel restrictions separately in `legal-regimes.md`. Use the
 intersection of applicable windows and your own policy. Hold marketing if the time zone,
-scope or permission is unknown.
+scope or permission is unknown. To set your own quiet hours, compare activity by local
+time for the same channel and audience over complete planning cycles. Keep the existing
+restriction until the owner agrees on a window within the applicable limits.
 
 **5. Name what is exempt, and where the exemption ends.** Exempt what the person is waiting for as
 a consequence of their own action. The boundary: the moment a promotional block goes into a
@@ -122,9 +124,10 @@ afterward.
 
 ## Edge cases
 
-- **The time zone is unknown.** Use the zone of the country or region. With neither, narrow the
-  window to the intersection of the working day across the zones in your base. Sending to find out
-  is not the method.
+- **The time zone is unknown.** Check the person's stated zone or a verified location
+  that maps to one zone on the send date. A country spanning several zones is insufficient.
+  Hold marketing until the zone is clear and recheck step 4 before sending. Drop expired
+  messages. Escalate a required notice if the deadline is at risk.
 - **The person chose their own frequency.** Their choice outranks the cap when it is lower, and
   does not lift the cap when it is higher. Collecting that preference belongs to
   `consent-and-preferences`.
@@ -220,8 +223,8 @@ assignment and review.
 
 **When the data is too little.** Less than one full load window in the contact log is too little:
 the 30-day window is the starting point under Thresholds and timings in `contact-load-inventory.md`.
-The procedure then returns no cap, only the register of sending streams and the count of systems
-that send, both of which you can deliver on day one. Count forward from the day the log starts and
-do not rebuild the past from campaign reports, which count sends rather than people. In this worked
+Return no numerical cap. Use the first review in `contact-load-inventory.md`: list the
+streams, systems, dates covered, existing limits and promises, gaps, sources, owners and
+next checks. Count from the first reliable day in the contact log. In this worked
 example, a log that starts on 2026-09-01 gives the first load window on 2026-09-30; read the knee
 once the observation period closes on 2026-10-15.
