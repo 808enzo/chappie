@@ -90,9 +90,11 @@ obligations, take the deadline from the obligation itself.
 - **Exit rows, from `b2b-retention`.** The confirmation of a notice of non-renewal with its effective
   date; the window for exporting data; the date of deletion; the end of access.
 
-For each row, check the rule and its scope in `legal-regimes.md` in `subscription-retention`
-or `b2b-retention`. Use the source address and date opened for that document. Use the date
-at the top of Sources only when the entry gives none.
+For legal and card network rules, check `legal-regimes.md` in `subscription-retention` or
+`b2b-retention` for scope, source and date opened. Use the date at the top of Sources only
+when the entry gives none. Check the signed contract for its notice requirements. For invoice
+reminders, check the non-payment class and timing in `b2b-retention`'s `invoice-collection.md`
+and the agreed collection policy.
 
 **5. Trigger a row one of two ways: by a state change, or by a promise timer.** Access, confirmation and
 progress fire on a state change. Some exceptions arrive as events too: a failed payment, a failed
