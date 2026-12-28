@@ -45,22 +45,34 @@ says the address itself is the reason. Only the silent one
 is a candidate for a win-back, and treating all three as one segment is how a program mails
 somebody who told it to stop.
 
-**3. Derive the silence threshold from your own purchase cycle.** The construction: **two median
-interpurchase intervals with no reaction and no purchase.** Somebody who has missed two of their
-own cycles rarely returns in the third.
+**3. Set a provisional cutoff for silence.** For a category with repeat purchases, start with
+two median interpurchase intervals without a purchase or a genuine response. Count from the
+most recent purchase or verified response, whichever came last. If neither
+exists, record the missing history and review that group separately. Confirm that messages
+actually arrived. A delivery failure or a refusal takes you back to step 2.
 
-The number comes out of your data and moves with the category, which is the point. A fixed figure
-borrowed from elsewhere cuts off living customers in any category that buys slowly: where people
-buy once a year, a threshold set for a category that buys monthly falls due months before anybody
-would expect a second purchase. Where you have no purchase history at all, use the interval
-between reactions instead and say that is what you did.
+Use the median gap between successive completed purchases by the same person in comparable
+category cohorts. Include every sales channel, exclude fully reversed orders and use cohorts
+observed through the same follow-up period. With no purchase history, use gaps between verified
+responses instead and label the substitution. If you have neither set of gaps, leave the
+cutoff open.
 
-A person in a control group receives nothing and so reacts to nothing. Their silence is the test's,
-not theirs: the threshold does not run for them while they are in the control, and they keep the
-state they had on the day of assignment (`experiments-and-holdouts`).
+The multiplier of two gives a customer another cycle after a missed purchase. It is a starting
+choice. Before adopting it, set a follow-up period and agree how many late returns the team can
+afford to miss as a share of the people reaching the cutoff. For each candidate cutoff, divide
+the number who purchased or responded during that follow-up by all who reached the cutoff
+with complete follow-up. Use one observation per person, starting at their first qualifying
+gap in the period under review. Compare like seasons and contact
+policies. Choose the shortest tested cutoff within the agreed limit. With no limit, no eligible
+people or no acceptable cutoff, report the counts and leave removal pending.
 
-**4. Run the win-back before deletion, not instead of it.** The sequence itself belongs to
-`lapse-and-winback`. Two requirements come from the base side and belong here:
+Pause the silence clock during a holdout. Exclude that time from calibration and preserve the
+state at assignment (`experiments-and-holdouts`). Process refusals and expired permissions
+immediately, even in a holdout.
+
+**4. Fit any win-back inside the active period.** The sequence itself belongs to
+`lapse-and-winback`. Recheck the basis and the active cutoff before each send. If no eligible
+time remains, skip the attempt. Two requirements come from the base side and belong here:
 
 - **It has an end.** A sequence with no end turns the silent group into a permanent segment nobody
   removes, and it distorts every denominator while it sits there.
@@ -79,8 +91,9 @@ what makes step 4 affordable.
 deleted the fact that they unsubscribed, and the next intake writes them back in as new. No single
 step in that sequence looks like a mistake, which is why it survives review.
 
-**6. Name the return event.** A record returns to the active base by itself, on a named event: a
-purchase, an account login, a contact left, a reply in any channel. The return does not reset the
+**6. Name the return event.** A purchase, login, new contact or reply can bring a parked record
+back for review. Recheck reachability, the basis for this channel and purpose, and every refusal
+before restoring eligibility. A return does not override a withdrawal. The return does not reset the
 history. The person is not a new customer, and their earlier purchases stay theirs, which matters
 the first time a report counts them.
 
@@ -94,8 +107,8 @@ own send history.
 
 ## Thresholds and timings
 
-- **The silence threshold is two median interpurchase intervals** (step 3), computed on your own
-  data and revisited when the category or the composition of the base changes.
+- **Start with two median interpurchase intervals** for repeat purchases (step 3). Test the
+  multiplier against late returns and revisit it when the category or the mix of people changes.
 - **Clean at least once per planning period.** Rare cleaning accumulates dead records, and then the
   first big cleanup looks like the base collapsing and frightens people more than it should.
 - **A spike in the volume being cleaned is a signal about intake, not a success.** Records that
@@ -112,10 +125,9 @@ own send history.
 - **The person is owed something.** An open order, unspent points, a live warranty. They leave the
   active base, and the record does not go anywhere: you cannot delete an obligation by deleting the
   person who holds it.
-- **A seasonal category.** People buy once a year, so two intervals is two years. The rule from step
-  3 still holds and gets expensive in storage. The honest trade is to keep the record and remove it
-  from the active base earlier, rather than shortening the threshold and cutting off people who were
-  going to come back.
+- **A seasonal category.** At one purchase a year, two intervals span two years. Compare like
+  seasons before changing the cutoff in step 3. Decide how long you can retain the record
+  separately from whether the person is eligible for contact.
 - **Reactions yes, purchases no, for years.** Somebody reads and never buys. This is not a decay
   case: they are reachable and the basis holds. It is a question about what you send them.
 - **Manual cleaning erases reporting history too.** In some systems a manual delete removes the

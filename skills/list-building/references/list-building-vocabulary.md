@@ -30,9 +30,9 @@ obligations, and the evidence of a consent or a refusal. Its retention is set by
 collected the data for. A refusal is kept without a time limit and outlives the record it sits on,
 because deleting the refusal is how you mail somebody after they asked you to stop.
 
-**Return event.** The named action that brings a record back into the active base by itself: a
-purchase, an account login, a contact left, a reply. Returning does not make the person new, and
-their earlier history stays attached.
+**Return event.** A named action that triggers a fresh eligibility check on a parked record:
+a purchase, login, new contact or reply. Keep the person's history and any withdrawals.
+Apply `base-maintenance.md`, step 6 before restoring the record to the active base.
 
 ## Where records come from
 
@@ -93,9 +93,10 @@ the three states a win-back applies to.
 **Refused.** Unsubscribed, complained, or withdrew consent. You do not reactivate them, and you
 keep the state without a time limit.
 
-**Silence threshold.** The length of silence after which a record leaves the active base. Derived as
-two median interpurchase intervals in your own data, so that it moves with the category rather than
-being carried in from one.
+**Silence threshold.** The length of silence after which a record leaves the active base.
+For repeat purchases, start with two median interpurchase intervals without a purchase or
+a verified response. Test the multiplier on late returns before using it for removal
+(`base-maintenance.md`, step 3). The cutoff does not authorize deletion.
 
 ## Seams with neighbors
 

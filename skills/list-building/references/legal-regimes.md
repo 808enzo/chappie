@@ -23,24 +23,29 @@ does not bind, and lists every source at the end. This is not legal advice.
   too, and it answers this question rather than the question of whether you may send: it confirms
   the address belongs to the person who agreed, and none of the four regimes requires it. **Who
   this does not bind:** a message sent on no basis at all, which no record rescues after the fact.
-- **How long a basis lives.** The clock runs from the event, not from the regime. In Canada implied
-  consent lasts two years from a purchase, a rental, an accepted business proposal or a written
-  contract, and six months from an inquiry or an application, so a base of inquiries ages four
-  times faster than a base of buyers. Two bases of identical size can therefore hold very different
-  amounts of remaining basis, and you can see that only if you stored the event and its date with
-  the contact. **Who this does not bind:** express consent, which does not expire and ends only
-  with an unsubscribe.
-- **How a withdrawal works.** In the US you honor an opt-out within ten business days, and the
-  mechanism has to keep working for at least thirty days after the message went out. Canada sets
-  the same ten business days for acting on the request, and its own period for how long the
-  unsubscribe mechanism stays live: check that second number at the source before you set a link
-  to expire. This is why a refusal outlives the record it belongs to: delete the
-  person and you have deleted the fact that they refused. **Who this does not bind:** service
-  messages that carry no marketing, which stand on their own footing.
+- **How long a basis lives.** For an existing business relationship in Canada, store the
+  qualifying event and its date. CASL section 10(10) includes qualifying purchases and leases
+  within two years and qualifying inquiries or applications within six months before the send.
+  For a written contract under paragraph (d), check its subject and whether it is "currently in
+  existence or expired within" the two-year period. Do not start that clock at signature.
+  Verify all conditions and withdrawals with `consent-and-preferences` before selecting anyone.
+  **Who this does not bind:** express consent and other grounds with their own conditions.
+- **How a withdrawal works.** Suppress covered sends immediately. For US commercial email,
+  measure the ten-business-day limit from receipt of the request and keep the mechanism working
+  for at least thirty days after the send (15 USC 7704(a)(3) and (4)). In Canada give effect
+  "without delay" and within ten business days of the recipient sending the request. Require
+  no payment or further action. Keep the address or page valid for at least sixty days after
+  the message (CASL section 11). When migrating, test each old route through the deadline for
+  its last covered send. Preserve the suppression when you remove the active record.
+  **Who this does not bind:** messages outside the respective rules. A Canadian message covered
+  only by the consent exception in section 6(6) still needs the unsubscribe mechanism.
 
 ## Sources
 
-**Sources, each opened 2026-09-07.**
+**Sources, opened 2026-09-07 unless noted.**
+
+- Parliament of Canada, S.C. 2010, c. 23, sections 6, 10 and 11, as enacted, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4
+- US House of Representatives, 15 USC 7704(a)(3) and (4), opened 2026-12-28: https://uscode.house.gov/us/usc/t15/s7704/
 
 - FTC, *CAN-SPAM Act: A Compliance Guide for Business*:
   https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
