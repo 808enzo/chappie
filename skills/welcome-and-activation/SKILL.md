@@ -53,9 +53,9 @@ task does not need.
 
 Two more, specific to this skill:
 
-- **Never say how many messages a welcome series should hold.** The count follows from the window
-  and the spacing, and both are computed from the reader's own data. A count quoted on its own is
-  somebody else's purchase cycle wearing your brand.
+- **Never prescribe a standard number of welcome messages.** To find how many fit, read
+  `references/entry-and-series-design.md`. Use the person's welcome window, the interval between
+  regular messages and the date of the first regular send.
 - **A running series is not a setting you can change for the people already inside it.** Two
   decisions belong before the first send: the skip condition on each touch, and what a second
   arrival does. Adding either later leaves everybody currently mid-series on the old behavior until
@@ -127,7 +127,7 @@ Four seams get crossed by accident. Each is spelled out under "Seams with neighb
 
 | File | Type | What is in it |
 |---|---|---|
-| `references/entry-and-series-design.md` | mechanic | Listing entry points without merging them, writing down the promise before writing the first touch, naming one target action, computing the window from your own median time to first purchase, deriving touch count and spacing from the window rather than choosing them, a send condition and a skip condition on every touch, the collision with the regular program, and the manual walk through every branch before launch |
+| `references/entry-and-series-design.md` | mechanic | Listing entry points without merging them, writing down the promise before writing the first touch, naming one target action, computing the window from your own median time to first purchase, counting the touches that fit at the regular program's spacing, a send condition and a skip condition on every touch, the collision with the regular program, and the manual walk through every branch before launch |
 | `references/activation-and-first-value.md` | mechanic | Where activation applies and where it does not, qualitative before quantitative, splitting by the job somebody arrived with, writing candidate events as "X actions in Y days", the two-sided criterion and the reach that pick one, finding the setup step in front of it, placing touches at drop points rather than on a calendar, building around the single most common path, and proving causation with a test |
 | `references/exit-break-and-second-entry.md` | mechanic | The four outcomes and an address for each, breaking the series on the target action, why the break is checked before the send and not at assembly, addressed handover at the end of the window, second entry decided by the record's state rather than by the flow, and the two limits on replaying a series |
 | `references/welcome-vocabulary.md` | definition | The terms all three mechanics assume: arrival, entry point, promise, welcome series, touch, send and skip conditions, target action, window, arrival cohort, silent loss, break, handover, second entry, activation, the two-sided criterion, setup step, first value; the full seams with neighbors |

@@ -68,16 +68,16 @@ comes out shorter still, and the error runs in the direction that hides itself. 
 few purchases for a median at all, take the longest run you hold, mark the window as provisional in
 the specification, and recompute once you have two full purchase cycles.
 
-**5. Derive the touch count and the spacing from the window, in that order.** A series is not "three
-emails". It is as many touches as fit in the window at a spacing you can defend, and the spacing is
-set by **the regular program that starts afterwards**: no tighter inside the series than what the
-person will receive once it ends.
+**5. Set the minimum gap, then count the touches that fit.** Use the interval between regular
+messages for this person. Compare frequencies over the same period: switching from daily to weekly
+takes you from seven messages a week to one. The frequency falls to one seventh of its former
+value, while the gap grows from one day to seven.
 
-The reason is expectation, not volume. A daily series in front of a weekly program teaches somebody
-to expect a message a day; when the series ends the frequency drops fourfold and reads as having
-been dropped. The same effect runs the other way: a series spaced wider than the regular program
-fits fewer touches than you sized the window for, and the regular program reaches the person before
-the series has finished.
+Start with the first eligible touch. For each additional touch, leave at least one regular interval
+after the previous touch and at least one before the first regular send. Count only dates inside
+the welcome window. The first regular send belongs to the regular program. If its date or the
+interval is unknown, get the sending plan before you promise a count. If even the first touch
+conflicts with the regular send, resolve the collision in step 7 before scheduling either.
 
 **6. Put a send condition and a skip condition on every touch.** The send condition says which state
 lets the touch go. The skip condition says which state makes it not go while the series continues.
@@ -106,13 +106,12 @@ first touch**, and confirm that nothing else arrived.
   capture point confirms the address, it fires on the confirmation; where it does not, on the basis.
   No figure is needed here, because it is an ordering rule, and it is what keeps a series off an
   address that does not belong to the person who typed it.
-- **Spacing is no tighter than the frequency of the regular program** (step 5), computed from your
-  own sending plan and not chosen by hand.
+- **Keep the minimum gap** from step 5 when a send moves or a touch is skipped. Check both
+  adjacent gaps again.
 - **The length of the series is the window** (step 4), computed from your own median time to first
   purchase.
-- **The touch count is derived**: the window divided by the spacing. If that gives one touch, the
-  window is shorter than the spacing, which says the regular program is too infrequent for this
-  category, not that the series should hold one message.
+- **The count is a ceiling.** If only the first touch fits, keep it and drop the follow-ups.
+  Stop the series as soon as the person completes the target action, even if more dates fit.
 
 ## Edge cases
 
