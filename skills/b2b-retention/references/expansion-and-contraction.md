@@ -22,7 +22,7 @@ customer's request to add or to reduce; the part proposed and not bought, from t
 
 ## Exit conditions
 
-The amendment closes as signed, with the live contract's end date as its own; as folded into the renewal proposal; as
+The amendment closes as signed, with the agreed dates and renewal rights; as folded into the renewal proposal; as
 sent on to `b2b-lifecycle` as a new deal; as declined with a code; or as deferred to a date, with a timer. You update the
 contract register and the plan on the day of the signature.
 
@@ -40,13 +40,15 @@ last case the expansion goes into the renewal proposal (`renewal-case.md`, step 
 keeping its plan adds to the revenue a non-renewal would take.
 
 **3. Align the end date.** Where the terms allow, give an amendment the live contract's
-end date and renewal decision. Keep independently renewable contracts separate. The
-amendment's first term is shorter than a full one, and its price for the remainder follows the
+end date and renewal decision. Keep independently renewable contracts separate. For a
+co-termed addition inside the term, the price for the remainder follows the
 contract's rule; under daily proration it is the annual price × the days remaining / the days in the term. A change in the
-number of seats does not change the end date. Inside a renewal case's window, from its opening date to its decision point,
-sign no separate amendment: it folds into the renewal proposal. The exception is use already at a hard limit (step 6): an
-amendment the customer asks for there is signed co-termed at once and becomes the baseline of the renewal proposal, since
-otherwise the customer waits at the limit for the whole window. Start the conversation about expansion when the
+number of seats alone does not establish a new end date. From case opening to the decision
+point, fold the change into the renewal proposal where the terms allow. At a hard limit
+(step 6), take a requested change to the authorized parties immediately. If they approve
+an amendment, use its signed terms in the proposal. Preserve any separate dates and
+renewal rights. If approval is pending, record the next step without promising a change.
+Start the conversation about expansion when the
 projected date on which use reaches the entitlement (current use carried forward at its own growth over the last period)
 is closer than the customer's approval time on the original deal; otherwise the customer reaches the limit before it can
 buy.
@@ -57,7 +59,8 @@ champion's authority is the economic buyer's decision, and a signature from a ro
 over the invoice (the class "disputed", `invoice-collection.md`, step 1).
 
 **5. Record it on the day of the signature.** The entitlement and the invoice schedule go into the contract register, with
-the end date unchanged; a new outcome goes into the plan with its milestones (`success-plan-and-qbr.md`, step 3).
+the agreed end date and any separate decision point. Add a new outcome and its milestones
+to the plan (`success-plan-and-qbr.md`, step 3).
 
 **6. Handle use past the entitlement.** On a contract with a true-up clause, notify the customer before the true-up
 invoice, at least the customer's approval time on the original deal ahead of the invoice date, with the usage data. A
@@ -80,9 +83,9 @@ the plan (`success-plan-and-qbr.md`, step 3) comes before the contraction shows 
 
 | Quantity | Where it comes from | Class |
 |---|---|---|
-| End date of an amendment | the end date of the live contract | 4 |
+| End date of an amendment | the signed terms; use the live contract's date only when agreed | 4 |
 | Price of an amendment's first term | the contract's rule; under daily proration, the annual price × the days remaining / the days in the term | 3 |
-| Window in which an amendment folds into the renewal | from the renewal case's opening date to its decision point; an amendment asked for at a hard limit is signed at once and becomes the proposal's baseline | 4 |
+| Window in which an amendment folds into the renewal | case opening to decision point where the terms allow; at a hard limit follow step 3 for approval and separate dates | 4 |
 | Start of the conversation about expansion | the projected date of reaching the entitlement is closer than the customer's approval time on the original deal | 4 |
 | Notice before a true-up invoice | at least the customer's approval time on the original deal ahead of the invoice date | 4 |
 | Contraction inside the term | the contract | 4 |

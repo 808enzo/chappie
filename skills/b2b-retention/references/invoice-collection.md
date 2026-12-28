@@ -73,7 +73,8 @@ inquiries.
 
 **6. Close on the ceiling.** When the ceiling passes with neither payment nor settlement, terminate under the contract, or
 extend the cure period in writing with a new ceiling, recorded as a decision with a date; no case is left without a
-ceiling. Record the effective termination date and "non-payment" on the affected contract.
+ceiling. If extended, keep the case open to the new ceiling. Only on termination record
+the effective date and "non-payment" on the affected contract.
 Check the other contracts before declaring the account gone. Only for a lost account
 consider `lapse-and-winback`'s return attempt, subject to eligibility. Its first message
 explains the way back with the debt settled.
@@ -105,8 +106,9 @@ messages; interest and compensation, charged or not. The lines beside the contro
 - **The renewal invoice of a contract renewed by default.** Class "disputed", with the reason "we did not renew": the
   account manager seeks the decision (`renewal-case.md`, step 9), and collection on the dispute stands.
 - **A partial payment.** The case runs on the balance, and the ceiling does not move.
-- **A payment after termination.** A new contract, or a reinstatement by agreement; the case does not reopen, and the
-  account gets a return on its record.
+- **A payment after termination.** Apply it to the debt. Keep the old case closed. Check for
+  an agreed reinstatement or a new contract before recording resumed service. Record an
+  account return only when service resumes after the whole account had left.
 - **A public buyer.** In the European Union, payment periods for public authorities have an article of their own in the
   Directive (Article 4), which was not opened here and is left to you with the national law. In the United Kingdom, an
   agreed payment day later than the relevant 30-day period gives way to that period when the purchaser is a public

@@ -14,16 +14,17 @@ account that left is `lapse-and-winback`'s.
 
 ## Entry conditions
 
-For a first review, reconcile billing with signed contracts and amendments. Return a row for
+First reconcile billing with signed contracts and amendments. Return a row for
 each contract term and a separate deadline for each independent exit right:
-`account and buying unit | contract and term | account manager | customer contact and economic buyer | renewal class | end date | notice method and deadline | decision point | next action, owner and date`.
+`account and buying unit | contract and term | account manager | customer contact and economic buyer | renewal class | end date | notice method and deadline | decision point | next step, doer and date`.
 Include the clause and any reseller deadline. Distinguish receipt from dispatch. For receipt,
 allow time for delivery and retain proof. A planned send date cannot establish timely receipt.
 
-If terms are missing, ask the contract owner for the signed version, amendments and proof of
-service. Name the next check and escalate any approaching or possibly missed deadline now.
-Do not invent a date, infer a renewal from an invoice or send a notice on the strength of a
-review. With a single case, report the facts and next step. Do not infer a usual risk level.
+If terms are missing, have the account manager request the signed version, amendments
+and proof of service from the people who keep those records. Name the next check and
+escalate any approaching or possibly missed deadline now. Do not invent a date, infer a
+renewal from an invoice or send a notice based on this check alone. With a single case,
+report the facts and next step. Do not infer a usual risk level.
 Revisit when the missing evidence arrives and before the earliest applicable deadline.
 
 A live contract held by an account manager, billed by invoice (the billing method stands in the register, step 1; a
@@ -237,7 +238,7 @@ beside it come from this record and from nothing else.
   written extension with a price and end date, such as a bridge order the buyer's rules
   allow. Without one, end ordinary access at term end subject to the transition and retrieval
   checks in steps 8 and 10. A new procurement is a deal in `b2b-lifecycle`'s procurement window, and a contract won
-  after the case ended is recorded as a return.
+  after the case ended counts as an account return only if the account had left.
 - **The customer acquired mid-term.** The contract follows its assignment clause, and the opening date moves earlier: the
   new economic buyer has a different approval time and no record of it.
 - **The economic buyer left during the case.** Covering the role is the account manager's step with a date
@@ -265,7 +266,8 @@ not hold against the customer. Remedy: the class "renewed by default" with a con
 the date and method of service in the register.
 
 **A holdover that never ends.** The sign: contracts past their end date still "active"; holdover revenue with no invoices.
-Remedy: a written extension with a ceiling, or the end of access under the contract.
+Remedy: check for a written extension with a ceiling and the separate duties in steps 8
+and 10 before ending access under the contract.
 
 **The concession as the save.** The sign: concessions cluster in cases with a protective notice; protective notices arrive
 earlier every year, because customers have learned the pause. Remedy: one alternative per reason; the concession is
