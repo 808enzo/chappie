@@ -38,8 +38,10 @@ resolve, which is what keeps this line from becoming the flag share that `SKILL.
 
 - **The window.** The period is read once the longest propagation deadline that applies has passed, so
   that every instruction with a receipt inside the period is logged; an instruction logged later with a
-  receipt inside a period already read reopens that period once, and the reading is written again with
-  the date.
+  receipt inside a period already read reopens it. Keep the receipt date for grouping and use the
+  start required by each rule for its deadline. If the start is missing, show affected instructions
+  and sends separately as unverified. Keep the reading provisional. When evidence arrives, recheck
+  affected sends, reopen any affected periods and date the correction.
 
 ## How the two lines are reported
 

@@ -39,7 +39,9 @@ is that plus the basis type, the scope and the lifetime.
 
 **Instruction.** One recorded choice by the person after the basis exists, about one scope: a message
 type on or off, a frequency, a channel, a pause with an end date, a withdrawal, or an objection. It has a
-route, a scope, a timestamp and a deadline. The unit of `preference-center-and-unsubscribe.md`.
+route, a scope, separate send and receipt times, and a deadline for each applicable rule.
+Keep each system's application time. A missing start leaves the deadline unverified.
+The instruction is the unit of `preference-center-and-unsubscribe.md`.
 
 **Purpose.** One reason the program holds or uses personal data other than to send a message: selecting,
 predicting, personalizing, testing, measuring, exporting, keeping. It has the data it reads, a basis by

@@ -282,7 +282,10 @@ of `lawful-basis-and-collection.md`, step 2, and apply no rule. This is not lega
   or complaint or is otherwise solicited" by the recipient. Verify its scope separately.
   Section 6(6) removes only the consent requirement for messages that serve solely a listed purpose.
   Examples include a requested quote, facilitating or confirming a previously agreed transaction,
-  a recall, factual account information and delivery of an existing entitlement. Check (e) for a
+  a recall about a product the recipient uses, used or bought, and delivery of an existing
+  entitlement. Under (d), verify an ongoing subscription, membership, account, loan or similar
+  relationship and limit the notice to facts about that relationship or the qualifying ongoing
+  use or purchase. An old account number alone does not qualify. Check (e) for a
   current employment relationship or benefit plan and (g) for a prescribed purpose. If relying
   on 6(6), keep identification, contact information and the unsubscribe mechanism with both
   deadlines in section 11. For a requested quote keep these protections pending confirmation

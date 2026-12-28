@@ -80,8 +80,11 @@ and marketing in separate categories so that switching one off does not switch o
 - a browser signal about sale and sharing (the GPC): an instruction with the scope "sale and sharing",
   not an email withdrawal, read in `processing-beyond-sending.md`, step 7.
 
-Every route writes one instruction object: person, route, scope, timestamp, the wording the person saw
-or said. A route that writes to a store of its own, the text provider's own opt-out list, the sales
+Every route writes one instruction object: person, route, scope and the wording the person saw
+or said. Record separately when the person sent the instruction, when you received it and when
+each system applied it. Keep the time zone and source of each timestamp. If the required start
+is missing, suppress immediately, mark the deadline unverified and retrieve the original record.
+Never substitute a later receipt or import time. A route that writes to a store of its own, the text provider's own opt-out list, the sales
 tool's "do not email" box, is a propagation gap until it is copied into the person-level store; the
 honoring log of step 5 is where it shows.
 
@@ -203,7 +206,8 @@ mail to that provider's users and nobody else. The rest are yours.
 ## Edge cases
 
 - **The request arrives on paper, by phone or in a chat.** The person who receives it logs the request
-  with route "human" and the time of receipt. For covered US calls or texts, apply the route check in
+  with route "human", the receipt time and any evidence of when the person sent it. Preserve an
+  unknown start as unknown under step 2. For covered US calls or texts, apply the route check in
   step 2 before recording a TCPA revocation. If the request qualifies, measure the deadline from
   receipt, not from the time someone finds the note.
 - **An unsubscribe from one address of a merged person.** The scope is the person, not the address, when

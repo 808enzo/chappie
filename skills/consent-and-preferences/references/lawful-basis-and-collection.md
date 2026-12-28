@@ -123,10 +123,11 @@ an open web form, a pop-up, a form filled in by staff, a phone call; do not requ
 was already proven by a code or a sign-in in the same session, or where the person is paying with it
 and the message is the one they asked for. The confirmation message carries the confirmation and nothing
 else: no offer, no second request. In Canada, a message asking for consent is itself a commercial electronic
-message; a confirmation message rests on the person's own request a moment earlier, which is an inquiry
-under section 10(10)(e), so keep it to the confirmation and let counsel say whether your wording is a
-request for consent. Until the person confirms, the row is pending and gets no marketing. One reminder
-inside the confirmation window, then the row stays pending; a pending row is deleted when the window
+message. Do not treat a signup alone as a qualifying inquiry under section 10(10)(e). Check the
+request, wording and basis for the confirmation and separately for any reminder. Hold either
+message if the basis is uncertain. Until the person confirms, the row is pending and gets no
+marketing. Allow at most one permitted reminder inside the confirmation window. The row stays
+pending; a pending row is deleted when the window
 has passed and no other purpose holds the data (an order does), because storage is limited to the
 purpose (Article 5(1)(e)). The step itself, the message and the pending state, is built by
 `onsite-capture` and `list-building`; this step decides where it applies.
@@ -177,9 +178,10 @@ of these is covered by an old record, and a new request goes only where a messag
 (step 6). An address obtained from somebody other than the person gets a record whose source says so and
 a first message that states where the address came from (GDPR Article 14(3)(b) for the notice;
 `b2b-lifecycle` writes that first message). The notice is a duty, not a basis, and the basis follows the
-source, not the handover: a conspicuously published address, or one the person disclosed themselves, a
-card handed over at an event, carries Canada's implied basis while the message is relevant to the
-person's role (section 10(9)(b) and (c)); a colleague named by a champion disclosed nothing, carries no
+source, not the handover. For Canada, check who published the address conspicuously or disclosed
+it to the sender, the absence of a statement refusing unsolicited commercial messages and the
+message's relevance to the recipient's business role or duties (section 10(9)(b) and (c)).
+A colleague named by a champion disclosed nothing, carries no
 implied basis there, and gets one message under the referral of the edge cases or waits for express
 consent; in the EU and the UK the recipient type and the member state's text decide, and `b2b-lifecycle`
 says the same from its side. A bought or scraped list has no basis in any regime opened here: the ICO's
