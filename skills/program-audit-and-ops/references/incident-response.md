@@ -149,9 +149,14 @@ either way, and the log carries a cause class and the check that would have caug
   once for a wrong grant and the privacy owner too if anyone saw another person's data. Give
   the offer owner the record to settle each promise. A copied code alone does not establish
   that the presenter holds a personal offer. Check the original terms and issuance record.
-  Hold a disputed charge and code for review before payment. For a completed payment, reopen
-  the original attempt and track the remedy through confirmation. A correction message alone
-  does not settle a price difference.
+  If the claim is disputed, pause payment and application of the code for that checkout alone.
+  Refer it to the offer owner before payment. Do not reserve or consume a personal code for an
+  unverified claimant. Keep redemption available to the verified holder while the dispute is
+  open. Check eligibility and debit the remaining use in one transaction so two tills cannot
+  spend it twice. If the tills cannot do that, route redemption through one authorized desk.
+  A missing record calls for review, even when the customer can show the promise. For a completed
+  payment, reopen the original attempt and track the remedy through confirmation. A correction
+  message alone does not settle a price difference.
 - **The flow sends into a void.** Selection broke, the audience is empty, no errors anywhere. Only
   an entrance heartbeat catches this one.
 - **Duplication across two systems.** Neither log shows a duplicate, because each system correctly
