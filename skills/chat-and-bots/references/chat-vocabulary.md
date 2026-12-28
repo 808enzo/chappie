@@ -111,8 +111,9 @@ them. Not precedence in `contact-orchestration`, which decides which of two mess
 
 **Transfer.** An issue moving from one agent to another, with a summary.
 
-**Postponed.** Waiting on somebody outside the team, with a return date on which the assignee writes to the
-person.
+**Postponed.** Waiting on somebody outside the team. On the return date the assignee checks
+the dependency and the route, sends an update only if permitted and otherwise logs the block.
+If the wait continues, the assignee sets the next check in either case.
 
 **Closure.** The assignee ending a pass: on the person's confirmation, or when the quiet period has passed
 after an answer. The event a post-conversation survey waits for.

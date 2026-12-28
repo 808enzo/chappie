@@ -111,8 +111,8 @@ the issue needs, such as whether a fix worked, is part of the issue and not a to
 - **Record every transfer on the issue.** As a starting point, read every issue with a second
   transfer; when the volume makes that impossible, sample, and say that you sampled.
 - **Set the quiet period and the settle window** per topic from your own process.
-- **A postponed issue always carries a return date.** Without one, nobody is due to write to the person,
-  and the issue drifts toward the class *stuck*.
+- **A postponed issue always carries a return date.** The date makes the assignee responsible
+  for checking the issue. Send an update only if the route passes step 7.
 - **Staff to the hourly arrivals** measured from your own history, and recompute when the topic mix
   or the hours change.
 
