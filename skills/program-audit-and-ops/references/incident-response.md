@@ -59,6 +59,14 @@ either way, and the log carries a cause class and the check that would have caug
    send or pull the message where the channel allows it. Reporting one missed obligation does not
    by itself warrant pausing the row. Keep permitted sends to other people running unless the fault
    affects them too.
+
+   **For a discount issued in error, stop new grants at the source.** Pause the affected rule,
+   queued grants and retries. Preserve the issuance and redemption records. Keep valid claims
+   redeemable, including promises already sent to the wrong group. If one switch would also
+   cancel existing rights, isolate the faulty input or queue instead. If you cannot separate
+   them, escalate immediately for manual containment and a way to honor existing claims.
+   Do not revoke the codes in bulk.
+
 5. **Size what already went out:** how many people, which ones, what they saw. Do this before the
    correction decision, because the decision follows from the size and the content rather than from
    how bad it feels.
@@ -91,6 +99,12 @@ either way, and the log carries a cause class and the check that would have caug
 9. **Fix it, then confirm recovery on the heartbeat rather than on the absence of errors.** Errors
    also disappear when an object is switched off. Recovery means the object is producing its sign of
    life again at the level you expect.
+
+   Before resuming issuance, test the corrected rule in isolation: an eligible case gets the
+   intended benefit once, an ineligible case gets none, and an existing holder can still redeem.
+   Reconcile queued work against prior grants before replay. After restart, check actual grants,
+   duplicate attempts and redemption failures. If any test fails, keep faulty issuance paused.
+
 10. **Add the two fields the log exists for:** the cause class, and **which check would have caught
     this sooner**. The second field is how an incident puts a new object on the roster, and it is
     one of two routes there. The audit is the other: it finds the objects that never broke loudly
@@ -130,8 +144,14 @@ either way, and the log carries a cause class and the check that would have caug
   to record belong to `consent-and-preferences`; what you have to report, and to whom, is the privacy
   owner's procedure that step three routes to, and this library does not describe it. The duty that
   stays here is capturing who was affected and when.
-- **The error was in a price or a discount.** The correction carries the weight of a promise, and
-  that decision is not made inside marketing. Your job is the record: what went out, to whom, when.
+- **The error was in a price or a discount.** Record the failure window, rule version, affected
+  groups, terms delivered, grants, redemptions and payments. Notify the entitlement owner at
+  once for a wrong grant and the privacy owner too if anyone saw another person's data. Give
+  the offer owner the record to settle each promise. A copied code alone does not establish
+  that the presenter holds a personal offer. Check the original terms and issuance record.
+  Hold a disputed charge and code for review before payment. For a completed payment, reopen
+  the original attempt and track the remedy through confirmation. A correction message alone
+  does not settle a price difference.
 - **The flow sends into a void.** Selection broke, the audience is empty, no errors anywhere. Only
   an entrance heartbeat catches this one.
 - **Duplication across two systems.** Neither log shows a duplicate, because each system correctly

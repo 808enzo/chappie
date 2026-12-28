@@ -46,6 +46,10 @@ keep any one person's records out of summaries and examples, and do not pass the
 task does not need.
 ```
 
+Before you stop a discount or code, read `references/incident-response.md`. Escalate a wrongly
+granted right immediately. Stop faulty issuance and its retries while keeping existing promises
+redeemable. Refer a disputed claim to the offer owner before payment.
+
 ## When to use this
 
 - A flow has gone quiet and you want to know whether that is a fault or a slow week;
