@@ -9,7 +9,7 @@ checked: 2026-09-15
 
 `SKILL.md` names the regimes and what this skill leaves to you. This file quotes each rule in its primary
 source's words, ends it with the people it does not bind, and lists every source it quotes at the end.
-Seven rules, each with the boundary it does not cross. Every quotation comes from a page opened on 2026-09-15.
+See Sources for the date of each rule.
 This is not legal advice.
 
 ## The rules
@@ -37,7 +37,10 @@ This is not legal advice.
   contract as it stands, and it does not vanish either.
   **Who this does not bind:** consumers, for whom § 309 no. 9 and § 312k apply (`subscription-retention`); contracts not
   governed by German law; individually negotiated terms, a question for counsel.
-- **European Union: Data Act, Regulation (EU) 2023/2854, Chapter VI.** Article 2(8): a data processing service "means a
+- **European Union: Data Act, Regulation (EU) 2023/2854, Chapter VI.** Article 1(3)(f)
+  covers providers serving "customers in the Union", "irrespective of their place of
+  establishment". Check where the customer is and what service the provider supplies.
+  Article 2(8): a data processing service "means a
   digital service that is provided to a customer and that enables ubiquitous and on-demand network access to a shared pool
   of configurable, scalable and elastic computing resources". Article 23(a): providers shall remove obstacles that inhibit
   customers from "terminating, after the maximum notice period and the successful completion of the switching process, in
@@ -50,21 +53,32 @@ This is not legal advice.
   shall not exceed two months" (d); "a minimum period for data retrieval of at least 30 calendar days, starting after the
   termination of the transitional period" (g). Article 25(4): where the transitional period is technically unfeasible,
   notice "within 14 working days of the making of the switching request" and an alternative transitional period "which
-  shall not exceed seven months". Article 29(1): "From 12 January 2027, providers of data processing services shall not
+  shall not exceed seven months". Require justification and continuity of service. Separately,
+  Article 25(5) gives the customer "the right to extend the transitional period once". After
+  a successful switch, check the retrieval period and any later agreed date before erasing
+  the data and assets covered by Article 25(2)(h).
+
+  Article 29(1): "From 12 January 2027, providers of data processing services shall not
   impose any switching charges on the customer for the switching process"; until then, reduced charges that "shall not
   exceed the costs incurred by the provider of data processing services that are directly linked to the switching process
-  concerned" (Article 29(2) and (3)). Recital 89: "Nothing in this Regulation prevents a customer from compensating
+  concerned" (Article 29(2) and (3)). Article 2(36) includes the data egress charges for
+  switching to another provider or to the customer's own infrastructure. Separate standard
+  service fees and early termination penalties and check the disclosures before contract
+  entry (Article 29(4)). For ongoing parallel use, Article 34(2) limits egress charges to
+  "passing on egress costs incurred, without exceeding such costs". Recital 89: "Nothing in this Regulation prevents a customer from compensating
   third-party entities for support in the migration process or parties from agreeing on contracts for data processing
   services of a fixed duration, including proportionate early termination penalties to cover the early termination of such
   contracts, in accordance with Union or national law." Article 50: "It shall apply from 12 September 2025." For a renewal
   case, a customer's request to switch runs on its own clock and does not wait for the decision point, and the Regulation
   leaves room for a fixed-term contract with proportionate early termination penalties.
-  **Who this does not bind:** services outside the definition in Article 2(8); non-production versions for testing and
-  evaluation for a limited period, which the whole chapter leaves out (Article 31(2)); services "of which the majority of
-  main features has been custom-built to accommodate the specific needs of an individual customer or where all components
-  have been developed for the purposes of an individual customer", and which are not offered at broad commercial scale, for Article 23(d), Article 29 and Article 30(1) and (3) (Article 31(1)); contracts
-  outside the Union. How the chapter meets a particular term and fee in
-  your contract is a question for counsel.
+  **Who this does not bind:** services outside Article 2(8) or supplied to customers outside
+  the Union. Article 31(2) excludes a limited-term non-production version for testing and
+  evaluation from Chapter VI. Article 31(1) excludes only Article 23(d), Article 29 and
+  Article 30(1) and (3) for a service where the provider built most main features to meet
+  one customer's needs or developed all components for one customer, provided in either case
+  that the provider does not offer it at broad commercial scale through its service catalog.
+  Check which exclusions the provider disclosed before contracting (Article 31(3)). Refer
+  disputed coverage and fees to counsel.
 - **European Union: GDPR, Article 28(3)(g).** The contract with a processor stipulates that the processor, "at the choice of
   the controller, deletes or returns all the personal data to the controller after the end of the provision of services
   relating to processing, and deletes existing copies unless Union or Member State law requires storage of the personal
@@ -114,15 +128,15 @@ This is not legal advice.
 
 ## Sources
 
-**Sources, each opened 2026-09-15.**
+**Sources, opened 2026-09-15 unless noted.**
 
 - New York State Senate, Consolidated Laws of New York, General Obligations Law § 5-903:
   https://www.nysenate.gov/legislation/laws/GOB/5-903
 - Bürgerliches Gesetzbuch § 310: https://www.gesetze-im-internet.de/bgb/__310.html
 - Regulation (EU) 2023/2854 (Data Act), Official Journal text through the Publications Office of the European Union
-  (Articles 2, 23, 25, 29, 31, 50; Recital 89): http://publications.europa.eu/resource/celex/32023R2854
+  (Articles 1, 2, 23, 25, 29, 31, 34, 50; Recital 89), opened 2026-12-28: https://publications.europa.eu/resource/celex/32023R2854
 - Regulation (EU) 2016/679 (GDPR), Official Journal text through the Publications Office of the European Union (Article
-  28): http://publications.europa.eu/resource/celex/32016R0679
+  28(3)(g)), opened 2026-12-28: https://publications.europa.eu/resource/celex/32016R0679
 - Directive 2011/7/EU on combating late payment in commercial transactions, Official Journal text through the Publications
   Office of the European Union (Articles 2, 3, 6, 12): http://publications.europa.eu/resource/celex/32011L0007
 - Late Payment of Commercial Debts (Interest) Act 1998 (sections 1, 2, 4, 5A): https://www.legislation.gov.uk/ukpga/1998/20

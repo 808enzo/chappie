@@ -144,11 +144,26 @@ provision may not hold against the customer, so the register keeps the date and 
 **10. The exit after a non-renewal: data, access, hand-off.** The service rows of `transactional-messaging`: the
 confirmation of the notice with its effective date; the window for exporting data and the date of deletion; the end of
 access. Where you process personal data on the customer's behalf, at the end of the services the data are deleted or
-returned at the customer's choice (GDPR Article 28(3)(g)), with the form and timing set by the data processing agreement.
-For a cloud service in the European Union, the customer's request to switch to another provider runs on its own clock
-under the Data Act (`legal-regimes.md`): a notice period of no more than two months, a transitional period of no more than 30
-calendar days, and data retrieval for at least 30 calendar days after it; none of these waits for the decision point.
-After the effective date the account is gone, with its reason code: the one finite attempt to bring it back is
+returned at the customer's choice (GDPR Article 28(3)(g)), subject to mandatory storage under
+Union or member state law. Check the data processing agreement for the form and timing.
+
+When a customer in the EU requests a switch, check the service and the exclusions in
+`legal-regimes.md` under the Data Act, even if the provider is abroad. Record which duties
+apply. For a covered switch to another provider or to the customer's own infrastructure,
+start from the request, without waiting for the renewal decision point. Track notice, transition,
+any extension and retrieval separately using the table below. Keep service available through
+transition. Record termination on successful completion and preserve retrieval access.
+Check the erasure date and any legal duty to retain data before scheduling deletion. If the
+customer wants only erasure, check termination at the end of the maximum notice period
+under Article 25(2)(c).
+
+Classify each fee by the work it covers. Apply the switching charge limit only where
+Article 29 applies. Include required data export. Check regular service, early termination,
+parallel use and independent migration support separately. If the work and invoice fall on
+opposite sides of the cutoff, record the dates and refer the disputed charge to counsel.
+
+After the effective date, record the reason on this contract. Check for other live contracts
+before marking the account gone. For a lost account the one finite attempt to bring it back is
 `lapse-and-winback`'s, and marketing sends to its contacts follow the basis record (`consent-and-preferences`: in Canada
 the exception covers a written contract within two years).
 
@@ -167,11 +182,11 @@ beside it come from this record and from nothing else.
 | Customer's approval time with no record | a quarter before the decision point, as a starting point; annual contracts with one buying unit; replaced by your own distribution from proposal to signature | 5 |
 | Ceiling of a holdover | the end date of the written extension | 4 |
 | Confirmation of a contract renewed by default | before the payment date of the new term's first invoice | 4 |
-| Personal data at the end of a processor's services | deleted or returned at the controller's choice | 2, GDPR Article 28(3)(g) |
-| Notice period for switching a cloud service in the European Union | no more than two months | 2, Data Act Article 25(2)(d) |
-| Transitional period | no more than 30 calendar days; where that is technically unfeasible, notice within 14 working days and an alternative of no more than seven months | 2, Data Act Article 25(2)(a) and 25(4) |
+| Personal data at the end of a processor's services | delete or return at the controller's choice, subject to mandatory storage under Union or member state law | 2, GDPR Article 28(3)(g) |
+| Notice period for a covered switch by an EU customer | no more than two months | 2, Data Act Article 25(2)(d) |
+| Transitional period | up to 30 calendar days after the maximum notice period; if technically unfeasible, justify and notify within 14 working days of the request, with an alternative of up to seven months. Check for a separate one-time extension by the customer | 2, Data Act Article 25(2)(a), (4) and (5) |
 | Data retrieval after the transitional period | at least 30 calendar days | 2, Data Act Article 25(2)(g) |
-| Switching charges | none from January 12, 2027; until then, no more than the costs directly linked to the switch | 2, Data Act Article 29(1) to (3) |
+| Switching charges under Article 29 | none from January 12, 2027; until then, no more than the costs directly linked to the switch | 2, Data Act Article 29(1) to (3) |
 | Exception from a written contract in Canada | a written contract within two years | 2, through `consent-and-preferences` |
 
 ## Edge cases
@@ -237,6 +252,7 @@ Remedy: a written extension with a ceiling, or the end of access under the contr
 earlier every year, because customers have learned the pause. Remedy: one alternative per reason; the concession is
 `offer-design`'s; a discount for silence is not an instrument.
 
-**Sources for the rules in this file, each opened 2026-09-15.** The addresses stand in `legal-regimes.md`: New York General
-Obligations Law § 5-903; Bürgerliches Gesetzbuch § 310; Regulation (EU) 2023/2854 (Data Act), Articles 25 and 29;
-Regulation (EU) 2016/679, Article 28.
+**Sources for the rules in this file, opened 2026-09-15 unless noted.** See `legal-regimes.md`:
+New York General Obligations Law § 5-903; Bürgerliches Gesetzbuch § 310;
+Regulation (EU) 2023/2854 (Data Act), Articles 1, 2, 25, 29, 31 and 34, opened 2026-12-28;
+Regulation (EU) 2016/679, Article 28(3)(g), opened 2026-12-28.
