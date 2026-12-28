@@ -31,17 +31,23 @@ Where two steps do not depend on each other, take the cheaper one first.
   chance in 2/((n + 1)(n + 2)) of cycles: with twelve cycles, 2 in 182, or 1 in 91. The second half
   of each condition (revenue not rising, volume flat) can only lower that rate for its branch; the
   two branches together can reach up to the sum of the two bands' rates, each for its own n: twice
-  it where both bands have the same n. The rate assumes independent cycles with no trend or season;
-  when you report that the program has entered, give it for the user's own n. In a seasonal
-  program, read each cycle as its ratio to the same period of the previous seasonal cycle, and build
-  the band from the same ratio over earlier cycles (how many ratios the band can hold before they
-  share cycles with the new ones: `metric-definitions`). Keep the band fixed between scheduled
+  it where both bands have the same n. These rank rates assume independent values from the same
+  continuous distribution. State the assumption and the n for each band. If the denominator
+  falls below the smallest in the band, note the change in volume beside the flag.
+- In a seasonal program, divide each cycle's value by the value for the same period one season
+  earlier. Build the band from earlier ratios. If either value is missing or the divisor is zero,
+  leave that ratio out and break the pair. For each new pair, check whether a source cycle
+  appears in more than one ratio across the band and the pair. Even a short band can share a
+  cycle with a later pair. Treat the rates and their sum as approximations: the actual rates
+  can be higher or lower.
+- Keep the band fixed between scheduled
   rebuilds rather than rebuilding it at each cycle's review of the plan, and never rebuild it while
   a flag waits for its second cycle or over a signal's cycles: a band rebuilt every cycle takes in
   the shifted cycles and moves its low edge toward them, so a fall that does not produce a pair at
   once can be caught later or not at all, and a band rebuilt over a signal reads a fall that stays
-  at the signal's level as noise (when to rebuild, and how long the band holds after a signal:
-  `metric-definitions`).
+  at the signal's level as noise. For the next band use only the run from the first cycle of
+  the signal. Wait for eight usable observations and the first review that permits a rebuild
+  (`metric-definitions`). More cycles beyond the same edge do not restart that count.
 - With no band yet (fewer than eight completed cycles that closed before the first cycle you read
   and after the metric's definition, attribution window or method last changed, or, in a seasonal
   program, fewer than eight such ratios to the same period of the previous seasonal cycle), say that

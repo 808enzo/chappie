@@ -159,8 +159,8 @@ the signal rule of `metric-definitions`. The band says whether a fall is more th
 caused it: whether a change you made, such as a new suppression rule, caused the fall stays open
 until a holdout settles it (`experiments-and-holdouts`). The band runs from the lowest to the
 highest of n completed cycles and stays fixed until the next scheduled rebuild; after a signal, it
-stays in force until the cycles from the signal's first cycle on are enough for a band of their own
-(`metric-definitions`). One cycle outside the band is a flag: rule out a measurement, delivery or
+stays in force until you have eight usable observations from the first cycle of the signal
+and the rebuild is due (`metric-definitions`). One cycle outside the band is a flag: rule out a measurement, delivery or
 list cause (steps 1 to 3 of `references/declining-returns.md`) and wait for the next cycle. Two cycles in a row below the low
 edge, both read against the band in force at the first of them, are a signal; with total channel
 revenue not rising, they meet entry condition (a) of `references/declining-returns.md`. A fall from
@@ -168,11 +168,11 @@ wider reach while total channel revenue rose is arithmetic, not
 decline, and two in a row above the high edge with total channel revenue not rising can be a program
 that got smaller. If nothing in the program has changed, one cycle falls below the band by chance in
 1/(n + 1) of cycles, and two in a row in 2/((n + 1)(n + 2)). With twelve cycles, that is 1 in 13 and
-2 in 182, or 1 in 91; counting the high edge as well doubles both. Both rates assume independent
-cycles with no trend or season; in a seasonal program, read each cycle as its ratio to the same
-period of the previous seasonal cycle, against a band of such ratios. State that assumption, and
-work out, for the user's own n, the rate of the rule you act on; with none of the user's cycles in
-hand, give the rule and its formula, not a rate.
+2 in 182, or 1 in 91; counting the high edge as well doubles both. These averages assume
+independent values from the same continuous distribution. Use the actual n. With no history,
+give the rule and formula only. For seasonal email, compare ratios to the same period one
+season earlier against a band of earlier ratios. Shared input periods can make the actual
+rates higher or lower. Label the rates approximate. A missing ratio breaks a pair.
 
 ## Legal regime this skill assumes
 

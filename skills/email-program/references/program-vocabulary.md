@@ -230,7 +230,9 @@ rule of `metric-definitions`: a cycle inside it is noise, one cycle outside it i
 you to rule out a measurement, delivery or list cause (steps 1 to 3 of `declining-returns.md`), and two cycles in a row beyond the same edge,
 both read against the band in force at the first of them, are a signal. With n cycles in the band
 and nothing changed, a flag fires in 2/(n + 1) of cycles and a signal in 4/((n + 1)(n + 2)). With
-twelve cycles, that is 2 in 13 and 4 in 182, about 1 in 45; one edge alone halves both. Both rates
-assume independent cycles with no trend or season; in a seasonal program, read each cycle as its
-ratio to the same period of the previous seasonal cycle (`declining-returns.md`, Entry conditions);
-with none of the user's cycles in hand, give the rule and its formula, not a rate.
+twelve cycles, that is 2 in 13 and 4 in 182, about 1 in 45; one edge alone halves both.
+These averages assume independent values from the same continuous distribution. With no cycles
+in hand, give the rule and formula only. For a seasonal series, compare ratios to the same
+period one season earlier. Ratios can share a cycle, so state that actual rates can fall on
+either side of the estimate. A missing ratio breaks the pair. See `declining-returns.md`,
+Entry conditions, for the low edge and the additional checks on revenue and volume.
