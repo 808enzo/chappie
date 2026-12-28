@@ -131,10 +131,10 @@ Related metrics that share a numerator and differ in the denominator:
 - **Revenue per recipient:** revenue attributed to one send, divided by the people it was delivered
   to.
 - **Revenue per recipient over a period or a program cycle:** revenue attributed to the period's
-  sends, divided by the people who were delivered at least one of them, each counted once. It is
-  neither the single send nor the message: add a send to the same people and it
-  rises while revenue per delivered message falls. `email-program` reads its control metric this
-  way.
+  sends, divided by everyone who received at least one, each person counted once. This is the
+  control metric in `email-program`. At fixed reach, if credited revenue grows more slowly than
+  deliveries, revenue per person rises while revenue per delivered message falls. With unchanged
+  revenue the per-person figure stays flat.
 - **Revenue per delivered message:** the same numerator over delivered messages. Use it when one
   person can receive several messages in the period and you are asking about the message rather
   than the person.
@@ -149,11 +149,9 @@ Related metrics that share a numerator and differ in the denominator:
 - **Denominator:** as above, and it is the whole decision. Name which one you mean before you read
   a trend, and do not change it mid-series.
 
-**Read any of them next to total revenue from the channel.** Alone, the direction is ambiguous:
-every per-recipient and per-message form rises when you send only to your most responsive people
-and falls when you extend reach to the rest of the base, and neither movement is good or bad by
-itself. The pair is what carries meaning, which is why `email-program` reads its control metric
-beside total channel revenue.
+**Read each measure alongside reach and total revenue from the channel.** Removing low-revenue
+recipients can raise the average while the channel earns less. Keep the order credit rule and
+attribution window the same across cycles. Report a rate with a zero denominator as undefined.
 
 ## Share of revenue from the channel
 

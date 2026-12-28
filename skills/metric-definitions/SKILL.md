@@ -57,14 +57,9 @@ Three more, specific to this skill:
   are starting points: eight to twelve periods for a self-baseline, two periods in a row for a
   signal, and one cycle for an investigation or a series break. Each one says, where it appears, how
   to revise it. A round number copied from an article is a hidden benchmark with no source.
-- **A self-baseline comes with its signal rule, and the rule with its false-alarm rate.** The band
-  runs from the lowest to the highest of n completed periods of the version in force, and it stays
-  fixed until the next scheduled rebuild; after a signal, it stays in force until the periods from
-  the signal's first period on are enough for a band of their own (eight), since a band rebuilt over
-  a signal reads the new level as noise. Build the next band from those periods alone at the first
-  scheduled rebuild; where the set is reviewed every period, that is n periods after the band in
-  force was built, n of that band, even when eight such periods come sooner. Read each new completed
-  period against the band in force. A period inside the band, an edge value included, is noise. One
+- **State the signal rule and its false-alarm rate.** Build the band from the lowest to the
+  highest of n comparable, completed periods of the current definition. Read new periods in order
+  against the existing band before considering a rebuild. A value on either edge is inside. One
   period outside the band is a flag: check the data and the base, and wait for the next period. A
   flag the check explains starts no pair: a counting artifact, or a change of base where the people
   in the base both before and after it read inside the band of their own rates. Two periods in a row
@@ -74,18 +69,22 @@ Three more, specific to this skill:
   about 1 in 45, for a signal. The rates change with n, so a figure computed for another n does not
   carry over: work out, for the user's own n, the rate of the rule you tell them to act on. Asked
   what is normal before any of the user's periods are in hand, give the rule and its formulas, not a
-  rate. While the periods are independent and share one level and one spread (no trend, no season,
-  no period pulling the next one its way, no period on a smaller denominator than any in the band),
-  the rates hold for any shape of distribution; where values repeat at the edges, they become
-  ceilings. Name that condition beside the rate. In a seasonal metric, read each period as its ratio
-  to the same period of the previous seasonal cycle and build the band from that ratio over earlier
-  periods, so the band needs one full seasonal cycle more than n. Before the eighth completed
-  period, or in a seasonal metric the eighth ratio, publish each period's value with its denominator
-  and the date the eighth closes, and call nothing a flag or a signal. Where the period itself is
-  long, as in a category bought once or twice a year, so that eight periods would take years, build
-  the band from the longest run you hold, say so, and give the rule's rates for that n. The rule is
-  step 7 of `references/the-metric-set.md`; its rates and when to rebuild the band are under
-  Thresholds and timings there, and its worked example ends that file.
+  rate. These averages assume independent observations from the same continuous distribution.
+  With ties under otherwise identical assumptions, use them as ceilings for strict crossings.
+  For a seasonal metric, compare ratios to the same period one seasonal cycle earlier. Ratios
+  can share an input even after a clean first pair. Give the formulas as approximations only:
+  the true rates can be higher or lower. A missing ratio breaks a pair.
+
+Before you set a review date or read a short series, read `references/the-metric-set.md`,
+step 7 and Thresholds and timings. Start with eight to twelve completed periods or seasonal
+ratios. Until you have eight, publish the observations, denominators and expected date of the
+eighth close if known. Do not flag a value or declare a signal without a band.
+For long periods where that would take years, start with the longest comparable run available,
+label it short and extend it at each review until it holds eight or a signal fires. Freeze the
+band while a flag is unresolved. After a signal, even for long periods, require eight usable observations from
+the first period of the signal. Rebuild at the first review that also meets the schedule:
+if you review every period, wait at least n periods from the last build unless the program
+changed. Use only the new run. Its length can differ from the old n.
 
 ## When to use this
 

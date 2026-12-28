@@ -93,12 +93,13 @@ guarantees none of the three.
 
 ## Thresholds and timings
 
-- **Eight to twelve completed periods for a self-baseline, as a starting point.** Fewer and the
-  spread is unreadable; many more and you are averaging across a program that has changed. Where the
-  period itself is long, as in a category bought once or twice a year, so that eight periods would
-  take years, take the longest run you hold instead, say so, and give the rule's rates for that n.
-  Until such a band holds eight periods, rebuild it at each review from every completed period you
-  hold, but not while a flag waits for its second period and not over a signal's periods. Revise
+- **Eight to twelve completed periods for a self-baseline, as a starting point.** Use comparable
+  observations that closed before the first period under review. If the period itself is long,
+  as in a category bought once or twice a year, waiting for eight periods could take years.
+  Start with the longest comparable run you have, label it short and give the rates for its n.
+  With no prior observations there is no band. Read each new value before adding it. Until
+  the band holds eight, extend it at each review unless a flag is open or a signal has fired.
+  Recalculate n and the rates at each build. This exception applies only to the initial series. Revise
   the starting point on your own series: shorten the span where the program changed inside it,
   lengthen it where the spread still moves as periods are added.
 - **The signal rule's false-alarm rate follows from the ranks.** With n periods in the band and
@@ -111,40 +112,46 @@ guarantees none of the three.
   rates per period: on a monthly metric with twelve periods in the band, a false signal fires about
   once in four years on average. They are averages over all the bands you could build; the rate of
   any one band runs above or below them.
-- **What the rates assume.** They hold for any shape of distribution, but only while the periods are
-  independent and share one level and one spread, with no trend, no season and no period pulling the
-  next one its way. A period on a denominator below the smallest in the band swings wider than the
-  band's periods did, so it lands outside the band more often than these rates say: name that beside
-  its flag. Where values repeat at the edges (counts, rounded rates), an edge value is noise and the
-  rates become ceilings. Where a period pulls the next one its way, both periods of a pair drift
-  together and the signal fires more often than these rates say: name that condition beside the
-  rate, and do not compute a corrected figure. Where the metric has a season, read each period as
-  its ratio to the same period of the previous seasonal cycle (Seasonality against trend, under Edge
-  cases), and build the band from the same ratio over earlier periods; building that band takes n
-  periods plus one full seasonal cycle of the version in force. A ratio shares a period with the
-  ratio one seasonal cycle after it, so the rates hold only while the band holds no more ratios than
-  a seasonal cycle has periods, less two: ten for a monthly metric with a yearly season. With more,
-  name that condition beside the rate. The rates change with n, so compute them for your own n: a
-  figure for another n does not carry over.
+- **What the rates assume.** The rank calculation assumes independent observations from the
+  same continuous distribution. It gives the chance of a crossing or a pair before seeing
+  either new value, averaged over possible bands. It does not give the chance of confirmation
+  after a flag. With ties and otherwise identical assumptions, the formulas give upper bounds
+  for strict crossings. Check for changes in denominators, trends and dependence before quoting
+  a rate. If the assumptions fail, state why and do not claim a corrected probability.
+- **Seasonal ratios.** Divide each value by the value for the same period one seasonal cycle
+  earlier. Build the band from earlier ratios. With complete observations, n ratios require
+  n periods plus a full seasonal cycle under the same definition. If either input is missing
+  or the divisor is zero, mark the ratio unavailable. Do not count it toward n or join flags
+  across the gap. Resolve the earlier flag separately and start a new check at the next usable
+  period. For each pair, check the source periods of both ratios against each other and the
+  band's inputs. A numerator can reappear as a divisor one season later, even if the first
+  pair shared no periods with the band. No band length guarantees independence. Report the
+  rank rates for your n as approximations that can err in either direction.
 - **Two periods in a row is a starting point.** It cuts the false-alarm rate to 2/(n + 2) of the
   flag's, a fifth at eight periods and a seventh at twelve, at the cost of at least one period of
   delay, and more delay where a shift is small enough that a shifted period still lands inside the
   band now and then. Where a late catch costs more than a false alarm, act on the flag and state its
   rate. Where a false alarm costs more, require three periods in a row and work out that rule's rate
   the same way. Choose the rule first, then compute its rate.
-- **The band stays fixed between rebuilds.** Rebuild it at the review of the set, not every period,
-  and not while a flag waits for its second period. Where the set is reviewed every period, rebuild
-  at most once in n periods, where n is the number of periods in the band in force, as a starting
-  point, and sooner only where the program changed after the band was built, once the periods since
-  the change are enough for a band of their own. A band rebuilt every period from the latest n periods takes in the shifted periods
-  and moves its own edge toward them, so a shift that does not produce a pair at once can be caught
-  later or not at all. A rebuild over a signal's periods does the same, so after a signal keep the
-  band in force until the periods from the signal's first period on are enough for a band of their
-  own (eight, under the starting point above), then, at the first rebuild the rule above allows,
-  build the next band from those periods alone. A change of base that stays does the same: rebuild
-  only once the periods from the change on are enough for a band of their own, from those periods
-  alone, at the first rebuild the rule above allows; until then read each period on the people who
-  stayed, as step 7 says.
+- **Rebuild at a review.** Keep the band fixed while a flag awaits the next observation. If the
+  next period crosses the opposite edge, check it as a new flag. Otherwise, once you resolve
+  the flag without a signal, resume the review schedule, including growth of a short initial band.
+  Rebuilding before you check the pair can move the very edge you need to test.
+- **After a signal, check two dates.** First, when does the schedule allow a rebuild? If you
+  review every period, the starting rule is to wait n periods from the last build, using the
+  old band's n. For less frequent reviews use the scheduled review dates. Second, when do you
+  have eight usable, closed observations starting with the first period of the signal? Count
+  valid ratios for a seasonal series. Further readings beyond the same edge continue that
+  signal. They do not restart the count. At the first review that meets both conditions and has
+  no unresolved flag, build the new band from the comparable observations since that first
+  period alone. Record its actual n. Until then retain the old band, show the new series
+  separately and give the next close and review dates. Even a long cycle needs eight after a
+  signal. If the closing date is unknown, name the data you need to set it.
+- **A documented program change** can bring the rebuild forward to the first review with eight
+  usable observations since the change. Resolve any open flag first. Use only comparable data
+  under the new conditions.
+  For a lasting change in the population, count from that change and keep the ordinary review
+  schedule. In the meantime follow step 7 for the people who stayed.
 - **One control metric per program area**, not per company: a channel program, an automated flow
   layer and a loyalty program are accountable for different things.
 - **Review the set at the cadence of the decisions it serves**, and no faster.
@@ -161,7 +168,7 @@ guarantees none of the three.
   before it goes on anyone's objectives.
 - **Seasonality against trend.** In a seasonal business, comparison with the previous period
   misleads almost every time. Read each period as its ratio to the same period of the previous
-  cycle, against a band of earlier ratios (What the rates assume, under Thresholds and timings), and
+  cycle, against a band of earlier ratios (Seasonal ratios, under Thresholds and timings), and
   write that into the definition so it survives whoever builds the next chart.
 - **The base grew or was cleaned.** Every rate moves without any change in the work. Publish base
   size next to any rate.
@@ -253,7 +260,7 @@ base in July are still below their own band) and September also closes below 3.6
 September together are a signal. September's last send goes out on 2026-09-30, so its collection
 window closes on 2026-10-07. Until then its rate is provisional: do not read it against the band.
 This example assumes the rate has no season; where it has one, read each period as its ratio to the
-same period of the previous seasonal cycle, against a band of earlier ratios (What the rates assume,
+same period of the previous seasonal cycle, against a band of earlier ratios (Seasonal ratios,
 under Thresholds and timings).
 
 **When the data is too little.** Fewer than eight completed periods of the version in force is too
