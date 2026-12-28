@@ -38,8 +38,12 @@ record matching and closed on sign-out. One endpoint, at most one person at a ti
 open, usually the installs of one month.
 
 **Check age.** The one age, the same for every cohort, at which the control metric reads a cohort.
-Set it from your own data at a late point on the distribution of time from install to the value
-moment, not at its median, and change it only with a new baseline.
+Agree on the share of installs that can still be waiting for the value moment at that age.
+Use comparable cohorts observed for a full planning cycle. At each candidate age divide
+installs still waiting by all installs in those cohorts, including those that never reached
+the event. Check missing events separately. Use the earliest age within the cycle that meets
+the tolerance. If coverage is incomplete, the tolerance is unset or no age qualifies, report
+the gap and revisit with the team before comparing cohorts. Changing age starts a new baseline.
 
 ## The permissions
 

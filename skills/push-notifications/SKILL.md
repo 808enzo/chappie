@@ -132,7 +132,7 @@ Five seams get crossed by accident. Each is spelled out under "Seams with neighb
 | File | Type | What is in it |
 |---|---|---|
 | `references/permission-ask.md` | mechanic | The promise before the ask, the ask budget per platform, the pre-permission screen and the marketing opt-in on it, the value moment, provisional authorization, the re-ask path, the record of each ask |
-| `references/endpoint-registry.md` | mechanic | One row per endpoint and its states, reading the permission on every open, token responses, staleness and refresh, the person link, the fan-out rule, the reaction to a switch-off, categories |
+| `references/endpoint-registry.md` | mechanic | Start with one row per endpoint and a decision per person. Check permission on open, token status, refresh, staleness, links, categories, fan-out and switch-offs. |
 | `references/send-construction.md` | mechanic | Class, category and interruption level, expiry and the notification stored while a device is offline, collapse keys, deep links and their fallback, the lock screen, local send time, the in-channel gap, pacing |
 | `references/push-vocabulary.md` | definition | Every term the three mechanics and the metric rest on, what sets the channel apart, the seams with neighbors in full, and the words shared with neighbors |
 | `references/control-metric.md` | definition | Why cohorts are compared on stale and retired added together, and how a reinstall shows up in two cohorts |
@@ -150,19 +150,18 @@ the upper bound. For rates, follow the `contact-orchestration` handoff: its Cont
 
 - **The cohort** is every endpoint whose registry row was created in one period, at the first app
   open: the installs of one month.
-- **The check age** is one age, the same for every cohort, which you set from your own data. Read
-  how long endpoints take from install to the value moment your ask waits for, and take a late point
-  on that distribution, not the median: at the median, half of the endpoints that will be asked
-  sit in never asked. The check age is also short enough that cohorts mature
-  within your planning cycle. Change it and you start a new baseline.
+- **The check age** is the same for every install cohort. Measure time to the value
+  moment for the ask. Use the agreed tolerance for late
+  arrivals in `references/push-vocabulary.md`, Check age. If no age fits the planning cycle,
+  report the gap. A change of age starts a new baseline.
 - **The numerator** is the cohort's endpoints that are displayable at the check age: permission to
   show notifications as alerts granted (on iOS, more than quiet delivery to the notification
   history), token accepted, permission read within the staleness threshold the registry uses.
 - **The denominator** is every endpoint in the cohort, in any state: never asked, refused, quiet,
   category off, switched off, stale, retired (people who deleted the app included).
 
-Read every class of the denominator and its owner: the split tells you which part of the work
-failed.
+Keep unresolved readings in the denominator and show their count. A missing reading does
+not prove a refusal. Check the owner of each class:
 
 | Class at the check age | In the numerator | What it says | Where it goes |
 |---|---|---|---|

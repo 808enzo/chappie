@@ -17,11 +17,18 @@ get switched off.
 
 ## Entry conditions
 
-The app or site registers endpoints with a push service and hands over their tokens, which is the
-job of the platform SDK where you have one. You have an event for an app open or a site visit. You have a way to link an
-endpoint to a person, through sign-in or through record matching (`list-building`).
+Start with the app or site, registration events, permission readings, token responses and
+dated person links you have. If any feed is missing, return the gaps before deciding reach.
+You can inventory unlinked endpoints without assigning them to people.
 
 ## Exit conditions
+
+For a first review, return one row per endpoint and summarize by person:
+`app or site | device or browser | endpoint ID | dated person link | permission and check time | category | token status | last attempt and outcome | eligible for this message? | next check`.
+Use an internal ID and omit the token value. If a fact is missing, mark it unknown, name
+the source and the responsible role and ask when it will arrive. Recheck on the next open
+or a reliable platform event for that field. Without history, give the inventory and the
+next check. Leave loss rates and frequency changes open. A review authorizes no send.
 
 A registry with one row per endpoint, a state for each, the date its permission was last read, and
 its person link; a rule for how states get updated; a rule for which endpoints receive a message
@@ -39,6 +46,11 @@ states, when the endpoint was last seen, the person link or its absence, the ask
 (`references/permission-ask.md`), and marketing opt-in.
 
 **2. Keep the states to a closed set.**
+
+Use these states when you have evidence. A missing permission reading is a gap, not proof
+the person was never asked. Withhold the affected send until you can verify eligibility.
+Keep the row in its install cohort. Count only verified displayable endpoints in the
+numerator and report unresolved rows separately.
 
 | State | What it means | What to do with it |
 |---|---|---|
@@ -88,8 +100,8 @@ anonymous and is counted on its own line, which is how `contact-orchestration` a
 is addressed to a person. Which of their endpoints receive it is decided here, by class.
 
 - **A service message about an event the person is waiting for**, such as an order status or a
-  courier arriving, goes to every displayable endpoint the person has. Missing it costs more than
-  seeing it twice.
+  courier arriving, can go to each displayable endpoint still linked to that person where the
+  category is open and the purpose is permitted. Recheck links and restrictions at send time.
 - **Everything else** goes to one endpoint: the one the person used last among those that may
   receive this message, meaning displayable, with the message's category open and, for marketing,
   a marketing opt-in on record where one is required. On a tie, pick the one where the action that
@@ -105,20 +117,23 @@ follow, in this order.
 1. **Date it as an interval.** The loss happened somewhere between the last time the endpoint was
    seen with permission and the first time it was seen without. The loss has no exact date; do not
    invent one.
-2. **Report it to `contact-orchestration` as a reachability loss in the push channel if it was the
-   person's last displayable endpoint.** That skill counts a loss once per person per channel per
-   period, and a person who still has another displayable endpoint has not lost push. Put the loss
-   in the period in which you discovered it, at the end of the interval: that is the first moment
-   anybody knows about it.
-3. **Move service messages to another channel** if the person has no displayable endpoint left. An
-   order status still has to arrive; what must arrive, and how fast, is `transactional-messaging`.
-4. **Do not move marketing to another channel in its place.** The person has just told you there
-   were too many messages. The other channel runs on its own basis and its own frequency.
-5. **Find the last straw.** List the sends that reached the endpoint inside the loss interval, and
+2. **Check the person's other endpoints.** A remaining displayable endpoint keeps push
+   available even if a particular category is off. If the last displayable endpoint is gone,
+   report the loss once per person and channel in the discovery period to `contact-orchestration`.
+   If another endpoint's status is unknown, report an unresolved case until checked.
+   At period end, check the other channels separately. If none works and one is unknown,
+   include the person only in the upper bound for total loss. For rates use people addressed
+   in the relevant channel or across channels, as defined in `contact-orchestration`.
+3. **Check service delivery.** If no endpoint qualifies for this message, check the deadline,
+   permission and fallback under `transactional-messaging`. If no route qualifies, escalate
+   the undelivered obligation. Do not treat an unverified endpoint as a fallback.
+4. **Do not replace a marketing push on another channel.** Check the scope of any withdrawal.
+   The other channel needs its own basis and schedule.
+5. **Investigate possible causes.** List the sends that reached the endpoint inside the loss interval, and
    their classes. When switch-offs cluster after one class or one flow, the finding goes to whoever
    owns it: `triggered-messages` for a flow, `promo-calendar` for a window, the campaign owner for
    a campaign. Four failure modes in this skill share one sign, switch-offs clustering in some
-   group, and this list is what tells them apart: after marketing reached people who were promised
+   group. Check each explanation without assigning the cause from timing alone: after marketing reached people who were promised
    service messages only (the ask), among people with several endpoints (the fan-out rule), among
    people following updates of one item (no collapse key), among people who received time
    sensitive marketing (the interruption level). Read which class and which setting preceded the
@@ -175,12 +190,10 @@ The three FCM rows are platform figures, scoped to FCM. The first and last rows 
 people because it includes dead endpoints, stale ones, and several endpoints of one person. The
 sign: the push base grows and the number of people it reaches does not.
 
-**Click rate holds while the channel shrinks.** Once you learn of a switch-off, the
-endpoint leaves the sends and the delivered count, and the most patient remain in the denominator.
-Until then the push service keeps accepting sends to it, and the rate dips. The sign: switch-offs rise while click rate
-on delivered pushes stays level or improves. It can also fall, when the content itself is what
-drives people away; either way, a rate computed on delivered pushes says nothing about how many
-people are left. The control metric in `SKILL.md` counts the whole cohort for that reason.
+**Click rate holds while the channel shrinks.** If switch-offs rise, compare the count
+of people still reachable with the rate on delivered pushes. A person who no longer gets
+pushes drops out of that rate. Check the full install cohort in `SKILL.md` and the person
+links before attributing the change to content or frequency.
 
 **The same promotion on every device.** Phone, tablet and laptop all light up at once. The sign:
 switch-offs cluster among people with several endpoints. The fan-out rule is broken or was never

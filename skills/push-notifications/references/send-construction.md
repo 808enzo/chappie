@@ -94,7 +94,12 @@ person, across all of their endpoints: the fan-out rule moves messages between a
 and a gap kept per endpoint lets two pushes land minutes apart on the phone and the tablet. The gap
 lives here, the way `email-program` keeps its own in-channel gap. The cap across all channels
 per person belongs to `contact-orchestration`. Set the gap from your own data: read switch-offs by
-cohort against the gap people actually experienced. **Check it at the moment of sending, against
+cohort against the gap people actually experienced. Order confirmed deliveries by person.
+Count one message delivered to multiple endpoints once. One delivery gives no interval.
+Equal counts can hide different gaps. If there are no comparable gaps or too few observed
+switch-offs to distinguish them, keep the agreed limit and report the evidence needed for
+a test. Without a limit, return a proposal for review. Do not cut frequency by an arbitrary
+fraction. **Check it at the moment of sending, against
 sends already reserved and not only against sends already delivered.** Two triggers firing in the
 same second both pass a check against a history that is still empty. `contact-orchestration`
 reserves room under its cap for the same reason.
