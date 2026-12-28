@@ -142,16 +142,15 @@ Two kinds, and the difference is whether you may ever override the rule.
   business holding back a recall or a change of terms.
 
 **Suppression scope.** How far one prohibition reaches: the address or channel, the sender as a
-whole, one brand, one message type, or one program. Hard suppression reaches at least as far as
-the brand, and further when the reason is the address itself; program suppression stops at its own
+whole, one brand, one message type, or one program. Apply a refusal at the scope the person
+specified. A hard bounce follows the address across brands; program suppression stops at its own
 program. The scope belongs to the prohibition, not to the list it sits on. The five scopes and
 their precedence are in `send-selection-and-suppression.md` step 2.
 
-**The sender is the identity a message went out under**, meaning the From identity the header
-names, not the business unit that paid for the send. A brand that sends under its own identity is
-its own sender; brands sharing one identity are one sender whatever the platform's list structure
-says. That is the operational test behind the two widest scopes, and it is the one
-`consent-and-preferences` reads a withdrawal's reach from.
+**Sender.** Check the named parties, including anyone on whose behalf the message went out,
+against the permission record and the From identity. Use the actual withdrawal wording to set
+scope with `consent-and-preferences`. A sender-wide email withdrawal covers every brand
+sharing that From identity, even across separate lists.
 
 ## Active core
 

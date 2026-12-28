@@ -33,7 +33,8 @@ The four regimes ask for this much:
   messages to either type of subscriber, to give a valid contact address for opting out, and to comply
   with a corporate subscriber's opt-out request; a named work address is also personal data, and the
   person's right to object stands where PECR asks for no consent.
-- **United States.** No prior consent required. You honor an opt-out within ten business days, the
+- **United States.** CAN-SPAM does not generally require prior consent for commercial email.
+  Honor an opt-out within ten business days of receipt (15 USC 7704(a)(4)). The
   unsubscribe mechanism keeps working for at least thirty days after the message went out, and every
   message carries your valid physical postal address. The CAN-SPAM Act dictates all three, not practice,
   and it makes no exception for business-to-business email: do not carry the UK's corporate subscriber
@@ -42,16 +43,19 @@ The four regimes ask for this much:
   requirements. Membership and a subscription do not by themselves put a message into one of those five,
   and primary purpose is read from the subject line and the beginning of the body rather than from the
   presence of a service block.
-- **Canada.** Express or implied consent. Implied consent has a life, and the life runs from the event
-  that created it: two years from a purchase, a rental, an accepted business proposal or a written
-  contract, six months from an inquiry or an application. CASL sets both periods, so a base of inquiries
-  ages four times faster than a base of buyers. The email asking for express consent is itself a
-  commercial message, so you can send it only where implied consent already exists. On either kind of
-  consent, you act on an unsubscribe "without delay, and in any event no later than 10 business days
-  after the indication has been sent", and keep the address or page it goes to valid "for a minimum of
-  60 days after the message has been sent" (section 11(3) and (2)): the same deadline as in the United
-  States, and a longer life for the mechanism. **Who this does not bind:** express consent, which does
-  not expire and ends only with an unsubscribe. Nor do the two unsubscribe periods bind a message that
+- **Canada.** Check express consent or the specific ground for implied consent. For an existing
+  business relationship under CASL section 10(10), check qualifying purchases or leases in
+  the preceding two years and qualifying inquiries or applications in the preceding six months.
+  For a written contract under (d), check its subject and whether it is still in force or
+  expired in the preceding two years. Do not count from signature. Check other grounds and
+  withdrawals with `consent-and-preferences`. An email requesting consent is itself a commercial
+  message. Do not send it without an established basis.
+  Act on an unsubscribe "without delay, and in any event no later than 10 business days
+  after the indication has been sent". Require no payment or further action. Keep the address
+  or page valid "for a minimum of 60 days after the message has been sent" (section 11).
+  Check sender identification and keep contact details valid for that period too (section 6).
+  **Who this does not bind:** the relationship windows do not govern express consent.
+  Neither unsubscribe period binds a message that
   section 6(5) or 6(7.1) takes out of section 6 altogether. A service message that section 6(6)
   exempts from consent stays bound by both periods, because it still carries the unsubscribe
   (`transactional-messaging`).
@@ -60,6 +64,8 @@ The four regimes ask for this much:
 
 **Sources.**
 
+- Parliament of Canada, S.C. 2010, c. 23, sections 1(3), 6, 10 and 11 as enacted, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4
+- US House of Representatives, 15 USC 7704(a)(3) and (4), opened 2026-12-28: https://uscode.house.gov/us/usc/t15/s7704/
 - FTC, *CAN-SPAM Act: A Compliance Guide for Business*, opened 2026-09-16:
   https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
 - ICO, *Guidance on direct marketing using electronic mail*, opened 2026-09-16:

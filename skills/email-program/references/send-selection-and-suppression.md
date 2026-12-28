@@ -38,10 +38,10 @@ Everything after that is a prohibition, and a prohibition carries two properties
 exists and the scope it covers. Read the scope to know how far the prohibition travels. Teams get
 it wrong first when one platform carries more than one brand.
 
-The scopes below turn on who the sender is, and the sender is the identity the message went out
-under: the From identity named in the header, not the business unit that commissioned the send. A
-brand sending under its own identity is its own sender; two brands sharing one identity are one
-sender, whatever the platform's list structure says.
+Identify the sender from the permission record, the wording shown to the person, the parties
+named in the message and the From identity. Check who sent it and on whose behalf. Apply a
+sender-wide email withdrawal to every brand sharing that From identity. Include any wider
+scope the person specified. Hold disputed marketing sends while you verify the scope.
 
 | Scope | Typical reason | Where the prohibition applies |
 |---|---|---|
@@ -60,8 +60,8 @@ Two rules hold the table together.
   program has not agreed to another brand's mail. Scopes remove people; none of them widens
   consent.
 
-Neither rule runs on a suppression row that carries no reason and no scope. Write both when you
-create the row, not the week somebody asks.
+Record both reason and scope when you create the row. If either is missing, hold potentially
+affected marketing sends until you establish what the person requested.
 
 **A pause is a prohibition that ends.** Somebody who asked for silence until a date is suppressed
 until that date and then released by the date rather than by anybody remembering: the row carries
@@ -69,14 +69,13 @@ its end, and the resume puts the person back on their tier's cadence, not in fro
 that queued up while they were away. `consent-and-preferences` records the instruction, this step
 applies it, and a pause whose basis expired before it ended does not resume at all.
 
-**A mandatory notice is not subject to any of this.** What you owe somebody by law or by contract,
-a recall, a change of terms, points about to expire, goes out to the people it concerns including
-the suppressed tier, and neither the scopes above nor the program rules below hold it back. The one
-question it raises is whether its content is mandatory throughout: a notice carrying a promotion is
-a promotion.
+**Check mandatory notices separately.** Marketing caps do not cancel an obligation. Verify the
+obligation, the permitted route, deliverability and the recipient's instructions. Keep promotions
+out. If the route is barred, check another permitted route with `transactional-messaging` and
+alert the owner to the original deadline. A service label does not override a prohibition.
 
-Under an opt-out regime the basis changes shape: you may send, but you must already have honored
-the opt-out, and the law sets the honoring window, not your platform's refresh schedule.
+Under an opt-out regime, verify the applicable message requirements and suppressions before
+selection. A database refresh schedule cannot extend the legal deadline.
 `consent-and-preferences` owns which basis makes a send lawful and how far a withdrawal reaches.
 Applying the resulting scopes to an audience is this step.
 
@@ -124,12 +123,13 @@ Teams skip this step, and it is the one that makes the next cycle's diagnosis po
   short version of the precedence list and you lose the two classes in the middle, which carry what
   you owe somebody and what expires today.
 - **Opt-out honoring window:** set by the applicable law, not by the program. In the United States
-  CAN-SPAM gives you ten business days for commercial email, and the unsubscribe mechanism has to
+  CAN-SPAM gives you ten business days from receipt for commercial email, and the unsubscribe mechanism has to
   keep working for at least thirty days after the message went out. Canada asks you to act on the
-  request without delay and within ten business days at most, and to keep the mechanism valid for at
-  least sixty days after the send (CASL, section 11(2) and (3)). Run your platform's suppression
-  refresh faster than the shortest window that applies to you, or you break the rule while looking
-  compliant.
+  request without delay and within ten business days of the person sending it, and to keep the
+  mechanism valid for at least sixty days after the send (CASL, section 11(2) and (3)).
+  Suppress immediately, including queued mail. Log the request's send time, receipt time and
+  each system's update separately. If the required time is missing, keep the suppression and
+  mark compliance unverified. Keep old links working through the last applicable deadline.
   **Who this does not bind:** under CAN-SPAM, a message whose primary purpose is one of the five
   categories of transactional and relationship message; under CASL, a message that section 6(5) or
   6(7.1) takes out of section 6 altogether; the regimes outside the United States and Canada, which
@@ -153,10 +153,9 @@ Teams skip this step, and it is the one that makes the next cycle's diagnosis po
   campaigns, keep service messages flowing. Write the pause rule before you need it, because you
   will need it on a day when nobody has time to design one.
 - **Multi-brand or multi-market lists on one platform.** Read the scope column in step 2 before
-  you decide anything, and settle first which of them is a sender: two brands that mail from one
-  From identity are one sender, so an unsubscribe worded against the sender closes both, and
-  treating them as two because the platform holds two lists leaves you mailing somebody who
-  stopped you. Frequency and recency rules run per program, so someone rested in one
+  you decide anything. When both brands use the same sender and the withdrawal covers that
+  sender, close both even if the platform keeps two lists. Frequency and recency rules run per
+  program, so someone rested in one
   brand's program is not rested in the other's, and that is how a person receives the same offer
   twice. A hard-bounced address does not come back through the second brand: the address is
   unreachable in both. A brand-only opt-out leaves an independent permission for the other brand

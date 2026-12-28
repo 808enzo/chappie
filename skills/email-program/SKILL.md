@@ -178,8 +178,9 @@ rates higher or lower. Label the rates approximate. A missing ratio breaks a pai
 
 ## Legal regime this skill assumes
 
-Commercial email sent on the basis of consent, with a stored record of it. That is stricter than
-any of the four regimes below asks for, so a program built this way survives crossing a border.
+This program starts with documented consent for commercial email. Before using it in a new
+market, verify the applicable law, recipient type, sender, purpose, wording and withdrawals.
+If you cannot establish a current basis, hold the marketing send.
 
 Before you state when a basis for sending exists, what an exception for existing customers requires,
 how long implied consent lasts, or how fast an opt-out has to be honored, read
