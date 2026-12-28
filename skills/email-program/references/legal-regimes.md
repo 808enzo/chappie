@@ -41,8 +41,11 @@ The four regimes ask for this much:
   across the border. **Who this does not bind:** a message whose primary purpose falls in the five
   narrow categories of transactional and relationship message, which sit outside most of the
   requirements. Membership and a subscription do not by themselves put a message into one of those five,
-  and primary purpose is read from the subject line and the beginning of the body rather than from the
-  presence of a service block.
+  and a service block alone cannot establish primary purpose. For mixed commercial and
+  transactional or relationship content, check both tests in 16 CFR 316.3(a)(2). Treat the
+  message as commercial if a reasonable reading of the subject suggests a promotion or if the
+  transactional or relationship content does not appear "in whole or in substantial part" at
+  the beginning of the body.
 - **Canada.** Check express consent or the specific ground for implied consent. For an existing
   business relationship under CASL section 10(10), check qualifying purchases or leases in
   the preceding two years and qualifying inquiries or applications in the preceding six months.
@@ -66,6 +69,7 @@ The four regimes ask for this much:
 
 - Parliament of Canada, S.C. 2010, c. 23, sections 1(3), 6, 10 and 11 as enacted, opened 2026-12-28: https://www.parl.ca/DocumentViewer/en/40-3/bill/C-28/royal-assent/page-4
 - US House of Representatives, 15 USC 7704(a)(3) and (4), opened 2026-12-28: https://uscode.house.gov/us/usc/t15/s7704/
+- eCFR, 16 CFR 316.3(a)(2), primary purpose, text of 2026-11-18, opened 2026-12-28: https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-16.xml?part=316
 - FTC, *CAN-SPAM Act: A Compliance Guide for Business*, opened 2026-09-16:
   https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
 - ICO, *Guidance on direct marketing using electronic mail*, opened 2026-09-16:

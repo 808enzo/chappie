@@ -71,8 +71,9 @@ applies it, and a pause whose basis expired before it ended does not resume at a
 
 **Check mandatory notices separately.** Marketing caps do not cancel an obligation. Verify the
 obligation, the permitted route, deliverability and the recipient's instructions. Keep promotions
-out. If the route is barred, check another permitted route with `transactional-messaging` and
-alert the owner to the original deadline. A service label does not override a prohibition.
+out. If this route is barred, hold the email. Alert the notice owner immediately with the
+reason and the original deadline so they can arrange a permitted alternative. Record any
+missed obligation. A service label does not override a prohibition.
 
 Under an opt-out regime, verify the applicable message requirements and suppressions before
 selection. A database refresh schedule cannot extend the legal deadline.

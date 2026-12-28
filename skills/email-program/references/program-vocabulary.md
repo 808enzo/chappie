@@ -111,17 +111,16 @@ peak late.
 - **Campaign.** Assembled by a person, addressed to a segment, scheduled.
 - **Automated.** Fired by a customer event or by the absence of one. `triggered-messages` owns
   it. It appears here because it consumes touch load.
-- **Service.** The consequence of a transaction: confirmations, status, receipts. Most regimes
-  allow it regardless of marketing consent, because it is not marketing, which is also why you
-  do not quietly add marketing content to it. Under CAN-SPAM the test is the primary purpose of
-  the message, read from the subject line and the beginning of the body, so a service message with
-  a promotional block in it is a commercial message with all the duties attached. **Who this does
+- **Service.** The consequence of a transaction: confirmations, status, receipts. Check the
+  purpose, basis and permitted route separately. Keep promotions out. Under CAN-SPAM the test
+  for mixed commercial and transactional content is the primary purpose of the message. Check
+  the subject line and the beginning of the body. **Who this does
   not bind:** the other three regimes, which draw the line between service and marketing in their
   own terms (`legal-regimes.md`, and `consent-and-preferences` for the basis behind either class).
 - **Mandatory notice.** What you owe somebody by law or by contract: a recall or safety notice, a
-  change of terms, points about to expire, a balance statement. It is neither a consequence of a
-  transaction nor marketing, so without a name of its own you will file it as a campaign and your
-  promotion rules will hold it back. Never suppressed. The send classes and their precedence are
+  change of terms, points about to expire, a balance statement. Verify the obligation first.
+  Marketing caps do not apply. A technical block or a prohibition covering this notice still
+  rules out that route. Alert the notice owner immediately. The send classes and their precedence are
   `contact-orchestration`'s: service, mandatory notice, perishable and personal, automated flow,
   campaign. This skill uses those. Its own three-way split of campaign, automated and service says
   who assembles a send, not which of them yields.
