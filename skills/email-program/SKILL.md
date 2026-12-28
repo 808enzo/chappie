@@ -169,7 +169,9 @@ decline, and two in a row above the high edge with total channel revenue not ris
 that got smaller. If nothing in the program has changed, one cycle falls below the band by chance in
 1/(n + 1) of cycles, and two in a row in 2/((n + 1)(n + 2)). With twelve cycles, that is 1 in 13 and
 2 in 182, or 1 in 91; counting the high edge as well doubles both. These averages assume
-independent values from the same continuous distribution. Use the actual n. With no history,
+independent values from the same continuous distribution. Calculate and report the false-alarm
+rate for the rule you act on, using the actual n: the pair rate for a two-cycle decision or the
+flag rate if you act on one cycle. With no history,
 give the rule and formula only. For seasonal email, compare ratios to the same period one
 season earlier against a band of earlier ratios. Shared input periods can make the actual
 rates higher or lower. Label the rates approximate. A missing ratio breaks a pair.

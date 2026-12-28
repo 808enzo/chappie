@@ -32,7 +32,9 @@ Where two steps do not depend on each other, take the cheaper one first.
   of each condition (revenue not rising, volume flat) can only lower that rate for its branch; the
   two branches together can reach up to the sum of the two bands' rates, each for its own n: twice
   it where both bands have the same n. These rank rates assume independent values from the same
-  continuous distribution. State the assumption and the n for each band. If the denominator
+  continuous distribution. When you report entry, state the assumption and calculate the
+  false-alarm rate of the rule you used for each band at its own n. For a two-cycle decision,
+  give the pair rate even if you have already reported the flag rate. If the denominator
   falls below the smallest in the band, note the change in volume beside the flag.
 - In a seasonal program, divide each cycle's value by the value for the same period one season
   earlier. Build the band from earlier ratios. If either value is missing or the divisor is zero,

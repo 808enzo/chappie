@@ -231,7 +231,8 @@ you to rule out a measurement, delivery or list cause (steps 1 to 3 of `declinin
 both read against the band in force at the first of them, are a signal. With n cycles in the band
 and nothing changed, a flag fires in 2/(n + 1) of cycles and a signal in 4/((n + 1)(n + 2)). With
 twelve cycles, that is 2 in 13 and 4 in 182, about 1 in 45; one edge alone halves both.
-These averages assume independent values from the same continuous distribution. With no cycles
+These averages assume independent values from the same continuous distribution. Report the
+rate for the rule that triggers action, using the actual n and the edge or edges you watch. With no cycles
 in hand, give the rule and formula only. For a seasonal series, compare ratios to the same
 period one season earlier. Ratios can share a cycle, so state that actual rates can fall on
 either side of the estimate. A missing ratio breaks the pair. See `declining-returns.md`,
