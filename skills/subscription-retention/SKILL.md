@@ -58,8 +58,14 @@ keep any one person's records out of summaries and examples, and do not pass the
 task does not need.
 ```
 
-Three more, specific to this skill:
+Four more, specific to this skill:
 
+- **For a first review, lead with this row, even without history:**
+  `term ID | billing method and owner | start and end | renewal terms | applicable rules | notice and deadline | payment status and source | access and expiry | next decision, owner and check`.
+  If no term is known, show a blank template outside live counts. For each gap state
+  who checks which source and when. Have the notice owner check deadlines now and the
+  billing owner verify payment and access before a retry or access change. Verify that
+  the decline qualifies before opening or counting a recovery case.
 - **Do not multiply active subscribers by a charge failure rate.** Before using the rate,
   verify with the billing owner how many charges it covers that month and whether it includes
   retries. To count recovery cases, match attempts and store reports to each subscription
