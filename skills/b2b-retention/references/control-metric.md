@@ -23,9 +23,11 @@ retention. This file holds how to read it.
 - **Count renewal cases.** Two independently renewable contracts contribute two cases
   even on the same date. If one buying unit has several cases, check the contract IDs,
   notice terms and whether an amendment actually needs a separate decision.
-- **The form matches the decided-close share in `subscription-retention`,** and the units differ: a recovery case is
-  the neighbor's, a renewal case is this skill's, and a contract paid by card with an account manager contributes to each
-  once, on different events.
+- **Keep the two case counts separate.** For a contract paid by card and held by an account manager, count each
+  eligible renewal case once under the rules in `SKILL.md`. For the recovery class of the decided-close share
+  in `subscription-retention`, count one case per subscription and billing period with a qualifying failure,
+  in the month the case opened. Retries stay with that case. A contract term can have zero, one or several
+  recovery cases. If you cannot identify the installments, ask the billing owner to match them before you count.
 
 ## The metric on invented numbers
 
