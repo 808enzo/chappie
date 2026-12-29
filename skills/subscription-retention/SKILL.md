@@ -58,8 +58,16 @@ keep any one person's records out of summaries and examples, and do not pass the
 task does not need.
 ```
 
-Two more, specific to this skill:
+Three more, specific to this skill:
 
+- **Do not multiply active subscribers by a charge failure rate.** Before using the rate,
+  verify with the billing owner how many charges it covers that month and whether it includes
+  retries. To count recovery cases, match attempts and store reports to each subscription
+  and term. Count the first qualifying failure once, in the month it opened the case.
+  Keep retries and duplicate reports on that case, even across months. A bank stop on
+  the first decline opens no case. A stop during recovery closes the existing case by
+  decision. If you have only a subscriber count and a charge failure rate, leave both the number
+  of failed charges and the case count unknown.
 - **Never quote a recovery rate, a save rate or an involuntary churn rate as what to expect.** Published
   figures are shares at one platform on one denominator, without the decision classes this skill reads.
   Give the person the decided-close share on their own cases, with its classes.
