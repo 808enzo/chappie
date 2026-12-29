@@ -210,10 +210,15 @@ stays with the skill that defines it; whether it went silent is read here.
   register, or no decision point; a decision point that passed with no recorded outcome of the
   renewal case; a holdover past its ceiling with no closure; a collection case past its ceiling with
   no closure; a milestone of the success plan past its date and grace with no record; an amendment
-  with an end date of its own, which gives one buying unit two decision points. The heartbeat:
-  renewal cases open on their opening date, and a case that opened later is the row failing.
+  whose registered dates or renewal rights conflict with the signed terms. A separate end date
+  that matches the agreement needs no correction. Keep independent renewal decisions separate
+  even when the dates match. Ask the account manager to reconcile the register with the signed
+  agreement and amendments. If the terms are missing, flag the gap and have the account manager
+  retrieve them. Record the next check and leave dates and rights unchanged until you verify them.
+  Escalate any notice at risk immediately. The heartbeat: renewal cases open on their
+  opening date, and a case that opened later is the row failing.
   Definitions: `success-plan-and-qbr.md`, step 1; `renewal-case.md`, step 1; `invoice-collection.md`,
-  step 2; `expansion-and-contraction.md`, the failure mode on two decision points.
+  step 2; `expansion-and-contraction.md`, step 3 and the failure mode on an unintended extra decision point.
 
 ## Thresholds and timings
 
