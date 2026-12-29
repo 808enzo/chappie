@@ -129,11 +129,12 @@ fails opens a recovery case of class "resume" (`references/failed-charge-recover
 
 **8. Hand the person over after the effective date.** From that date the person is gone with the reason
 code. Stop access-related messages when access ends. Keep required confirmations, refunds
-and return instructions open until complete. Marketing sends follow the consent record
-(`consent-and-preferences`: in Canada the existing business relationship runs two years from the last
-purchase, lease or written contract, and a win-back goes only on a live basis and by the person's
-instructions); the one finite attempt to bring the person back is `lapse-and-winback`'s, with the
-reason code on its entry.
+and return instructions open until complete. Before any marketing send, verify the current
+basis and the person's instructions with `consent-and-preferences`. For a Canadian written
+contract, check the applicable ground, whether the contract still runs and, if it ended,
+its actual expiry date. Do not start a timer from the signature date. Hold the send if
+the basis or withdrawal status is unknown. Pass the reason code to `lapse-and-winback`
+for the one finite attempt to bring the person back.
 
 ## Thresholds and timings
 

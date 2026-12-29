@@ -50,8 +50,11 @@ stays here, and a contract with an account manager paid by card is a split term,
 Counted by end date and class, the register is also the renewal calendar: the weeks in which notices,
 charges and recovery cases will crowd. A promotion placed near those weeks is `promo-calendar`'s.
 
-**2. Build the notice calendar from the class.** Every notice is a row of the service register in
-`transactional-messaging`, marked "required by law or by the network", with its own deadline. Where two
+**2. Build the notice calendar from the class.** Give each notice a row in the service register
+in `transactional-messaging`. Record its deadline and each source of the obligation. Mark it
+"required by law or by the network" only when you can identify the applicable rule. Record
+contract terms and internal policy separately, including a reminder you choose to send before
+a subscription resumes. Where two
 regimes apply, one notice serves both only if it goes inside every window, after the latest "at least"
 and before the earliest "at most", carries every list of contents and both rules allow a combined
 notice. Otherwise use separate notices. California settles its own overlap: an offer that needs both its trial notice and its annual
@@ -197,7 +200,10 @@ and no offer: an offer at this point is a way around the consent.
 - **A plan change inside the term.** Proration by the platform's setting, with or without a reset of the
   term; a notice of changed terms goes when the next term's price changes.
 - **A subscription with a commitment period.** On Google Play a user-initiated cancellation "takes effect
-  at the end of the current commitment period"; the term is the commitment period, not the payment.
+  at the end of the current commitment period". Use that period for the cancellation date.
+  For recovery, match each failed payment to the installment due and its billing period.
+  Keep retries on the same payment. If the store reports only the commitment period,
+  ask the billing owner to identify the payments before counting separate cases.
 - **An organization paying by card.** Consumer law does not reach it; the network rules do, since they
   bind the merchant. Without a signed contract and an account manager, the whole term is yours. With
   both, the term is split: the charge, the notices before it and the recovery case stay here, because the

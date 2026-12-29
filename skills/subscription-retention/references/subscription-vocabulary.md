@@ -32,10 +32,11 @@ Three properties set it apart from the rest of the library.
 what falls due at the end (a charge, a trial's conversion, a price change). The unit of the term mechanic.
 The billing system writes its events; the program writes its notices.
 
-**Recovery case.** Opened by a declined charge for a term, or by the store's notification of a failed
-renewal; closed by a payment, by the deadline, or by the person's decision. The unit of the recovery
-mechanic. It carries a decline class, a deadline written on the day it opens, an access history, and a
-count of messages.
+**Recovery case.** A qualifying decline or a store report of a failed renewal opens the case.
+Payment, the person's decision or confirmed exhaustion of retries closes it. Reconcile any
+pending attempt before recording an outcome. Use the case as the unit of recovery. Record
+when it opened, the decline class, the deadline set that day, the access history and the
+message count.
 
 **Exit request.** The person's expressed intent to stop, from whichever door: the cancel screen, a
 message, the store, the bank, a dispute; or the store's request for consent to a higher price, without
@@ -219,12 +220,14 @@ Seven seams get crossed by accident, so state them outright.
   withdrawal; here, an exit request closed by a choice to stay.
 - **held / hold**: `contact-orchestration` and `messaging-channels` hold a send; here "account hold" is
   Google's name for the closed-access stage and is quoted as theirs.
-- **churn**: `metric-definitions` owns the general forms; here only "ended without decision" as an
-  outcome class, and the departure date as the case's close.
+- **churn**: `metric-definitions` owns the general forms. Here, distinguish a case that
+  "ended without decision" from one closed by payment. Payment on the original attempt
+  with uninterrupted service leaves the subscription live.
 - **gone / lapsed**: `lapse-and-winback`; use the effective date of cancellation or the
   deadline after confirmed exhaustion. An unresolved payment does not establish departure.
-- **service row, promise**: `transactional-messaging`; the notices of the term and the messages of the
-  case are its rows, marked "required by law or by the network".
+- **service row, promise**: `transactional-messaging` registers the notices of the term and
+  the messages of the case. Mark a row "required by law or by the network" only when a
+  verified rule requires it. Record contractual duties and internal policy separately.
 - **basis record, instruction**: `consent-and-preferences`; referenced only.
 - **reason, theme**: `voice-of-customer`; the cancel reason is the same list, by identifier.
 - **offer**: `offer-design` owns its content and depth; here its place and its window per person.
