@@ -63,13 +63,24 @@ customer whose last purchase came before the period opened is still active at th
 retained without buying. Say which condition you used; the two answer different questions and both
 get called retention.
 
-**A subscription in recovery on the end date is live.** A failed charge opens a recovery case with
-a deadline written on the day it opens. Until that deadline the subscription counts as retained,
-and its departure date is the day the case closes, by decision or by deadline, never the day a bank
-refused the charge. `subscription-retention` owns the case. The rule raises retention by
-construction, because a longer recovery window keeps more unpaid subscriptions live across the end
-date, so publish the count of subscriptions in recovery on the end date, by access class, beside
-the retention line.
+**Check the recovery outcome before you record a departure.** `subscription-retention` owns
+the case. Record the retry deadline when the case opens. If the reporting period ends while
+the subscription is still in recovery before that deadline, count it as retained. A longer
+retry window can keep more unpaid subscriptions in that count. Show the number in recovery
+at period end by access class alongside retention.
+
+At the deadline, if an attempt is pending or the result is missing or disputed, leave the
+starting cohort unchanged. Report the unresolved subscription separately, outside both the
+retained and lost counts. Mark the rates provisional. Reconcile the original attempt with
+the billing owner and correct the original reporting period. If you count customers with
+multiple subscriptions, apply your customer retention condition across their subscriptions
+before assigning each customer a status.
+
+If payment closes the case and the subscription continues without a break, count it as
+retained, even if the payment settles late. Record no departure or reactivation. For a
+cancellation, use the date it takes effect. Use the retry deadline as the departure date
+only after you confirm that retries ended with no payment, pending attempt or decision.
+The first decline alone does not establish a departure.
 
 **A contract stays live past a missed date in three states, each with a ceiling.** In collection,
 it is live until the end of the cure period; in a holdover, only under a written extension and
