@@ -14,6 +14,71 @@ All 35 skills share one version number. No skill has a version of its own.
 - **Patch.** A correction inside a skill: a legal or channel rule updated to match its current
   source, or a step rewritten to read more clearly.
 
+## [1.5.0] - 2026-12-29
+
+This release updates 19 skills. All 35 keep their names and descriptions. The commands
+and installation steps are unchanged.
+
+### Added
+
+Six skills now give you a first plan or record to take to your team, even when you lack the
+history to make a decision. Each tells you what to check before you act.
+
+- `email-program`: map sends, deliveries and responses before setting a cadence. Keep prefetched
+  opens separate from human responses and allow time for late responses.
+- `push-notifications`: list endpoints by person. Losing one device can leave a customer
+  reachable on another.
+- `contact-orchestration`: count prior messages across channels before testing a lower cap.
+  Check who falls exactly on the limit and which notices still have to go out.
+- `subscription-retention`: start with one subscription term or a blank register. Assign
+  the checks for payment, access and notices before retrying a charge or changing access.
+- `b2b-retention`: track the owner, notice deadline and signature for each contract, even
+  when several contracts on one account expire together.
+- `crm-program-design`: agree on the business decision, unit, metric and owner. When two
+  proposals serve the goal equally well, compare when you can first read a reliable result.
+
+### Fixed
+
+- `welcome-and-activation` checks the gap between the last welcome and the first regular
+  message. It distinguishes a drop in frequency from an increase in the time between sends.
+- `email-program` counts each person once per cycle and each delivered copy separately.
+  `metric-definitions` explains when the two revenue measures can move in opposite directions.
+- `loyalty-program-design` calculates rebates from each tier's eligible sales or margin.
+  It counts paid benefits once and checks the total against average spend per member.
+- `offer-design` compares eligible checkout prices against the terms you promised. If the
+  prices tie, check whether the customer used the code or can still redeem it.
+  `program-audit-and-ops` separates faulty issuance from valid claims and disputed attempts.
+- `metric-definitions`, `email-program` and `program-audit-and-ops` distinguish a single
+  flag from a confirmed signal. Check for shared months in seasonal comparisons, missing
+  observations and changes in the denominator before quoting a false alarm rate.
+- `email-design` accounts for the share of messages in each email client and checks tracking
+  before attributing a drop in clicks to rendering or placement.
+- `subscription-retention` checks which charge attempts a failure rate covers before
+  estimating case volume. Retries stay with the original payment. `b2b-retention` counts
+  contract renewals separately from recovery cases for individual installments.
+- `metric-definitions` and `subscription-retention` keep overdue payments with an unknown
+  outcome separate from confirmed departures. If the original payment settles without a
+  break in service, correct the original period and record no churn or reactivation.
+
+### Changed
+
+- `list-building` checks inactivity cutoffs against late returns and rechecks opt-outs and
+  holdouts before a queued message leaves. `voice-of-customer` separates invitation coverage
+  from response rate and distinguishes survey policy from public review rules.
+- `consent-and-preferences`, `transactional-messaging` and `email-program` separate permission,
+  sender identification and unsubscribe requirements. The changes cover requested quotes
+  in Canada, withdrawal dates, blocked notices and California privacy thresholds.
+- `deliverability` checks bulk sender requirements by provider, SPF by sending path and
+  alignment with the visible sender. `messaging-channels` separates WhatsApp reply windows,
+  charges and sending limits. `chat-and-bots` rechecks permission when a delayed reply is due
+  and assigns the next check if support still cannot answer.
+- `subscription-retention` checks when a UK consumer contract began before applying renewal
+  and cancellation rules. It distinguishes legal and network requirements from contractual
+  promises and internal reminders. `b2b-retention` checks the scope and date of EU cloud
+  switching charges and keeps required transition service separate from renewal.
+- The README explains which thresholds your team needs to choose. The lapse example shows
+  how to compare cutoffs before you settle on one.
+
 ## [1.4.0] - 2026-12-18
 
 The handoff between skills now fires only when your request asks for a part another skill owns,
@@ -247,6 +312,7 @@ First public release.
 Version 2 takes two topics this release leaves out: calls and voice, and AI inside the program.
 [ROADMAP.md](ROADMAP.md#not-in-version-1) gives the reason for each.
 
+[1.5.0]: https://github.com/808enzo/chappie/releases/tag/v1.5.0
 [1.4.0]: https://github.com/808enzo/chappie/releases/tag/v1.4.0
 [1.3.0]: https://github.com/808enzo/chappie/releases/tag/v1.3.0
 [1.2.1]: https://github.com/808enzo/chappie/releases/tag/v1.2.1
