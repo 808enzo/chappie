@@ -208,8 +208,10 @@ Seven seams get crossed by accident, so state them outright.
 
 ## Words shared with neighbors
 
-- **term**: `subscription-retention`'s unit, one billing period of one subscription (or its commitment period). Here only
-  "contract term", the period a contract commits both parties to, which invoices can split into billing periods.
+- **term**: in `subscription-retention`, one billing period of one subscription. For recovery, match each installment
+  to its billing period and keep retries with the original payment. Count one case per installment with a qualifying
+  failure, even when the commitment period sets the cancellation date. Here, use "contract term" for the period
+  a contract commits both parties to. One contract term can span several billing periods.
 - **renewal**: in `subscription-retention`, the end of a term charged to a card, a direct debit or an app store; here, the
   renewal of a contract held by an account manager. The billing method assigns the charge, the contract assigns the
   decision, and a contract paid by card is the one split term (`renewal-case.md`, edge cases).
