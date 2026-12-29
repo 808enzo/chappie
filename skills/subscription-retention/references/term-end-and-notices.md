@@ -14,9 +14,17 @@ what has to happen before a term ends, and what the record says afterward.
 
 ## Entry conditions
 
-For an initial review, start with any identified term, even if the payment result or notice
-record is missing. Return one row:
+**For a first review, return one row and the next checks, even without history.**
+Start with any identified term, even if the payment result or notice record is missing.
+If you have no term yet, show the blank template. Keep it out of the live register and counts:
 `term ID | billing method and owner | start and end | renewal terms | applicable rules | notice and deadline | payment status and source | access and expiry | next decision, owner and check`.
+
+Ask the billing owner to verify the term and payment against the current invoice or store
+record and confirm access with the team that controls it. Have the notice owner check the
+agreement, applicable rules and delivery log now for any notice at risk. Review the row
+when the records arrive. Leave retry and access decisions open until you verify the facts.
+Wait for completed cases before setting a performance baseline.
+
 Record the time of each status. For a gap, name the field, the system or agreement that
 can confirm it and who will check it by what date or event. Reconcile conflicting records
 before proposing a charge or an access change. Escalate a notice due before the next check.
