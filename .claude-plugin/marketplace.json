@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "chappie",
-  "description": "Marketing skills that don't stop at the framework.",
+  "description": "Lifecycle marketing, CRM and retention skills for B2C and B2B teams.",
   "owner": {
     "name": "808enzo",
     "url": "https://github.com/808enzo"
@@ -10,7 +10,7 @@
     {
       "name": "chappie",
       "source": "./",
-      "description": "35 skills for lifecycle, CRM and retention in B2C and B2B: the steps, thresholds, timing, edge cases and failure modes that a framework leaves to you.",
+      "description": "35 skills for lifecycle marketing, CRM and retention. Plan welcome emails, set win-back rules from purchase history and test whether reminders lead to extra orders.",
       "category": "marketing"
     }
   ]

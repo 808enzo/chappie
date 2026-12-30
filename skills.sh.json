@@ -1,0 +1,76 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Customer lifecycle",
+      "description": "Plan welcome messages, time repeat purchase reminders and decide when to stop a win-back campaign.",
+      "skills": [
+        "welcome-and-activation",
+        "triggered-messages",
+        "repeat-purchase",
+        "lapse-and-winback",
+        "offer-design",
+        "promo-calendar",
+        "loyalty-program-design",
+        "loyalty-program-launch",
+        "personalization"
+      ]
+    },
+    {
+      "title": "Email and messaging",
+      "description": "Write and test emails, diagnose delivery problems and plan SMS, push and in-app messages.",
+      "skills": [
+        "email-program",
+        "email-copy",
+        "email-design",
+        "deliverability",
+        "onsite-capture",
+        "push-notifications",
+        "in-product-messaging",
+        "chat-and-bots",
+        "messaging-channels",
+        "transactional-messaging"
+      ]
+    },
+    {
+      "title": "Segmentation and data",
+      "description": "Define customer segments, resolve overlaps and trace conflicting records back to their sources.",
+      "skills": [
+        "crm-program-design",
+        "scenario-map",
+        "segmentation",
+        "rfm-segments",
+        "list-building",
+        "martech-stack"
+      ]
+    },
+    {
+      "title": "Contact rules",
+      "description": "Check consent, follow an unsubscribe across systems and limit how often each person hears from you.",
+      "skills": [
+        "consent-and-preferences",
+        "contact-orchestration"
+      ]
+    },
+    {
+      "title": "B2B and subscriptions",
+      "description": "Review sales handoffs, prepare for contract renewals and handle failed payments or cancellations.",
+      "skills": [
+        "b2b-lifecycle",
+        "b2b-retention",
+        "subscription-retention"
+      ]
+    },
+    {
+      "title": "Measurement and audits",
+      "description": "Reconcile reports, design a control group and investigate campaigns that stopped working.",
+      "skills": [
+        "metric-definitions",
+        "experiments-and-holdouts",
+        "crm-reporting",
+        "program-audit-and-ops",
+        "voice-of-customer"
+      ]
+    }
+  ]
+}
