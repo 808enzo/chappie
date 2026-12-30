@@ -14,15 +14,15 @@ All 35 skills share one version number. No skill has a version of its own.
 - **Patch.** A correction inside a skill: a legal or channel rule updated to match its current
   source, or a step rewritten to read more clearly.
 
-## [1.5.0] - 2026-12-29
+## [1.5.0] - 2026-12-30
 
 This release updates 19 skills. All 35 keep their names and descriptions. The commands
 and installation steps are unchanged.
 
 ### Added
 
-Six skills now give you a first plan or record to take to your team, even when you lack the
-history to make a decision. Each tells you what to check before you act.
+Six skills now tell your agent how to prepare a first plan or record when you have little
+or no history. Each lists the checks to make before you act.
 
 - `email-program`: map sends, deliveries and responses before setting a cadence. Keep prefetched
   opens separate from human responses and allow time for late responses.
@@ -30,8 +30,9 @@ history to make a decision. Each tells you what to check before you act.
   reachable on another.
 - `contact-orchestration`: count prior messages across channels before testing a lower cap.
   Check who falls exactly on the limit and which notices still have to go out.
-- `subscription-retention`: start with one subscription term or a blank register. Assign
-  the checks for payment, access and notices before retrying a charge or changing access.
+- `subscription-retention`: start with one subscription term or a blank template. For each
+  gap, record who will check which source and when. Check notice deadlines now. Verify
+  payment and access before retrying a charge or changing access.
 - `b2b-retention`: track the owner, notice deadline and signature for each contract, even
   when several contracts on one account expire together.
 - `crm-program-design`: agree on the business decision, unit, metric and owner. When two
@@ -43,8 +44,9 @@ history to make a decision. Each tells you what to check before you act.
   message. It distinguishes a drop in frequency from an increase in the time between sends.
 - `email-program` counts each person once per cycle and each delivered copy separately.
   `metric-definitions` explains when the two revenue measures can move in opposite directions.
-- `loyalty-program-design` calculates rebates from each tier's eligible sales or margin.
-  It counts paid benefits once and checks the total against average spend per member.
+- `loyalty-program-design` calculates rebates from each tier's eligible sales or margin
+  and counts each benefit once. To check a sales rebate at a single rate, multiply average
+  eligible sales per member by the member count and the rate.
 - `offer-design` compares eligible checkout prices against the terms you promised. If the
   prices tie, check whether the customer used the code or can still redeem it.
   `program-audit-and-ops` separates faulty issuance from valid claims and disputed attempts.
@@ -54,11 +56,17 @@ history to make a decision. Each tells you what to check before you act.
 - `email-design` accounts for the share of messages in each email client and checks tracking
   before attributing a drop in clicks to rendering or placement.
 - `subscription-retention` checks which charge attempts a failure rate covers before
-  estimating case volume. Retries stay with the original payment. `b2b-retention` counts
-  contract renewals separately from recovery cases for individual installments.
+  estimating case volume. Verify that a decline qualifies before opening a case.
+  Retries stay with the original payment. `b2b-retention` counts contract renewals
+  separately from recovery cases for individual installments.
 - `metric-definitions` and `subscription-retention` keep overdue payments with an unknown
   outcome separate from confirmed departures. If the original payment settles without a
   break in service, correct the original period and record no churn or reactivation.
+- `program-audit-and-ops` checks amendment dates and renewal rights against the signed
+  terms. An agreed separate end date needs no correction. Keep independent renewal
+  decisions separate even when the dates match. If the terms are missing, flag the gap
+  and ask the account manager to retrieve them. Leave the dates and rights unchanged
+  until you verify them. Escalate any notice at risk immediately.
 
 ### Changed
 
